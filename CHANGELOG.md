@@ -2,6 +2,20 @@
 
 All notable changes to the VonSEOWP plugin will be documented in this file.
 
+## [2.5.4] - 2026-12-12
+
+### Added
+- **SEO URL Inspector**: Administrator-only, local inspection of homepage, posts, pages, public custom post types and taxonomy terms, with bounded search and pagination.
+- **Metadata Sources**: Show resolved title, description, canonical, social fields and their fallback sources using the same resolver as frontend metadata.
+- **Sitemap Eligibility**: Explain VonSEO sitemap exclusions, including noindex, passwords, unpublished content, disabled types, empty terms and taxonomy canonical overrides. Eligibility is not a Google index status check.
+
+### Privacy
+- Inspector makes no HTTP requests or content/settings changes. Public metadata previews are withheld for unpublished and password-protected posts, even for administrators.
+
+### Fixed
+- **Inspector URL Contexts**: Resolve homepage and taxonomy canonicals from their public query context, including blog homepages inspected from wp-admin.
+- **Plugin Check Compatibility**: Keep `Tested up to` in `readme.txt` only and validate that location during release packaging.
+
 ## [2.5.3] - 2026-11-20
 ### Added
 - **Translation Template**: Ship `languages/vonseo.pot` for the `vonseo` text domain and load bundled translations when no WordPress.org language pack is installed.

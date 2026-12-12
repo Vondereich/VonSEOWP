@@ -54,6 +54,7 @@ jobs:
           npm run test:titles
           npm run test:taxonomies
           npm run test:social-meta
+          npm run test:url-inspector
 
       - name: Lint Packaged PHP
         run: |

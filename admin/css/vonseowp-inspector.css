@@ -1,0 +1,131 @@
+.von-inspector {
+  max-width: 1180px;
+}
+.von-inspector .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.von-inspector .button .dashicons {
+  width: 18px;
+  height: 18px;
+  font-size: 18px;
+  line-height: 1;
+}
+.von-inspector-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 20px 0;
+}
+.von-inspector-search label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+.von-inspector-search select,
+.von-inspector-search input {
+  margin: 0;
+  min-height: 32px;
+  width: 100%;
+}
+.von-inspector-query {
+  flex: 1 1 240px;
+  max-width: 480px;
+}
+.von-inspector-result {
+  border-top: 1px solid #c3c4c7;
+  border-bottom: 1px solid #c3c4c7;
+  padding: 16px 0 24px;
+  margin: 0 0 24px;
+}
+.von-inspector-result-heading,
+.von-inspector-actions,
+.von-inspector-pagination {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.von-inspector-result-heading {
+  justify-content: space-between;
+}
+.von-inspector-result-heading h2 {
+  margin: 0;
+}
+.von-inspector-url,
+.von-inspector td,
+.von-inspector th {
+  overflow-wrap: anywhere;
+}
+.von-inspector-metadata {
+  table-layout: fixed;
+}
+.von-inspector-metadata th:first-child {
+  width: 20%;
+}
+.von-inspector-metadata th:last-child {
+  width: 27%;
+}
+.von-inspector-status {
+  font-weight: 600;
+}
+.von-inspector-status span {
+  font-weight: 400;
+  color: #50575e;
+  margin-left: 8px;
+}
+.von-inspector-status.is-eligible {
+  color: #006b45;
+}
+.von-inspector-status.is-excluded {
+  color: #9b2828;
+}
+.von-inspector-reasons {
+  list-style: disc;
+  padding-left: 22px;
+}
+.von-inspector-withheld {
+  padding: 12px;
+}
+.von-inspector-pagination {
+  justify-content: flex-end;
+  margin-top: 14px;
+}
+@media (max-width: 600px) {
+  .von-inspector-search > div {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+  .von-inspector-metadata th:first-child {
+    width: 23%;
+  }
+  .von-inspector-metadata th:last-child {
+    width: 28%;
+  }
+  .von-inspector-items .button {
+    padding: 0 6px;
+  }
+  .von-inspector-items {
+    table-layout: fixed;
+  }
+  .von-inspector-items th,
+  .von-inspector-items td {
+    padding: 8px 6px;
+  }
+  .von-inspector-items th:nth-child(1) {
+    width: 35%;
+  }
+  .von-inspector-items th:nth-child(2) {
+    width: 18%;
+  }
+  .von-inspector-items th:nth-child(3) {
+    width: 22%;
+  }
+  .von-inspector-items th:nth-child(4) {
+    width: 25%;
+  }
+}

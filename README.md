@@ -32,6 +32,7 @@ VonSEO is a lightweight SEO plugin for WordPress. It stores its data in native W
 - Manual Competitor comparison of word count, headings, images and reading ease.
 - Automatic image ALT and title attributes from attachment titles, and an optional RSS footer link.
 - Settings export and import with a preview before changes are saved.
+- Local URL Inspector with metadata sources and VonSEO sitemap eligibility for the homepage, posts, pages and taxonomy terms.
 
 ## Installation
 
@@ -44,6 +45,9 @@ VonSEO is a lightweight SEO plugin for WordPress. It stores its data in native W
 VonSEO has no telemetry or analytics tracking. Content analysis and Site Audit run locally. Two optional features make outbound requests: IndexNow notifications, and Competitor scans that an editor starts manually. The external-services section of [readme.txt](readme.txt) describes both.
 
 ## FAQ
+
+**Does URL Inspector check Google indexing?**
+No. Open **VonSEO > URL Inspector**, select the homepage or find a post, page or taxonomy term by title/name or numeric ID, then select **Inspect**. It resolves local VonSEO metadata and explains sitemap eligibility without fetching a URL, changing content or contacting Google. Unpublished and password-protected post previews are withheld. Themes, redirects and other plugins can change the final public response; robots shown here are VonSEO's own directives, not the combined result of every robots filter.
 
 **Where is the content analyzer?**
 In the VonSEO sidebar/metabox when editing an enabled post, page or custom post type. It does not run on the public frontend.

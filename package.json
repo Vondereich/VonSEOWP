@@ -1,6 +1,6 @@
 {
   "name": "vonseo",
-  "version": "2.5.3",
+  "version": "2.5.4",
   "description": "Lightweight SEO toolkit for WordPress",
   "main": "vonseo.php",
   "scripts": {
@@ -23,7 +23,8 @@
     "test:schema": "php scripts/test-schema.php",
     "test:titles": "php scripts/test-titles.php",
     "test:taxonomies": "php scripts/test-taxonomies.php",
-    "test:social-meta": "php scripts/test-social-meta.php"
+    "test:social-meta": "php scripts/test-social-meta.php",
+    "test:url-inspector": "php scripts/test-url-inspector.php"
   },
   "keywords": [
     "seo",

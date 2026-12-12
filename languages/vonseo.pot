@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: VonSEO 2.5.3\n"
+"Project-Id-Version: VonSEO 2.5.4\n"
 "Report-Msgid-Bugs-To: https://github.com/Vondereich/VonSEOWP/issues\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
@@ -1958,4 +1958,312 @@ msgstr ""
 
 #: vonseo.php:34
 msgid "VonSEO requires PHP 7.4 or higher to function properly. Please upgrade your PHP version."
+msgstr ""
+
+#: includes/class-vonseowp-url-inspector.php:24
+msgid "SEO URL Inspector"
+msgstr ""
+
+#: includes/class-vonseowp-url-inspector.php:25
+msgid "URL Inspector"
+msgstr ""
+
+#: includes/class-vonseowp-url-inspector.php:54
+msgid "Select a valid content item."
+msgstr ""
+
+#: includes/class-vonseowp-url-inspector.php:57
+msgid "Content not found or not permitted."
+msgstr ""
+
+#: includes/class-vonseowp-url-inspector.php:59
+msgid "This item has no public URL."
+msgstr ""
+
+#: includes/class-vonseowp-url-inspector.php:90
+msgid "WordPress did not resolve the selected content."
+msgstr ""
+
+#: includes/class-vonseowp-url-inspector.php:164
+msgid "Saved SEO description"
+msgstr ""
+
+#: includes/class-vonseowp-url-inspector.php:164
+msgid "Post excerpt"
+msgstr ""
+
+#: includes/class-vonseowp-url-inspector.php:165
+msgid "WordPress AI description"
+msgstr ""
+
+#: includes/class-vonseowp-url-inspector.php:165
+msgid "Content summary"
+msgstr ""
+
+#: includes/class-vonseowp-url-inspector.php:166
+msgid "Homepage description setting"
+msgstr ""
+
+#: includes/class-vonseowp-url-inspector.php:166
+msgid "WordPress tagline"
+msgstr ""
+
+#: includes/class-vonseowp-url-inspector.php:167
+msgid "Saved social image"
+msgstr ""
+
+#: includes/class-vonseowp-url-inspector.php:167
+msgid "Featured image"
+msgstr ""
+
+#: includes/class-vonseowp-url-inspector.php:168
+msgid "Default social image setting"
+msgstr ""
+
+#: includes/class-vonseowp-url-inspector.php:168
+msgid "WordPress site icon"
+msgstr ""
+
+#: includes/class-vonseowp-url-inspector.php:169
+msgid "Not set"
+msgstr ""
+
+#: includes/class-vonseowp-url-inspector.php:169
+msgid "WordPress URL"
+msgstr ""
+
+#: includes/class-vonseowp-url-inspector.php:170
+msgid "Canonical host setting"
+msgstr ""
+
+#: includes/class-vonseowp-url-inspector.php:170
+msgid "Saved taxonomy canonical"
+msgstr ""
+
+#: includes/class-vonseowp-url-inspector.php:171
+msgid "WordPress document title and filters"
+msgstr ""
+
+#: includes/class-vonseowp-url-inspector.php:171
+msgid "Saved taxonomy SEO title"
+msgstr ""
+
+#: includes/class-vonseowp-url-inspector.php:172
+msgid "Saved SEO title"
+msgstr ""
+
+#: includes/class-vonseowp-url-inspector.php:172
+msgid "Post title"
+msgstr ""
+
+#: includes/class-vonseowp-url-inspector.php:173
+msgid "Homepage title setting"
+msgstr ""
+
+#: includes/class-vonseowp-url-inspector.php:173
+msgid "Saved taxonomy SEO description"
+msgstr ""
+
+#: includes/class-vonseowp-url-inspector.php:174
+msgid "Taxonomy description summary"
+msgstr ""
+
+#: includes/class-vonseowp-url-inspector.php:174
+msgid "Saved social title"
+msgstr ""
+
+#: includes/class-vonseowp-url-inspector.php:175
+msgid "Saved social description"
+msgstr ""
+
+#: includes/class-vonseowp-url-inspector.php:179
+msgid "VonSEO sitemap is disabled; WordPress or another plugin may provide one."
+msgstr ""
+
+#: includes/class-vonseowp-url-inspector.php:180
+msgid "Search engine visibility is discouraged in WordPress Reading settings."
+msgstr ""
+
+#: includes/class-vonseowp-url-inspector.php:181
+msgid "The post is not published."
+msgstr ""
+
+#: includes/class-vonseowp-url-inspector.php:181
+msgid "The post is password-protected."
+msgstr ""
+
+#: includes/class-vonseowp-url-inspector.php:182
+msgid "The saved VonSEO noindex flag excludes this item."
+msgstr ""
+
+#: includes/class-vonseowp-url-inspector.php:183
+msgid "This content type is not selected for the VonSEO sitemap."
+msgstr ""
+
+#: includes/class-vonseowp-url-inspector.php:184
+msgid "This taxonomy is not enabled in VonSEO."
+msgstr ""
+
+#: includes/class-vonseowp-url-inspector.php:185
+msgid "The taxonomy term has no counted published content."
+msgstr ""
+
+#: includes/class-vonseowp-url-inspector.php:186
+msgid "A saved taxonomy canonical override excludes the native term URL."
+msgstr ""
+
+#: includes/class-vonseowp-url-inspector.php:187
+msgid "No valid static homepage is configured."
+msgstr ""
+
+#: includes/class-vonseowp-url-inspector.php:188
+msgid "The sitemap query excluded this item, possibly through a WordPress filter."
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:9
+msgid "Local VonSEO metadata and sitemap eligibility. This is not a Google index status check or a live crawl; themes and other plugins can change the final page output."
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:15
+msgid "Posts and pages"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:16
+msgid "Taxonomy terms"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:17
+msgid "Homepage"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:21
+msgid "Title, name or ID"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:24
+msgid "Find"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:31
+msgid "Inspection"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:33
+msgid "Edit content"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:34
+msgid "Settings"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:38
+msgid "VonSEO sitemap"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:40
+msgid "Eligible for inclusion"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:40
+msgid "Excluded"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:42
+msgid "Listed once as the homepage URL."
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:49
+msgid "Public metadata preview is withheld for unpublished or password-protected content. Saved SEO fields remain available in the authorized editor."
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:60
+msgid "Document title"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:61
+msgid "Meta description"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:63
+msgid "VonSEO robots"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:63
+msgid "Site visibility and enabled content noindex settings; other robots filters are not evaluated."
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:64
+msgid "Social title"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:64
+msgid "Social metadata disabled"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:65
+msgid "Social description"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:66
+msgid "Social image"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:67
+msgid "X (Twitter) card"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:67
+msgid "VonSEO social metadata settings"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:71
+msgid "Field"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:71
+msgid "Value"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:71
+msgid "Source"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:74
+msgid "Not output"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:82
+msgid "Content results"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:84
+msgid "Title / name"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:84
+msgid "Count"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:85
+msgid "No matching content."
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:87
+msgid "(No title)"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:89
+msgid "Inspect"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:93
+msgid "Content results pagination"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:94
+msgid "Previous"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:96
+msgid "Next"
 msgstr ""

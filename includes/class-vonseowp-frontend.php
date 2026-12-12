@@ -90,13 +90,23 @@ class VonSEOWP_Frontend {
             return (string) get_pagenum_link($paged, false);
         }
 
+        // Archive URLs belong to the queried term even when its VonSEO fields are disabled.
+        // Do not derive them from REQUEST_URI (which can be an admin inspection request).
+        if (class_exists('VonSEOWP_Taxonomies') && (is_category() || is_tag() || is_tax())) {
+            $term = get_queried_object();
+            if ($term instanceof WP_Term) {
+                $term_url = get_term_link($term);
+                if (!is_wp_error($term_url)) return (string) $term_url;
+            }
+        }
+
         if (is_front_page()) {
             return home_url('/');
         }
 
         if (is_home()) {
             $posts_page_id = (int) get_option('page_for_posts');
-            if ($posts_page_id > 0) {
+            if ($posts_page_id > 0 && $this->is_separate_posts_page()) {
                 return (string) get_permalink($posts_page_id);
             }
 
@@ -225,12 +235,17 @@ class VonSEOWP_Frontend {
      * "AI" plugin description, then the content summary.
      */
     public static function resolve_description(object $post): string {
+        return self::resolve_description_details($post)['value'];
+    }
+
+    /** The value and its provenance must follow the same fallback chain. */
+    public static function resolve_description_details(object $post): array {
         $custom = get_post_meta($post->ID, '_vonseowp_description', true);
-        if (is_string($custom) && trim($custom) !== '') return $custom;
-        if (has_excerpt($post->ID)) return (string) get_the_excerpt($post->ID);
+        if (is_string($custom) && trim($custom) !== '') return array('value' => $custom, 'source' => 'post_description');
+        if (has_excerpt($post->ID)) return array('value' => (string) get_the_excerpt($post->ID), 'source' => 'excerpt');
         $generated = self::get_external_description((int) $post->ID);
-        if ($generated !== '') return $generated;
-        return self::get_content_fallback_description((string) $post->post_content);
+        if ($generated !== '') return array('value' => $generated, 'source' => 'generated_description');
+        return array('value' => self::get_content_fallback_description((string) $post->post_content), 'source' => 'content');
     }
 
     /** @param WP_Post|null $post */
@@ -253,12 +268,8 @@ class VonSEOWP_Frontend {
         return $metadata;
     }
 
-    public function output_meta_tags() {
-        if (isset($GLOBALS['vonseowp_meta_tags_done'])) {
-            return;
-        }
-        $GLOBALS['vonseowp_meta_tags_done'] = true;
-
+    /** Resolve VonSEO head values without printing tags or consuming the output guard. */
+    public function resolve_meta_tags(): array {
         global $post;
         $options = get_option('vonseowp_settings', array());
         
@@ -271,21 +282,27 @@ class VonSEOWP_Frontend {
         $image_is_site_icon = false;
         $url = $this->get_canonical_url();
         $type = 'website';
+        $sources = array('description' => $home_desc !== '' ? 'home_description' : 'tagline',
+            'image' => $image ? 'default_image' : 'none', 'canonical' => 'permalink', 'title' => 'document_title');
 
         $social_enabled = !isset($options['enable_og']) || (int) $options['enable_og'] === 1;
 
         // Per-post overrides
         if ($this->can_output_post_metadata($post)) {
             // $custom_title handled by filter
-            $desc = self::resolve_description($post);
+            $description = self::resolve_description_details($post);
+            $desc = $description['value'];
+            $sources['description'] = $description['source'];
             $custom_keywords = get_post_meta($post->ID, '_vonseowp_keywords', true);
             $custom_image = self::http_url(get_post_meta($post->ID, '_vonseowp_image', true));
 
             if ($custom_keywords) $keywords = $custom_keywords;
             if ($custom_image) {
                 $image = $custom_image;
+                $sources['image'] = 'post_image';
             } elseif (has_post_thumbnail($post->ID)) {
                 $image = get_the_post_thumbnail_url($post->ID, 'large');
+                $sources['image'] = 'featured_image';
             }
 
             $type = 'article';
@@ -293,7 +310,10 @@ class VonSEOWP_Frontend {
         } elseif (is_singular() && $post && !is_front_page() && !post_password_required($post)) {
             // The "AI" plugin's own tag is suppressed everywhere, so keep its description on unmanaged types.
             $generated = self::get_external_description((int) $post->ID);
-            if ($generated !== '') $desc = $generated;
+            if ($generated !== '') {
+                $desc = $generated;
+                $sources['description'] = 'generated_description';
+            }
         }
 
         // Social Overrides
@@ -306,16 +326,24 @@ class VonSEOWP_Frontend {
 
         if ($this->is_separate_posts_page()) {
             $posts_desc = $this->get_posts_page_meta('_vonseowp_description');
-            if ($posts_desc !== '') $desc = $posts_desc;
+            if ($posts_desc !== '') {
+                $desc = $posts_desc;
+                $sources['description'] = 'post_description';
+            }
             $social_title = $this->get_posts_page_meta('_vonseowp_social_title');
             $social_desc = $this->get_posts_page_meta('_vonseowp_social_desc');
             $posts_image = self::http_url($this->get_posts_page_meta('_vonseowp_image'));
-            if ($posts_image !== '') $image = $posts_image;
+            if ($posts_image !== '') {
+                $image = $posts_image;
+                $sources['image'] = 'post_image';
+            }
         }
 
         $taxonomy = $this->get_taxonomy_metadata();
         if ($taxonomy) {
             $desc = $taxonomy['description'];
+            $term_meta = VonSEOWP_Taxonomies::get_metadata(VonSEOWP_Taxonomies::get_current());
+            $sources['description'] = $term_meta['description'] !== '' ? 'term_description' : 'term_content';
             $keywords = '';
             $social_desc = $taxonomy['social_desc'];
             if ((int) get_query_var('paged') < 2 && $taxonomy['url'] !== '') $url = $taxonomy['url'];
@@ -326,17 +354,24 @@ class VonSEOWP_Frontend {
         // core's assembled document title, which can differ from a legacy theme's <title> (separator, and
         // capital_P_dangit rewriting the site name).
         $title = trim((string) $this->filter_document_title(''));
+        if ($title !== '') {
+            $sources['title'] = $taxonomy ? 'term_title'
+                : ($this->is_separate_posts_page() ? 'post_title'
+                    : ((is_front_page() || is_home()) && !empty($options['home_title']) ? 'home_title' : 'post_title'));
+        }
         if ($title === '' && is_front_page()) {
             $title = wp_get_document_title();
         }
         if ($title === '' && $this->can_output_post_metadata($post)) {
             $title = trim(wp_strip_all_tags((string) get_the_title($post->ID)));
+            $sources['title'] = 'content_title';
         }
         if ($title === '') $title = wp_get_document_title();
         $desc = trim(wp_strip_all_tags($desc));
         if (!$image && has_site_icon()) {
             $image = get_site_icon_url(512);
             $image_is_site_icon = true;
+            $sources['image'] = 'site_icon';
         }
         
         $parsed_path = wp_parse_url($url, PHP_URL_PATH);
@@ -349,10 +384,35 @@ class VonSEOWP_Frontend {
         $canonical = !empty($options['canonical_host'])
             ? trailingslashit($options['canonical_host']) . $canonical_path . ($canonical_query !== '' ? '?' . $canonical_query : '')
             : $url;
+        if (!empty($options['canonical_host'])) $sources['canonical'] = 'canonical_host';
         // A first-page explicit override must never collapse paginated archives onto page one.
         if ($taxonomy && (int) get_query_var('paged') < 2 && $taxonomy['canonical'] !== '') {
             $canonical = $taxonomy['canonical'];
+            $sources['canonical'] = 'term_canonical';
         }
+
+        $sources['social_title'] = $social_title ? 'social_title' : $sources['title'];
+        $sources['social_description'] = $social_desc ? 'social_description' : $sources['description'];
+        return compact('title', 'desc', 'keywords', 'image', 'image_is_site_icon', 'canonical', 'type',
+            'social_title', 'social_desc', 'social_enabled', 'sources');
+    }
+
+    public function output_meta_tags() {
+        if (isset($GLOBALS['vonseowp_meta_tags_done'])) return;
+        $GLOBALS['vonseowp_meta_tags_done'] = true;
+        global $post;
+        $options = get_option('vonseowp_settings', array());
+        $meta = $this->resolve_meta_tags();
+        $title = $meta['title'];
+        $desc = $meta['desc'];
+        $keywords = $meta['keywords'];
+        $image = $meta['image'];
+        $image_is_site_icon = $meta['image_is_site_icon'];
+        $canonical = $meta['canonical'];
+        $type = $meta['type'];
+        $social_title = $meta['social_title'];
+        $social_desc = $meta['social_desc'];
+        $social_enabled = $meta['social_enabled'];
 
         echo '<!-- Optimized by VonSEO -->' . "\n";
 

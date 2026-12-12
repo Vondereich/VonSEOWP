@@ -141,6 +141,57 @@ class VonSEOWP_Sitemap {
             && get_post_meta($front->ID, '_vonseowp_noindex', true) !== '1';
     }
 
+    /** Explain eligibility using the same bounded queries as the XML output, not a Google index check.
+     * @param WP_Post|WP_Term|null $object Null represents the site homepage.
+     */
+    public function inspect_entry($object = null): array {
+        $options = get_option('vonseowp_settings', array());
+        $options = is_array($options) ? $options : array();
+        $reasons = array();
+        if (isset($options['enable_sitemap']) && !$options['enable_sitemap']) $reasons[] = 'sitemap_disabled';
+        if (!get_option('blog_public')) $reasons[] = 'site_private';
+        $home = $object === null || ($object instanceof WP_Post && get_option('show_on_front') === 'page'
+            && $object->ID === (int) get_option('page_on_front'));
+        if ($home) {
+            $front = get_option('show_on_front') === 'page' ? get_post((int) get_option('page_on_front')) : null;
+            if (get_option('show_on_front') === 'page' && !$front) $reasons[] = 'missing_homepage';
+            $object = $front;
+        }
+        if ($object instanceof WP_Post) {
+            if ($object->post_status !== 'publish') $reasons[] = 'not_published';
+            if ($object->post_password !== '') $reasons[] = 'password';
+            if (get_post_meta($object->ID, '_vonseowp_noindex', true) === '1') $reasons[] = 'noindex';
+            if (!$home && !in_array($object->post_type, VonSEOWP_Content_Types::get_sitemap_types($options), true)) {
+                $reasons[] = 'post_type_disabled';
+            }
+        } elseif ($object instanceof WP_Term) {
+            if (!in_array($object->taxonomy, VonSEOWP_Taxonomies::get_enabled(), true)) $reasons[] = 'taxonomy_disabled';
+            if ((int) $object->count < 1) $reasons[] = 'empty_term';
+            if (get_term_meta($object->term_id, '_vonseowp_noindex', true) === '1') $reasons[] = 'noindex';
+            if (get_term_meta($object->term_id, '_vonseowp_canonical', true) !== '') $reasons[] = 'term_canonical';
+        }
+        if (!$reasons && !$home) {
+            if ($object instanceof WP_Post) {
+                $args = $this->get_content_query($options);
+                $args['p'] = $object->ID;
+                $args['fields'] = 'ids';
+                $args['posts_per_page'] = 1;
+                $found = in_array($object->ID, array_map('intval', (new WP_Query($args))->posts), true);
+            } elseif ($object instanceof WP_Term) {
+                $args = $this->get_term_query();
+                $args['include'] = array($object->term_id);
+                $args['fields'] = 'ids';
+                $args['number'] = 1;
+                $terms = get_terms($args);
+                $found = !is_wp_error($terms) && in_array($object->term_id, array_map('intval', $terms), true);
+            } else {
+                $found = false;
+            }
+            if (!$found) $reasons[] = 'query_excluded';
+        }
+        return array('eligible' => !$reasons, 'reasons' => $reasons, 'homepage' => $home);
+    }
+
     private function get_content_query(array $options): array {
         $args = array(
             'post_type' => VonSEOWP_Content_Types::get_sitemap_types($options),

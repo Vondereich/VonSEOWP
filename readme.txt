@@ -4,7 +4,7 @@ Tags: seo, toc, schema, sitemap, indexnow
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.5.3
+Stable tag: 2.5.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -44,6 +44,7 @@ VonSEO is a lightweight SEO plugin for WordPress. It stores its data in native W
 *   Manual Competitor comparison of word count, headings, images and reading ease.
 *   Automatic image ALT and title attributes from attachment titles, and an optional RSS footer link.
 *   Settings export and import with a preview before changes are saved.
+*   Local URL Inspector with metadata sources and VonSEO sitemap eligibility.
 
 == Installation ==
 
@@ -52,6 +53,9 @@ VonSEO is a lightweight SEO plugin for WordPress. It stores its data in native W
 3. Access the VonSEO dashboard and save your settings.
 
 == Frequently Asked Questions ==
+
+= Does URL Inspector check whether Google indexed my URL? =
+No. Open VonSEO > URL Inspector, select the homepage or find a post, page or taxonomy term by title/name or numeric ID, then select Inspect. It resolves local VonSEO metadata and explains sitemap eligibility without fetching a URL, changing content or contacting Google. Unpublished and password-protected post previews are withheld. Themes, redirects and other plugins can change the final public response; robots shown here are VonSEO's own directives, not the combined result of every robots filter.
 
 = Can I export or import site settings? =
 Use VonSEO > Import / Export to download supported site settings as versioned JSON. Upload a compatible JSON file, review the preview and confirm before saving. The preview is administrator-bound and expires after 10 minutes; confirmation or cancellation removes it.
@@ -131,6 +135,12 @@ When an authorized editor requests a Competitor scan, the WordPress server fetch
 This is a public, curated text endpoint, not an access-control feature or automatic protected-post export. Publish only material intended for public reading. When search-engine visibility is off, or the feature is disabled, both the rewritten endpoint and its query alias return an uncached 404 with noindex/nofollow instead of curated/default text.
 
 == Changelog ==
+
+= 2.5.4 =
+* Added local SEO URL Inspector with bounded search, metadata sources and VonSEO sitemap eligibility explanations.
+* Withheld metadata previews for unpublished and password-protected posts; no external indexing check or content changes.
+* Resolved native taxonomy canonicals independently of the admin request URL and kept result pagination correct with mixed editing permissions.
+* Updated Plugin Check compatibility by keeping Tested up to in this readme only.
 
 = 2.5.3 =
 * Applied the saved Title Separator to document titles, keeping the theme's separator for the default dash.
@@ -252,6 +262,9 @@ This is a public, curated text endpoint, not an access-control feature or automa
 *   NEW: Full Professional Suite release with Sitemaps and Redirection.
 
 == Upgrade Notice ==
+
+= 2.5.4 =
+Adds local SEO URL Inspector for metadata sources and sitemap eligibility. No Google indexing guarantee; existing settings and SEO metadata are preserved.
 
 = 2.5.3 =
 Stability, compatibility and security release. The Title Separator, social titles, posts page metadata and description fallbacks now follow VonSEO settings.

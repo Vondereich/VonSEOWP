@@ -11,6 +11,8 @@ These files are development tools, not plugin runtime files. The release builder
 
 Run registered portable checks from the repository root, for example `npm run test:titles`. The release workflow lists the required portable gates. The source-pattern security regression is not a full security audit.
 
+`test-url-inspector.php` reuses the rendered-head fixtures and tests local metadata provenance, permissions, privacy and sitemap explanations. `test-wordpress-url-inspector.php <QC_WP_ROOT>` exercises real query contexts, fallback chains, pagination, escaping, read-only persistence and restoration after filter exceptions. The native script creates fixtures and refuses non-owned databases; use a disposable QC installation.
+
 `test-settings-transfer.php` runs portable import/export regressions by default. Supplying a WordPress root runs state-changing native tests and is restricted to an owned disposable QC installation; never use a production database.
 
 ## Native WordPress QC

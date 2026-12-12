@@ -2,9 +2,8 @@
 /**
  * Plugin Name:       VonSEO
  * Description:       Lightweight SEO toolkit: metadata, schema, XML sitemaps, breadcrumbs, table of contents and local content analysis.
- * Version:           2.5.3
+ * Version:           2.5.4
  * Requires at least: 6.0
- * Tested up to:      7.1
  * Requires PHP:      7.4
  * Author:            Vondereich
  * Author URI:        https://www.facebook.com/kurama87
@@ -36,7 +35,7 @@ if (version_compare(PHP_VERSION, '7.4', '<')) {
     return;
 }
 
-define('VONSEOWP_VERSION', '2.5.3');
+define('VONSEOWP_VERSION', '2.5.4');
 define('VONSEOWP_PATH', plugin_dir_path(__FILE__));
 define('VONSEOWP_URL', plugin_dir_url(__FILE__));
 
@@ -79,8 +78,9 @@ class VonSEOWP {
         new VonSEOWP_Settings_Transfer($admin);
         new VonSEOWP_Meta_Box();
         new VonSEOWP_Taxonomies();
-        new VonSEOWP_Frontend();
-        new VonSEOWP_Sitemap();
+        $frontend = new VonSEOWP_Frontend();
+        $sitemap = new VonSEOWP_Sitemap();
+        new VonSEOWP_URL_Inspector($frontend, $sitemap);
         new VonSEOWP_Redirects();
         new VonSEOWP_Image_SEO();
         new VonSEOWP_IndexNow();
@@ -146,6 +146,7 @@ require_once VONSEOWP_PATH . 'includes/class-vonseowp-settings-transfer.php';
 require_once VONSEOWP_PATH . 'includes/class-vonseowp-meta-box.php';
 require_once VONSEOWP_PATH . 'includes/class-vonseowp-frontend.php';
 require_once VONSEOWP_PATH . 'includes/class-vonseowp-sitemap.php';
+require_once VONSEOWP_PATH . 'includes/class-vonseowp-url-inspector.php';
 require_once VONSEOWP_PATH . 'includes/class-vonseowp-redirects.php';
 require_once VONSEOWP_PATH . 'includes/class-vonseowp-image-seo.php';
 require_once VONSEOWP_PATH . 'includes/class-vonseowp-competitors.php';
