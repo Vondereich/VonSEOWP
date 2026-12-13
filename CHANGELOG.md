@@ -14,7 +14,6 @@ All notable changes to the VonSEOWP plugin will be documented in this file.
 
 ### Fixed
 - **Inspector URL Contexts**: Resolve homepage and taxonomy canonicals from their public query context, including blog homepages inspected from wp-admin.
-- **Plugin Check Compatibility**: Keep `Tested up to` in `readme.txt` only and validate that location during release packaging.
 
 ## [2.5.3] - 2026-11-20
 ### Added

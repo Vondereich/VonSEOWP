@@ -140,7 +140,6 @@ This is a public, curated text endpoint, not an access-control feature or automa
 * Added local SEO URL Inspector with bounded search, metadata sources and VonSEO sitemap eligibility explanations.
 * Withheld metadata previews for unpublished and password-protected posts; no external indexing check or content changes.
 * Resolved native taxonomy canonicals independently of the admin request URL and kept result pagination correct with mixed editing permissions.
-* Updated Plugin Check compatibility by keeping Tested up to in this readme only.
 
 = 2.5.3 =
 * Applied the saved Title Separator to document titles, keeping the theme's separator for the default dash.
