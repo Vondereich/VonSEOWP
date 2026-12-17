@@ -50,6 +50,14 @@ function __(string $text, string $domain = ''): string { return $text; }
 function wp_parse_url(string $url, int $component = -1) { return parse_url($url, $component); }
 function wp_parse_str(string $query, array &$result): void { parse_str($query, $result); }
 function get_site_icon_url(int $size = 512): string { return 'https://example.invalid/icon.png'; }
+/** @return mixed */
+function get_theme_mod(string $name, $default = false) { return $name === 'custom_logo' ? ($GLOBALS['custom_logo'] ?? 0) : $default; }
+/** @return array<int, mixed>|false */
+function wp_get_attachment_image_src(int $id, string $size = 'thumbnail') {
+    if ($id === 42) return array('https://example.invalid/logo.png', 400, 400, false);
+    if ($id === 43) return array('https://example.invalid/wide-logo.png', 250, 60, false);
+    return false;
+}
 function wp_json_encode(array $data, int $flags = 0): string { $GLOBALS['json_flags'] = $flags; return (string) json_encode($data, $flags); }
 /** @return object|null */
 function get_post(int $id) { return $GLOBALS['ancestor_posts'][$id] ?? null; }
@@ -263,6 +271,25 @@ vonseowp_schema_check(is_array($person) && $person['name'] === 'Ali Rahman' && i
 $website = null;
 foreach (vonseowp_schema_graph('') as $node) if (($node['@type'] ?? '') === 'WebSite') $website = $node;
 vonseowp_schema_check(($website['publisher']['@id'] ?? '') === 'https://example.invalid/#person', 'WebSite publisher must reference the Person.');
+vonseowp_schema_check(!isset($website['potentialAction']), 'WebSite must not carry the retired SearchAction.');
+// Without a site icon, an organization uses the theme logo; a person never does.
+$site_icon = false;
+$custom_logo = 42;
+$settings = array('schema_org_type' => 'Organization');
+vonseowp_schema_check((vonseowp_schema_entity()['logo']['url'] ?? '') === 'https://example.invalid/logo.png', 'Organizations fall back to the theme logo.');
+$site_icon = true;
+vonseowp_schema_check((vonseowp_schema_entity()['logo']['url'] ?? '') === 'https://example.invalid/icon.png', 'The site icon stays the first logo source.');
+$site_icon = false;
+$settings['schema_org_type'] = 'Person';
+$person = null;
+foreach (vonseowp_schema_graph('') as $node) if (($node['@type'] ?? '') === 'Person' && strpos($node['@id'] ?? '', '#person') !== false) $person = $node;
+vonseowp_schema_check(is_array($person) && !isset($person['image']) && !isset($person['logo']), 'A Person must not use the theme logo as its image.');
+$custom_logo = 999;
+$settings['schema_org_type'] = 'Organization';
+vonseowp_schema_check(!isset(vonseowp_schema_entity()['logo']), 'A missing logo attachment must not produce an empty logo.');
+$custom_logo = 43;
+vonseowp_schema_check(!isset(vonseowp_schema_entity()['logo']), 'A theme logo under 112px on a side must not become the Organization logo.');
+$custom_logo = 0;
 $settings['schema_org_type'] = 'Robot<script>';
 vonseowp_schema_check(vonseowp_schema_entity()['@type'] === 'Organization', 'Unknown stored entity types fall back to Organization.');
 $settings = array();

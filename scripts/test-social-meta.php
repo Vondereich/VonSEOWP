@@ -136,6 +136,7 @@ vonseowp_social_check(!isset(vonseowp_social_head()['keywords']), 'Focus keyword
 vonseowp_social_reset(array('posts' => array(7 => vonseowp_social_post(7, 'post', 'Post &#8211; Title')), 'current' => 7,
     'meta' => array(7 => array('_vonseowp_title' => 'SEO Title'))));
 vonseowp_social_check(vonseowp_social_head()['og:title'] === 'SEO Title', 'Saved SEO title must be the og:title.');
+vonseowp_social_check((vonseowp_social_head()['author'] ?? '') === 'Author', 'Posts must name their author.');
 $state['meta'][7]['_vonseowp_title'] = '';
 vonseowp_social_check(vonseowp_social_head()['og:title'] === "Post \u{2013} Title", 'Post title must be the og:title without an SEO title.');
 
@@ -166,6 +167,7 @@ vonseowp_social_reset(array('show_on_front' => 'page', 'page_on_front' => 3, 'pa
 $head = vonseowp_social_head();
 vonseowp_social_check($head['og:title'] === 'Latest articles' && $head['description'] === 'Site wide description',
     'Posts page must use its SEO title and fall back to the site description.');
+vonseowp_social_check(!isset($head['author']), 'Archives and the posts page must not publish a site-name author tag.');
 $state['paged'] = 2;
 vonseowp_social_check((new VonSEOWP_Frontend())->filter_document_title('Blog') === 'Latest articles - Page 2', 'Paginated posts pages need a page suffix.');
 $state['posts'][4]->post_status = 'private';

@@ -18,6 +18,9 @@ All notable changes to the VonSEOWP plugin will be documented in this file.
 - **Support Card**: Restyle the sidebar support card with a dark surface and a lime button.
 - **Keyboard Focus**: Show a visible focus outline on the settings tabs.
 - **Settings Navigation on Small Screens**: Show the settings tabs in a menu on phones and tablets, instead of a sideways scrolling row.
+- **Organization Logo**: Use the theme's custom logo as the Organization logo in structured data when the site has no site icon and the logo is at least 112 pixels on each side.
+- **WebSite Structured Data**: Remove the `SearchAction`, which Google stopped using when it retired the sitelinks search box.
+- **Author Tag**: Output `<meta name="author">` only on posts and pages, not on the blog homepage or archives.
 
 ### Fixed
 - **Post List Columns**: Keep the post title readable in the Posts list. The SEO Title and SEO Desc columns no longer use fixed widths; SEO Desc shows on screens wider than 1800px and SEO Title on screens wider than 1400px, while the Score column always shows.

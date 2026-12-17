@@ -161,6 +161,9 @@ This is a public, curated text endpoint, not an access-control feature or automa
 * Replaced the header icons on the settings and Site Audit screens with a brain mark.
 * Restyled the support card and added a keyboard focus outline to the settings tabs.
 * Changed the settings tabs to a menu on phones and tablets.
+* Used the theme's custom logo, when at least 112 pixels on each side, as the Organization logo if there is no site icon.
+* Removed the WebSite SearchAction, which Google no longer uses.
+* Limited the author meta tag to posts and pages.
 * Fixed the post title column being squeezed in the Posts list; the SEO Title and SEO Desc columns now show only on wider screens.
 * Fixed the Schema Type field and schema test buttons overflowing the VonSEO editor panel.
 

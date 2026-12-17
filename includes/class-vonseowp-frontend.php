@@ -480,8 +480,8 @@ class VonSEOWP_Frontend {
                 echo '<meta name="twitter:creator" content="@' . esc_attr($tw) . '" />' . "\n";
             }
         }
-        // LinkedIn (Uses OG, but specific tags help)
-        $author = is_singular() && $post ? get_the_author_meta('display_name', (int) $post->post_author) : get_bloginfo('name');
+        // Author names a post or page writer; the homepage and archives have none.
+        $author = is_singular() && $post ? get_the_author_meta('display_name', (int) $post->post_author) : '';
         if ($author) echo '<meta name="author" content="' . esc_attr($author) . '" />' . "\n";
         echo '<!-- /VonSEO -->' . "\n";
     }
@@ -553,30 +553,31 @@ class VonSEOWP_Frontend {
             );
         }
 
-        if (has_site_icon()) {
-            // Organizations have a logo; a Person is represented by an image.
+        // Organizations have a logo; a Person is represented by an image.
+        $entity_image = has_site_icon() ? (string) get_site_icon_url(512) : '';
+        if ($entity_image === '' && $schema_type === 'Organization') {
+            // Without a site icon, an organization's theme logo is still its logo when it meets Google's 112px minimum.
+            $custom_logo = (int) get_theme_mod('custom_logo');
+            $logo = $custom_logo ? wp_get_attachment_image_src($custom_logo, 'full') : false;
+            if (is_array($logo) && !empty($logo[0]) && (int) ($logo[1] ?? 0) >= 112 && (int) ($logo[2] ?? 0) >= 112) {
+                $entity_image = (string) $logo[0];
+            }
+        }
+        if ($entity_image !== '') {
             $entity[$schema_type === 'Person' ? 'image' : 'logo'] = array(
                 '@type' => 'ImageObject',
-                'url' => get_site_icon_url(512)
+                'url' => $entity_image
             );
         }
         $schema['@graph'][] = $entity;
 
-        // 2. WebSite with SearchAction
+        // 2. WebSite. No SearchAction: Google retired the sitelinks search box that used it.
         $schema['@graph'][] = array(
             '@type' => 'WebSite',
             '@id' => home_url('/#website'),
             'url' => home_url(),
             'name' => $site_name,
             'publisher' => array('@id' => home_url('/#' . strtolower($schema_type))),
-            'potentialAction' => array(
-                '@type' => 'SearchAction',
-                'target' => array(
-                    '@type' => 'EntryPoint',
-                    'urlTemplate' => home_url('/?s={search_term_string}')
-                ),
-                'query-input' => 'required name=search_term_string'
-            )
         );
 
         // 3. BlogPosting (for singular posts/pages)
