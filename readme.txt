@@ -143,6 +143,12 @@ When an authorized editor requests a Competitor scan, the WordPress server fetch
 = llms.txt =
 This is a public, curated text endpoint, not an access-control feature or automatic protected-post export. Publish only material intended for public reading. When search-engine visibility is off, or the feature is disabled, both the rewritten endpoint and its query alias return an uncached 404 with noindex/nofollow instead of curated/default text.
 
+== Screenshots ==
+
+1. Site Identity settings for the title separator, site title and tagline.
+2. Search snippet length and Google-Extended controls on the Robots.txt tab.
+3. URL Inspector showing resolved metadata, value sources and sitemap eligibility.
+
 == Changelog ==
 
 = 2.5.6 =

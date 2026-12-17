@@ -72,7 +72,7 @@ vonseowp_native_title_check(wp_title('|', false, 'right') === '', 'Empty homepag
 
 $canonical = new ReflectionMethod($frontend, 'get_canonical_url');
 if (PHP_VERSION_ID < 80100) $canonical->setAccessible(true);
-$canonical_options = array('show_on_front' => 'posts', 'page_for_posts' => 0);
+$canonical_options = array('show_on_front' => 'posts', 'page_on_front' => 0, 'page_for_posts' => 0);
 foreach (array_keys($canonical_options) as $key) {
     add_filter('pre_option_' . $key, static function () use ($key) { return $GLOBALS['canonical_options'][$key]; }, 20);
 }
@@ -85,10 +85,16 @@ foreach (array('/%postname%/', '') as $structure) {
     $wp_rewrite->use_trailing_slashes = substr($structure, -1) === '/';
     foreach (array('home', 'blog') as $context) {
         $canonical_options['show_on_front'] = $context === 'home' ? 'posts' : 'page';
+        $canonical_options['page_on_front'] = $context === 'home' ? 0 : 999997;
         $canonical_options['page_for_posts'] = $context === 'home' ? 0 : $blog_page->ID;
         foreach (array(1, 2) as $page_number) {
             $wp_query = new WP_Query();
             $wp_query->is_home = true;
+            if ($context === 'blog') {
+                $wp_query->is_posts_page = true;
+                $wp_query->queried_object = $blog_page;
+                $wp_query->queried_object_id = $blog_page->ID;
+            }
             $wp_query->is_paged = $page_number > 1;
             $wp_query->set('paged', $page_number);
             $post = null;
