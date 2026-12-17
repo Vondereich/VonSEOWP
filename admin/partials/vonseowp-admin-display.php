@@ -805,14 +805,14 @@ if (false) {
                             </div>
 
                             <div class="von-llm-info-box" style="background: #f0f9ff; border: 1px solid #bae6fd; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
-                                <div style="display: flex; align-items: center; justify-content: space-between;">
-                                    <div>
+                                <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;">
+                                    <div style="min-width: 0; overflow-wrap: anywhere;">
                                         <strong style="color: #0369a1; display: block; margin-bottom: 4px;"><?php esc_html_e('Live View', 'vonseo'); ?></strong>
                                         <a href="<?php echo esc_url(home_url('/llms.txt')); ?>" target="_blank" rel="noopener noreferrer" class="von-link" style="font-weight: bold;">
                                             <?php echo esc_html(home_url('/llms.txt')); ?> <span class="dashicons dashicons-external" style="font-size: 16px; width: 16px; height: 16px;"></span>
                                         </a>
                                     </div>
-                                    <div style="text-align: right;">
+                                    <div style="flex-shrink: 0;">
                                         <span class="von-badge-premium" style="background: <?php echo esc_attr($vonseowp_llms_enabled ? '#0ea5e9' : '#94a3b8'); ?>;"><?php echo esc_html($vonseowp_llms_enabled ? __('AEO Enabled', 'vonseo') : __('AEO Disabled', 'vonseo')); ?></span>
                                     </div>
                                 </div>
@@ -828,7 +828,7 @@ if (false) {
                             <div class="von-form-group">
                                 <label><?php esc_html_e('llms.txt Content (Markdown)', 'vonseo'); ?></label>
                                 <textarea name="vonseowp_settings[llms_txt_content]" id="vonseowp_llms_txt" class="von-input von-code-area" rows="15" placeholder="<?php esc_attr_e('# My Site Name...', 'vonseo'); ?>"><?php
-                                                                                                                                                                                                                        echo esc_textarea($vonseowp_options['llms_txt_content'] ?? "# " . get_bloginfo('name') . "\n\n> " . get_bloginfo('description') . "\n\n## Key Resources\n\n- [Home Page](" . home_url('/') . "): Main entry point.\n- [XML Sitemap](" . home_url('/sitemap.xml') . "): Full index of pages.\n\n## About\nCreated for AI Engine Optimization (AEO).");
+                                                                                                                                                                                                                        echo esc_textarea(!empty($vonseowp_options['llms_txt_content']) ? (string) $vonseowp_options['llms_txt_content'] : VonSEOWP_LLM::get_default_template());
                                                                                                                                                                                                                         ?></textarea>
                                 <div class="von-form-desc"><?php esc_html_e('Use Markdown format. This helps LLMs digest your site structure efficiently.', 'vonseo'); ?></div>
                             </div>

@@ -8,7 +8,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-17 10:24+0000\n"
+"POT-Creation-Date: 2026-12-17 10:58+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "X-Generator: VonSEO POT extractor\n"
@@ -30,7 +30,7 @@ msgstr ""
 msgid "Social Media"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:37 admin/partials/vonseowp-admin-display.php:234 admin/partials/vonseowp-admin-display.php:457 includes/class-vonseowp-admin.php:122 includes/class-vonseowp-llm.php:93
+#: admin/partials/vonseowp-admin-display.php:37 admin/partials/vonseowp-admin-display.php:234 admin/partials/vonseowp-admin-display.php:457 includes/class-vonseowp-llm.php:95
 msgid "XML Sitemap"
 msgstr ""
 
@@ -1607,36 +1607,12 @@ msgstr ""
 msgid "VonSEO"
 msgstr ""
 
-#: includes/class-vonseowp-admin.php:116
-msgid "Are you sure you want to reset robots.txt to recommended Pro rules?"
+#: includes/class-vonseowp-admin.php:113
+msgid "Reset robots.txt to the default rules?"
 msgstr ""
 
-#: includes/class-vonseowp-admin.php:117
-msgid "Are you sure you want to reset llms.txt to the recommended AEO template?"
-msgstr ""
-
-#: includes/class-vonseowp-admin.php:119 includes/class-vonseowp-llm.php:91
-msgid "Key Resources"
-msgstr ""
-
-#: includes/class-vonseowp-admin.php:120 includes/class-vonseowp-llm.php:92
-msgid "Home Page"
-msgstr ""
-
-#: includes/class-vonseowp-admin.php:121
-msgid "Main entry point."
-msgstr ""
-
-#: includes/class-vonseowp-admin.php:123
-msgid "Full index of pages."
-msgstr ""
-
-#: includes/class-vonseowp-admin.php:124 includes/class-vonseowp-llm.php:94
-msgid "About"
-msgstr ""
-
-#: includes/class-vonseowp-admin.php:125
-msgid "Created for AI Engine Optimization (AEO)."
+#: includes/class-vonseowp-admin.php:114
+msgid "Reset llms.txt to the default template?"
 msgstr ""
 
 #: includes/class-vonseowp-breadcrumbs.php:88
@@ -1721,15 +1697,27 @@ msgstr ""
 msgid "Competitor scans need the PHP DOM extension (DOMDocument)."
 msgstr ""
 
-#: includes/class-vonseowp-llm.php:92
+#: includes/class-vonseowp-llm.php:93
+msgid "Key Resources"
+msgstr ""
+
+#: includes/class-vonseowp-llm.php:94
+msgid "Home Page"
+msgstr ""
+
+#: includes/class-vonseowp-llm.php:94
 msgid "Main entry point for the website."
 msgstr ""
 
-#: includes/class-vonseowp-llm.php:93
+#: includes/class-vonseowp-llm.php:95
 msgid "Detailed index of all public pages for crawling."
 msgstr ""
 
-#: includes/class-vonseowp-llm.php:95
+#: includes/class-vonseowp-llm.php:96
+msgid "About"
+msgstr ""
+
+#: includes/class-vonseowp-llm.php:97
 msgid "This file provides a curated summary of site content for search crawlers and specialized data agents."
 msgstr ""
 

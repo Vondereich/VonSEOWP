@@ -76,7 +76,7 @@ jQuery(document).ready(function ($) {
     if (
       !confirm(
         vonseowp_admin_data.confirm_reset_robots ||
-          "Are you sure you want to reset robots.txt to recommended Pro rules?",
+          "Reset robots.txt to the default rules?",
       )
     )
       return;
@@ -91,44 +91,9 @@ jQuery(document).ready(function ($) {
   });
 
   // --- LLM RESET ---
+  // The default comes from the server, so the Reset button and the live endpoint always match.
   $("#von-reset-llm").on("click", function () {
-    if (
-      !confirm(
-        vonseowp_admin_data.confirm_reset_llm ||
-          "Are you sure you want to reset llms.txt to the recommended AEO template?",
-      )
-    )
-      return;
-
-    const siteName = vonseowp_admin_data.site_name || window.location.hostname;
-    const siteDesc = String(vonseowp_admin_data.site_desc || "").trim();
-    const homeUrl = String(
-      vonseowp_admin_data.home_url || window.location.origin,
-    ).replace(/\/+$/, "");
-
-    const llmTemplate = [
-      "# " + siteName,
-      "",
-      ...(siteDesc ? ["> " + siteDesc, ""] : []),
-      "## " + vonseowp_admin_data.llm_template.key_resources,
-      "",
-      "- [" +
-        vonseowp_admin_data.llm_template.home_page +
-        "](" +
-        homeUrl +
-        "/): " +
-        vonseowp_admin_data.llm_template.entry_point,
-      "- [" +
-        vonseowp_admin_data.llm_template.xml_sitemap +
-        "](" +
-        homeUrl +
-        "/sitemap.xml): " +
-        vonseowp_admin_data.llm_template.full_index,
-      "",
-      "## " + vonseowp_admin_data.llm_template.about,
-      vonseowp_admin_data.llm_template.aeo_footer,
-    ].join("\n");
-
-    $("#vonseowp_llms_txt").val(llmTemplate);
+    if (!confirm(vonseowp_admin_data.confirm_reset_llm || "Reset llms.txt to the default template?")) return;
+    $("#vonseowp_llms_txt").val(String(vonseowp_admin_data.default_llms_txt || ""));
   });
 });

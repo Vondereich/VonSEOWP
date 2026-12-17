@@ -147,6 +147,20 @@ assert(
   "Focus keywords must not be published in a meta keywords tag.",
 );
 
+const adminJs = read("admin/js/vonseowp-admin.js");
+assert(
+  /default_llms_txt/.test(read("includes/class-vonseowp-admin.php")) && /default_llms_txt/.test(adminJs) && !/aeo_footer/.test(adminJs),
+  "The llms.txt Reset button must use the server-side default template.",
+);
+
+const settingsPartial = read("admin/partials/vonseowp-admin-display.php");
+assert(
+  /public static function get_default_template\(\)/.test(read("includes/class-vonseowp-llm.php")) &&
+    /VonSEOWP_LLM::get_default_template\(\)/.test(settingsPartial) &&
+    !/Created for AI Engine Optimization/.test(settingsPartial),
+  "An unsaved llms.txt field must show the same default template as the public file.",
+);
+
 const llm = read("includes/class-vonseowp-llm.php");
 assert(
   !/wp_kses_post\s*\(/.test(llm) && /text\/plain/.test(llm) && /nosniff/.test(llm),

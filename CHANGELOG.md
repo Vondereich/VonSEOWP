@@ -13,6 +13,10 @@ All notable changes to the VonSEOWP plugin will be documented in this file.
 - **Meta Keywords**: Stop publishing focus keywords in a `<meta name="keywords">` tag. Focus keywords remain available to the editor analysis.
 - **Competitor User Agent**: Identify Competitor scans as `VonSEOWP-Bot/1.0`.
 
+### Fixed
+- **llms.txt Reset**: Reset to the same default template the public file uses, without promotional wording, and serve llms.txt with LF line endings.
+- **Small Screens**: Keep the llms.txt status badge, the Tutorial cards and the Site Audit actions inside their boxes on narrow screens.
+
 ## [2.5.4] - 2026-12-12
 
 ### Added

@@ -67,7 +67,7 @@ if (($argv[1] ?? '') === 'llm-public' || ($argv[1] ?? '') === 'llm-default') {
     /** @param mixed $value @return mixed */
     function apply_filters(string $hook, $value) { return $value; }
     $options['vonseowp_settings'] = array('enable_llms_txt' => 1,
-        'llms_txt_content' => $argv[1] === 'llm-public' ? "# Site\n\n> Summary & more\n\n- [Search](https://example.test/?s=a&b=c): 3 > 2" : '');
+        'llms_txt_content' => $argv[1] === 'llm-public' ? "# Site\r\n\r\n> Summary & more\r\n\r\n- [Search](https://example.test/?s=a&b=c): 3 > 2" : '');
     (new VonSEOWP_LLM())->render_llms_txt();
     throw new RuntimeException('The renderer must terminate the public response.');
 }
@@ -84,7 +84,7 @@ function vonseowp_indexing_run(string $mode): array {
 list($llm_output, $llm_errors, $llm_status) = vonseowp_indexing_run('llm-public');
 vonseowp_indexing_check($llm_status === 0 && $llm_errors === ''
     && $llm_output === "# Site\n\n> Summary & more\n\n- [Search](https://example.test/?s=a&b=c): 3 > 2",
-    'Public llms.txt must emit literal Markdown without HTML entities: ' . $llm_output);
+    'Public llms.txt must emit literal Markdown without HTML entities, with LF line endings: ' . json_encode($llm_output));
 list($llm_output, $llm_errors, $llm_status) = vonseowp_indexing_run('llm-default');
 vonseowp_indexing_check($llm_status === 0 && $llm_errors === '' && strpos($llm_output, "# Tom & Jerry's\n\n> Cats > dogs\n") === 0
     && strpos($llm_output, '&amp;') === false && strpos($llm_output, '&gt;') === false,

@@ -64,7 +64,7 @@ class VonSEOWP_LLM {
      * Get default llms.txt template
      */
     public function get_content(array $options): string {
-        return !empty($options['llms_txt_content']) ? (string) $options['llms_txt_content'] : $this->get_default_template();
+        return !empty($options['llms_txt_content']) ? (string) $options['llms_txt_content'] : self::get_default_template();
     }
 
     /**
@@ -72,7 +72,8 @@ class VonSEOWP_LLM {
      * sanitize_textarea_field(); this removes any remaining markup and NUL bytes without entity-encoding.
      */
     public static function prepare_plain_text(string $content): string {
-        return str_replace("\0", '', wp_strip_all_tags($content));
+        // Textarea submissions use CRLF; serve the conventional LF line endings for a web text file.
+        return str_replace(array("\r\n", "\r", "\0"), array("\n", "\n", ''), wp_strip_all_tags($content));
     }
 
     private static function decode_site_text(string $text): string {
@@ -80,7 +81,8 @@ class VonSEOWP_LLM {
         return html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
     }
 
-    private function get_default_template(): string {
+    /** Default llms.txt, also used by the Reset button in the settings screen. */
+    public static function get_default_template(): string {
         $site_name = self::decode_site_text((string) get_bloginfo('name'));
         $site_desc = trim(self::decode_site_text((string) get_bloginfo('description')));
         $home_url  = home_url('/');

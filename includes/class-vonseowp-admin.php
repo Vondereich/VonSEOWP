@@ -108,22 +108,10 @@ class VonSEOWP_Admin {
         wp_enqueue_script('vonseo-admin-js', VONSEOWP_URL . 'admin/js/vonseowp-admin.js', array('jquery'), VONSEOWP_VERSION, true);
 
         wp_localize_script('vonseo-admin-js', 'vonseowp_admin_data', array(
-            // Core stores these HTML-escaped; the llms.txt template is plain text.
-            'site_name' => html_entity_decode((string) get_bloginfo('name'), ENT_QUOTES | ENT_HTML5, 'UTF-8'),
-            'site_desc' => html_entity_decode((string) get_bloginfo('description'), ENT_QUOTES | ENT_HTML5, 'UTF-8'),
-            'home_url'  => home_url(),
             'default_robots_txt' => VonSEOWP_Frontend::get_default_robots_txt(),
-            'confirm_reset_robots' => __('Are you sure you want to reset robots.txt to recommended Pro rules?', 'vonseo'),
-            'confirm_reset_llm'    => __('Are you sure you want to reset llms.txt to the recommended AEO template?', 'vonseo'),
-            'llm_template' => array(
-                'key_resources' => __('Key Resources', 'vonseo'),
-                'home_page'     => __('Home Page', 'vonseo'),
-                'entry_point'   => __('Main entry point.', 'vonseo'),
-                'xml_sitemap'   => __('XML Sitemap', 'vonseo'),
-                'full_index'    => __('Full index of pages.', 'vonseo'),
-                'about'         => __('About', 'vonseo'),
-                'aeo_footer'    => __('Created for AI Engine Optimization (AEO).', 'vonseo')
-            )
+            'default_llms_txt' => class_exists('VonSEOWP_LLM') ? VonSEOWP_LLM::get_default_template() : '',
+            'confirm_reset_robots' => __('Reset robots.txt to the default rules?', 'vonseo'),
+            'confirm_reset_llm'    => __('Reset llms.txt to the default template?', 'vonseo'),
         ));
     }
 

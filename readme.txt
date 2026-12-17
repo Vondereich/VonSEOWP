@@ -149,6 +149,8 @@ This is a public, curated text endpoint, not an access-control feature or automa
 * Added a choice between Organization and Person structured data for the site.
 * Stopped publishing focus keywords in a meta keywords tag; they remain available to the editor analysis.
 * Changed the Competitor scan user agent to VonSEOWP-Bot/1.0.
+* Made the llms.txt Reset button use the same default template as the public file, and served llms.txt with LF line endings.
+* Fixed the llms.txt status badge, Tutorial cards and Site Audit actions overflowing on narrow screens.
 
 = 2.5.4 =
 * Added local SEO URL Inspector with bounded search, metadata sources and VonSEO sitemap eligibility explanations.
