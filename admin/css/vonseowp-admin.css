@@ -1022,14 +1022,13 @@ input:checked + .von-slider:before {
    POST LIST & QUICK EDIT
    ========================================================================== */
 
-/* SEO Columns */
-.column-vonseo_title,
-.column-vonseo_desc {
-  width: 150px !important;
-  max-width: 150px !important;
+/* SEO Columns: share the table with core columns so the post title keeps its room. */
+.fixed .column-vonseo_title,
+.fixed .column-vonseo_desc {
+  width: 9%;
 }
 
-/* Paksa truncation pada isi kandungan td */
+/* Long values stay on one line until hovered. */
 .column-vonseo_title,
 .column-vonseo_desc {
   white-space: nowrap !important;
@@ -1048,10 +1047,27 @@ input:checked + .von-slider:before {
   z-index: 99 !important;
 }
 
+.fixed .column-vonseo_score {
+  width: 5em;
+}
+
 .column-vonseo_score {
-  width: 65px !important;
   text-align: center !important;
   vertical-align: middle !important;
+}
+
+/* On narrower screens, keep only the score so the post title is not squeezed. */
+@media screen and (min-width: 783px) and (max-width: 1400px) {
+  .wp-list-table .column-vonseo_title,
+  .wp-list-table .column-vonseo_desc {
+    display: none;
+  }
+}
+
+@media screen and (min-width: 1401px) and (max-width: 1800px) {
+  .wp-list-table .column-vonseo_desc {
+    display: none;
+  }
 }
 
 .vonseo-score-badge {

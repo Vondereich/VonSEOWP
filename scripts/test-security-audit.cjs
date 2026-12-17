@@ -194,4 +194,15 @@ assert(
   "Settings tabs must not fall back to a sideways scrolling row, and the menu may hide them only after JavaScript runs.",
 );
 
+const sidebarCss = read("admin/css/vonseowp-sidebar.css");
+assert(
+  !/\.column-vonseo_(title|desc)[^{]*\{[^}]*width:\s*\d+px\s*!important/.test(adminCss) &&
+    /max-width:\s*1400px\)\s*\{\s*\.wp-list-table \.column-vonseo_title,\s*\.wp-list-table \.column-vonseo_desc\s*\{\s*display:\s*none/.test(adminCss),
+  "SEO list columns must not force fixed widths that squeeze the post title.",
+);
+assert(
+  /\.von-input-sm\s*\{\s*box-sizing:\s*border-box/.test(sidebarCss) && /\.von-btn-tool\s*\{\s*box-sizing:\s*border-box/.test(sidebarCss),
+  "Full-width editor fields and buttons must include padding in their width.",
+);
+
 console.log("Security audit regression tests passed");

@@ -159,6 +159,8 @@ This is a public, curated text endpoint, not an access-control feature or automa
 * Reworded the llms.txt screen and default file without promotional AEO claims, and noted that Google no longer shows FAQ rich results.
 * Refreshed the settings tab icons, header mark, System Health icon and support card, and added a keyboard focus outline to the tabs.
 * Changed the settings tabs to a menu on phones and tablets.
+* Fixed the post title column being squeezed in the Posts list; the SEO Title and SEO Desc columns now show only on wider screens.
+* Fixed the Schema Type field and schema test buttons overflowing the VonSEO editor panel.
 
 = 2.5.5 =
 * Added an Open in Search Console link to the URL Inspector and an Inspect link to Site Audit results.

@@ -16,6 +16,10 @@ All notable changes to the VonSEOWP plugin will be documented in this file.
 - **Settings Design**: Use line icons drawn for VonSEO in the settings tabs, the settings and Site Audit headers, and the System Health card, add a visible keyboard focus outline to the tabs, and restyle the support card.
 - **Settings Navigation on Small Screens**: Show the settings tabs in a menu on phones and tablets, instead of a sideways scrolling row.
 
+### Fixed
+- **Post List Columns**: Keep the post title readable in the Posts list. The SEO Title and SEO Desc columns no longer use fixed widths; SEO Desc shows on screens wider than 1800px and SEO Title on screens wider than 1400px, while the Score column always shows.
+- **Editor Schema Tab**: Keep the Schema Type field and the schema test buttons inside the VonSEO editor panel.
+
 ## [2.5.5] - 2026-12-17
 
 ### Added
