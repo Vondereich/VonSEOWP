@@ -24,7 +24,7 @@ class VonSEOWP_Settings_Transfer {
             'enable_og' => 'flag', 'breadcrumb_separator' => 'short_text',
             'enable_sitemap' => 'flag', 'sitemap_posts' => 'flag', 'sitemap_pages' => 'flag',
             'enable_404_log' => 'flag', 'redirects_list' => 'textarea',
-            'business_name' => 'text', 'address' => 'text', 'city' => 'text', 'state' => 'text',
+            'schema_org_type' => 'entity_type', 'business_name' => 'text', 'address' => 'text', 'city' => 'text', 'state' => 'text',
             'zip' => 'text', 'country' => 'text', 'phone' => 'text',
             'auto_image_alt' => 'flag', 'auto_image_title' => 'flag',
             'redirect_attachments' => 'flag', 'enable_rss_footer' => 'flag',
@@ -66,6 +66,8 @@ class VonSEOWP_Settings_Transfer {
             'toc_position' => 'before_first_heading', 'toc_min_headings' => 3);
         $export = array();
         foreach (self::fields() as $key => $type) {
+            // Organization is the default; leaving it out keeps exports importable by 2.5.4 and earlier.
+            if ($key === 'schema_org_type' && ($settings[$key] ?? '') !== 'Person') continue;
             $export[$key] = $settings[$key] ?? ($defaults[$key] ?? ($type === 'flag' ? 0 : ''));
             if ($type === 'flag') $export[$key] = in_array($export[$key], array(1, '1', true), true) ? 1 : 0;
             if ($type === 'headings') $export[$key] = (int) $export[$key];
@@ -112,6 +114,7 @@ class VonSEOWP_Settings_Transfer {
                 if ($type === 'separator') $valid = $valid && in_array($value, VonSEOWP_Admin::title_separators(), true);
                 if ($type === 'short_text') $valid = $valid && strlen($value) >= 1 && strlen($value) <= 5;
                 if ($type === 'position') $valid = $valid && in_array($value, array('before_first_heading', 'top'), true);
+                if ($type === 'entity_type') $valid = $valid && in_array($value, array('Organization', 'Person'), true);
             }
             if (!$valid) return new WP_Error('value', __('A setting has an invalid type or value. No settings were changed.', 'vonseo'));
         }

@@ -29,7 +29,9 @@ function add_filter(string $hook, callable $callback, int $priority = 10, int $a
 /** @param callable|string $callback */
 function remove_action(string $hook, $callback, int $priority = 10): void {}
 /** @param mixed $value @return mixed */
-function apply_filters(string $hook, $value) { return $value; }
+function apply_filters(string $hook, $value) {
+    return array_key_exists($hook, $GLOBALS['filter_overrides'] ?? array()) ? $GLOBALS['filter_overrides'][$hook] : $value;
+}
 function __(string $text, string $domain = ''): string { return $text; }
 /** @param mixed $default @return mixed */
 function get_option(string $name, $default = false) {
@@ -122,6 +124,13 @@ vonseowp_social_reset(array('show_on_front' => 'page', 'page_on_front' => 5, 'fr
 $head = vonseowp_social_head();
 vonseowp_social_check($head['og:title'] === 'Brand Home' && $head['twitter:title'] === 'Brand Home',
     'Static front page og:title must use the homepage title, got: ' . $head['og:title']);
+
+// 1b. Focus keywords are an editor-only input and never reach a public meta keywords tag.
+vonseowp_social_reset(array('posts' => array(6 => vonseowp_social_post(6, 'post', 'Keywords')), 'current' => 6,
+    'settings' => array('home_title' => 'Brand Home', 'home_desc' => 'Site wide description', 'keywords' => 'site, wide',
+        'seo_post_types' => array('post', 'page')),
+    'meta' => array(6 => array('_vonseowp_keywords' => 'secret focus, keyword'))));
+vonseowp_social_check(!isset(vonseowp_social_head()['keywords']), 'Focus keywords must not be published as a meta keywords tag.');
 
 // 2. Posts: SEO title, else post title; never the assembled document title.
 vonseowp_social_reset(array('posts' => array(7 => vonseowp_social_post(7, 'post', 'Post &#8211; Title')), 'current' => 7,

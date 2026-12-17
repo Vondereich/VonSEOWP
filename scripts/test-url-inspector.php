@@ -122,4 +122,17 @@ $reasons = $sitemap->inspect_entry($term)['reasons'];
 foreach (array('empty_term', 'noindex', 'term_canonical') as $reason) {
     vonseowp_social_check(in_array($reason, $reasons, true), 'Term sitemap reason missing: ' . $reason);
 }
+// Search Console link: a user-initiated link with an encoded property and URL; invalid properties fall back.
+$gsc = VonSEOWP_URL_Inspector::search_console_url('https://example.invalid/p/7/?a=1&b=2');
+vonseowp_social_check($gsc === 'https://search.google.com/search-console/inspect?resource_id=' . rawurlencode('https://example.invalid/')
+    . '&id=' . rawurlencode('https://example.invalid/p/7/?a=1&b=2'), 'Search Console link must encode the property and URL: ' . $gsc);
+$gsc_base = 'https://search.google.com/search-console/inspect?resource_id=';
+foreach (array('sc-domain:example.invalid' => 'sc-domain:example.invalid', 'https://www.example.invalid/' => 'https://www.example.invalid/',
+    'javascript:alert(1)' => 'https://example.invalid/', 'https://no-trailing-slash.invalid' => 'https://example.invalid/',
+    "sc-domain:example.invalid\n" => 'https://example.invalid/', 'sc-domain:bad host' => 'https://example.invalid/', 42 => 'https://example.invalid/') as $property => $expected) {
+    $GLOBALS['filter_overrides'] = array('vonseowp_search_console_property' => $property === 42 ? 42 : (string) $property);
+    vonseowp_social_check(strpos(VonSEOWP_URL_Inspector::search_console_url('https://example.invalid/x/'), $gsc_base . rawurlencode($expected) . '&') === 0,
+        'Search Console property must be validated: ' . json_encode($property));
+}
+unset($GLOBALS['filter_overrides']);
 echo 'URL Inspector tests passed (' . $assertions . ' inspector assertions; portable model).' . PHP_EOL;

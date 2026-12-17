@@ -24,7 +24,7 @@ function post_password_required(object $post): bool { return $GLOBALS['locked'];
 function get_post_meta(int $id, string $key, bool $single = false) { return $GLOBALS['meta'][$key] ?? ''; }
 function home_url(string $path = ''): string { return 'https://example.invalid' . $path; }
 function get_bloginfo(string $key): string { return $GLOBALS['site_name'] ?? 'Public site'; }
-function has_site_icon(): bool { return false; }
+function has_site_icon(): bool { return $GLOBALS['site_icon'] ?? false; }
 function has_post_thumbnail(int $id): bool { return false; }
 function has_excerpt(int $id): bool { return isset($GLOBALS['excerpt']); }
 function get_the_excerpt(int $id): string { return $GLOBALS['excerpt'] ?? ''; }
@@ -249,4 +249,22 @@ $filter_override = 'not an array';
 vonseowp_schema_check(is_array(VonSEOWP_Breadcrumbs::get_items()) && count(VonSEOWP_Breadcrumbs::get_items()) === 2,
     'Non-array breadcrumb filter results must fall back to the built trail.');
 unset($GLOBALS['filter_override']);
+// Site entity type: Organization by default, Person on request, anything else falls back.
+$site_icon = true;
+$settings = array('phone' => '+60 3-1234 5678', 'address' => '1 Jalan Contoh', 'business_name' => 'Ali Rahman');
+$organization = vonseowp_schema_entity();
+vonseowp_schema_check(isset($organization['logo'], $organization['contactPoint']) && !isset($organization['image']),
+    'Organizations keep a logo and contact point.');
+$settings['schema_org_type'] = 'Person';
+$person = null;
+foreach (vonseowp_schema_graph('') as $node) if (($node['@type'] ?? '') === 'Person' && strpos($node['@id'] ?? '', '#person') !== false) $person = $node;
+vonseowp_schema_check(is_array($person) && $person['name'] === 'Ali Rahman' && isset($person['image'], $person['telephone'], $person['address'])
+    && !isset($person['logo']) && !isset($person['contactPoint']), 'A Person uses image, telephone and address, without Organization-only fields.');
+$website = null;
+foreach (vonseowp_schema_graph('') as $node) if (($node['@type'] ?? '') === 'WebSite') $website = $node;
+vonseowp_schema_check(($website['publisher']['@id'] ?? '') === 'https://example.invalid/#person', 'WebSite publisher must reference the Person.');
+$settings['schema_org_type'] = 'Robot<script>';
+vonseowp_schema_check(vonseowp_schema_entity()['@type'] === 'Organization', 'Unknown stored entity types fall back to Organization.');
+$settings = array();
+$site_icon = false;
 echo 'Schema tests passed (' . $assertions . ' assertions; actual builder, modeled WordPress state)' . PHP_EOL;

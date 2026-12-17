@@ -14,7 +14,7 @@ VonSEO is a lightweight SEO plugin for WordPress. It stores its data in native W
 - SEO title, description, canonical URL, social description and noindex for categories, tags and selected public taxonomies.
 
 ### Structured data
-- Organization or local business details and WebSite markup.
+- Organization or Person details, local business information and WebSite markup.
 - Article, NewsArticle, BlogPosting, WebPage, Product, Product Review and Service per post.
 - FAQ and Video markup from editor fields, and BreadcrumbList from the breadcrumb trail.
 
@@ -32,7 +32,7 @@ VonSEO is a lightweight SEO plugin for WordPress. It stores its data in native W
 - Manual Competitor comparison of word count, headings, images and reading ease.
 - Automatic image ALT and title attributes from attachment titles, and an optional RSS footer link.
 - Settings export and import with a preview before changes are saved.
-- Local URL Inspector with metadata sources and VonSEO sitemap eligibility for the homepage, posts, pages and taxonomy terms.
+- Local URL Inspector with metadata sources and VonSEO sitemap eligibility for the homepage, posts, pages and taxonomy terms, with a link to Search Console URL Inspection.
 
 ## Installation
 
@@ -47,7 +47,7 @@ VonSEO has no telemetry or analytics tracking. Content analysis and Site Audit r
 ## FAQ
 
 **Does URL Inspector check Google indexing?**
-No. Open **VonSEO > URL Inspector**, select the homepage or find a post, page or taxonomy term by title/name or numeric ID, then select **Inspect**. It resolves local VonSEO metadata and explains sitemap eligibility without fetching a URL, changing content or contacting Google. Unpublished and password-protected post previews are withheld. Themes, redirects and other plugins can change the final public response; robots shown here are VonSEO's own directives, not the combined result of every robots filter.
+No. Open **VonSEO > URL Inspector**, select the homepage or find a post, page or taxonomy term by title/name or numeric ID, then select **Inspect**. It resolves local VonSEO metadata and explains sitemap eligibility without fetching a URL, changing content or contacting Google. For Google's own index status, use **Open in Search Console**, which opens Search Console URL Inspection in a new tab. Unpublished and password-protected post previews are withheld. Themes, redirects and other plugins can change the final public response; robots shown here are VonSEO's own directives, not the combined result of every robots filter.
 
 **Where is the content analyzer?**
 In the VonSEO sidebar/metabox when editing an enabled post, page or custom post type. It does not run on the public frontend.

@@ -2,13 +2,13 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: VonSEO 2.5.4\n"
+"Project-Id-Version: VonSEO 2.5.5\n"
 "Report-Msgid-Bugs-To: https://github.com/Vondereich/VonSEOWP/issues\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-20 13:16+0000\n"
+"POT-Creation-Date: 2026-12-17 10:24+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "X-Generator: VonSEO POT extractor\n"
@@ -30,11 +30,11 @@ msgstr ""
 msgid "Social Media"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:37 admin/partials/vonseowp-admin-display.php:234 admin/partials/vonseowp-admin-display.php:449 includes/class-vonseowp-admin.php:122 includes/class-vonseowp-llm.php:93
+#: admin/partials/vonseowp-admin-display.php:37 admin/partials/vonseowp-admin-display.php:234 admin/partials/vonseowp-admin-display.php:457 includes/class-vonseowp-admin.php:122 includes/class-vonseowp-llm.php:93
 msgid "XML Sitemap"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:40 admin/partials/vonseowp-admin-display.php:456
+#: admin/partials/vonseowp-admin-display.php:40 admin/partials/vonseowp-admin-display.php:464
 msgid "Redirects"
 msgstr ""
 
@@ -42,11 +42,11 @@ msgstr ""
 msgid "Local SEO"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:46 admin/partials/vonseowp-admin-display.php:367
+#: admin/partials/vonseowp-admin-display.php:46 admin/partials/vonseowp-admin-display.php:375
 msgid "Image SEO"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:49 admin/partials/vonseowp-admin-display.php:394 admin/partials/vonseowp-admin-display.php:409 admin/partials/vonseowp-admin-display.php:409 includes/class-vonseowp-toc.php:308
+#: admin/partials/vonseowp-admin-display.php:49 admin/partials/vonseowp-admin-display.php:402 admin/partials/vonseowp-admin-display.php:417 admin/partials/vonseowp-admin-display.php:417 includes/class-vonseowp-toc.php:308
 msgid "Table of Contents"
 msgstr ""
 
@@ -82,7 +82,7 @@ msgstr ""
 msgid "Support ongoing maintenance and free updates for VonSEO."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:78 admin/partials/vonseowp-admin-display.php:599
+#: admin/partials/vonseowp-admin-display.php:78 admin/partials/vonseowp-admin-display.php:607
 msgid "Buy me a coffee"
 msgstr ""
 
@@ -263,660 +263,676 @@ msgid "* Showing last 50 unique 404s. To limit database writes, repeat hits on t
 msgstr ""
 
 #: admin/partials/vonseowp-admin-display.php:327
-msgid "Local Business Info"
+msgid "Organization or Person"
 msgstr ""
 
 #: admin/partials/vonseowp-admin-display.php:328
-msgid "Populate your Organization Schema with location data."
+msgid "Details used in the site's Organization or Person structured data."
 msgstr ""
 
 #: admin/partials/vonseowp-admin-display.php:332
-msgid "Business Name"
+msgid "This site represents"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:336
-msgid "Address"
+#: admin/partials/vonseowp-admin-display.php:334
+msgid "An organization or business"
+msgstr ""
+
+#: admin/partials/vonseowp-admin-display.php:335
+msgid "A person"
 msgstr ""
 
 #: admin/partials/vonseowp-admin-display.php:337
-msgid "123 SEO Street"
+msgid "Choose Person for a personal site. Enter the business or person name below; if it is empty, the Site Title is used."
 msgstr ""
 
 #: admin/partials/vonseowp-admin-display.php:340
-msgid "City"
+msgid "Name"
 msgstr ""
 
 #: admin/partials/vonseowp-admin-display.php:344
-msgid "State / Province"
+msgid "Address"
+msgstr ""
+
+#: admin/partials/vonseowp-admin-display.php:345
+msgid "123 SEO Street"
 msgstr ""
 
 #: admin/partials/vonseowp-admin-display.php:348
-msgid "Zip / Postal Code"
+msgid "City"
 msgstr ""
 
 #: admin/partials/vonseowp-admin-display.php:352
-msgid "Country"
+msgid "State / Province"
 msgstr ""
 
 #: admin/partials/vonseowp-admin-display.php:356
+msgid "Zip / Postal Code"
+msgstr ""
+
+#: admin/partials/vonseowp-admin-display.php:360
+msgid "Country"
+msgstr ""
+
+#: admin/partials/vonseowp-admin-display.php:364
 msgid "Phone Number"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:368
+#: admin/partials/vonseowp-admin-display.php:376
 msgid "Automatically optimize image attributes."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:376
+#: admin/partials/vonseowp-admin-display.php:384
 msgid "Auto-Generate ALT Tags"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:377
+#: admin/partials/vonseowp-admin-display.php:385
 msgid "Uses filename (e.g., \"my-image.jpg\" -> \"My Image\") if ALT is missing."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:384
+#: admin/partials/vonseowp-admin-display.php:392
 msgid "Auto-Generate Title Tags"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:395
+#: admin/partials/vonseowp-admin-display.php:403
 msgid "Automatically generate a table of contents for your posts."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:403
+#: admin/partials/vonseowp-admin-display.php:411
 msgid "Enable Automatic TOC"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:404
+#: admin/partials/vonseowp-admin-display.php:412
 msgid "Automatically injects a TOC into your posts."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:408
+#: admin/partials/vonseowp-admin-display.php:416
 msgid "TOC Title"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:413
+#: admin/partials/vonseowp-admin-display.php:421
 msgid "TOC Position"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:415
+#: admin/partials/vonseowp-admin-display.php:423
 msgid "Before first heading (Recommended)"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:416
+#: admin/partials/vonseowp-admin-display.php:424
 msgid "At the very top"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:421
+#: admin/partials/vonseowp-admin-display.php:429
 msgid "Minimum Headings"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:423
+#: admin/partials/vonseowp-admin-display.php:431
 msgid "Only show TOC if the post has at least this many headings."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:427 admin/partials/vonseowp-admin-display.php:621
+#: admin/partials/vonseowp-admin-display.php:435 admin/partials/vonseowp-admin-display.php:629
 msgid "Shortcode"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:429
+#: admin/partials/vonseowp-admin-display.php:437
 msgid "Use this shortcode to place the TOC anywhere in your content."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:440
+#: admin/partials/vonseowp-admin-display.php:448
 msgid "How to Use VonSEO"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:441
+#: admin/partials/vonseowp-admin-display.php:449
 msgid "Setup, publishing and archive SEO."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:446
+#: admin/partials/vonseowp-admin-display.php:454
 msgid "1. XML Sitemaps"
 msgstr ""
 
 #. translators: 1: XML Sitemap tab name, 2: Sitemap URL
-#: admin/partials/vonseowp-admin-display.php:449
+#: admin/partials/vonseowp-admin-display.php:457
 #, php-format
 msgid "Enable it in the %1$s tab, then open %2$s to check the output. Submit that URL in your search-engine webmaster tools. A sitemap supports discovery but does not guarantee indexing."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:453
+#: admin/partials/vonseowp-admin-display.php:461
 msgid "2. Redirection Manager"
 msgstr ""
 
 #. translators: 1: Redirects tab name, 2: Example format
-#: admin/partials/vonseowp-admin-display.php:456
+#: admin/partials/vonseowp-admin-display.php:464
 #, php-format
 msgid "Enable 404 logging in the %1$s tab when needed. Add a redirect using %2$s, save, then test the old URL. Choose a relevant replacement and avoid redirect chains."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:460
+#: admin/partials/vonseowp-admin-display.php:468
 msgid "3. Content Analysis"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:461
+#: admin/partials/vonseowp-admin-display.php:469
 msgid "Choose SEO Content Types in General and save. Open an enabled post, page or custom post type, then enter a focus keyword and review the VonSEO fields. Save the content to persist your SEO title, description and social overrides."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:464
+#: admin/partials/vonseowp-admin-display.php:472
 msgid "4. Local SEO"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:465
+#: admin/partials/vonseowp-admin-display.php:473
 msgid "Enter accurate business details in Local SEO only if they apply to your site. These details can appear in public structured data; do not enter private contact information."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:468
+#: admin/partials/vonseowp-admin-display.php:476
 msgid "5. Image SEO"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:469
+#: admin/partials/vonseowp-admin-display.php:477
 msgid "Auto-Generate ALT Tags uses the filename when ALT text is missing. Review image descriptions yourself: a filename fallback cannot determine what an image actually shows."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:472
+#: admin/partials/vonseowp-admin-display.php:480
 msgid "6. Category and Tag SEO"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:473
+#: admin/partials/vonseowp-admin-display.php:481
 msgid "Choose SEO Taxonomies in General and save. Categories and tags are selected by default. Open Posts > Categories or Posts > Tags, then add or edit a term. Set its SEO Title, Meta Description and optional Social Description, then save the term. Selected custom taxonomies use their own WordPress term screen."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:476
+#: admin/partials/vonseowp-admin-display.php:484
 msgid "7. Canonical and Noindex"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:477
+#: admin/partials/vonseowp-admin-display.php:485
 msgid "Leave an archive Canonical URL empty for its native URL. Use an override only when another absolute HTTP(S) URL is the preferred page. Overrides apply to page one; paginated archives keep their own canonicals. Noindex and explicit-canonical terms are excluded from the sitemap, as are empty terms. Noindex is a crawler instruction, not access control."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:480
+#: admin/partials/vonseowp-admin-display.php:488
 msgid "8. Site Audit"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:481
+#: admin/partials/vonseowp-admin-display.php:489
 msgid "Open VonSEO > SEO Audit and run the audit. Use Previous/Next to review 25 published content items per batch. This is a local settings/content check, not a search-engine ranking or indexing report; taxonomy term editors are not part of this audit list."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:484
+#: admin/partials/vonseowp-admin-display.php:492
 msgid "9. Optional IndexNow"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:485
+#: admin/partials/vonseowp-admin-display.php:493
 msgid "Enable IndexNow in Advanced only if you want external URL notifications. Eligible published content is queued for at least 60 seconds and rechecked before delivery; WordPress cron or site traffic can delay it. Password-protected, noindex and unpublished content is excluded. Term-archive saves do not send IndexNow notifications."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:488
+#: admin/partials/vonseowp-admin-display.php:496
 msgid "10. Table of Contents"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:489
+#: admin/partials/vonseowp-admin-display.php:497
 msgid "Configure the heading threshold and position in Table of Contents, or insert the [vonseo_toc] shortcode. The post editor can disable automatic insertion for individual content. Preview the page and check the heading links before publishing."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:492
+#: admin/partials/vonseowp-admin-display.php:500
 msgid "11. Import / Export Settings"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:493
+#: admin/partials/vonseowp-admin-display.php:501
 msgid "Export supported site settings as JSON in Import / Export. Upload a VonSEO JSON file, review the changes, then confirm. Site Title and Tagline also update WordPress General Settings. Tokens, IndexNow consent/key, posts, term metadata and media files are excluded; URLs are not rewritten. Keep exports private and review destination URLs before confirming."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:494
+#: admin/partials/vonseowp-admin-display.php:502
 msgid "Import previews use local WordPress transient storage and are restricted to the administrator who uploaded the file. Access expires after 10 minutes; WordPress transient cleanup removes expired entries. Confirmation or cancellation removes the preview. No import file is saved to the Media Library or sent to an external service."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:503
+#: admin/partials/vonseowp-admin-display.php:511
 msgid "Setup Checklist"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:507
+#: admin/partials/vonseowp-admin-display.php:515
 msgid "Set your homepage title and description."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:508
+#: admin/partials/vonseowp-admin-display.php:516
 msgid "Select your SEO Content Types and SEO Taxonomies, then save."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:509
+#: admin/partials/vonseowp-admin-display.php:517
 msgid "Add your social media profiles."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:510
+#: admin/partials/vonseowp-admin-display.php:518
 msgid "Enable and inspect the XML sitemap; review archive canonical/noindex choices."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:511
+#: admin/partials/vonseowp-admin-display.php:519
 msgid "Configure local business info if you have a physical location."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:518
+#: admin/partials/vonseowp-admin-display.php:526
 msgid "Pro Tips"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:522
+#: admin/partials/vonseowp-admin-display.php:530
 msgid "Check Canonicals:"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:522
+#: admin/partials/vonseowp-admin-display.php:530
 msgid "Prefer native self-referencing URLs unless you intentionally choose another canonical. Search engines decide whether to accept canonical hints."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:525
+#: admin/partials/vonseowp-admin-display.php:533
 msgid "Review 404s:"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:525
+#: admin/partials/vonseowp-admin-display.php:533
 msgid "Inspect logged errors and redirect only when a relevant replacement exists. Some missing URLs should remain 404 responses."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:528
+#: admin/partials/vonseowp-admin-display.php:536
 msgid "Alt Text Matters:"
 msgstr ""
 
 #. translators: 1: Example filename, 2: Example converted text
-#: admin/partials/vonseowp-admin-display.php:530
+#: admin/partials/vonseowp-admin-display.php:538
 #, php-format
 msgid "Always use descriptive filenames for images. Our Image SEO will turn %1$s into %2$s automatically!"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:539
+#: admin/partials/vonseowp-admin-display.php:547
 msgid "Frequently Asked Questions"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:543
+#: admin/partials/vonseowp-admin-display.php:551
 msgid "Where is my sitemap?"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:544
+#: admin/partials/vonseowp-admin-display.php:552
 msgid "Your sitemap is generated dynamically at /sitemap.xml. No physical file is created, keeping your server clean."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:547
+#: admin/partials/vonseowp-admin-display.php:555
 msgid "Does a high SEO score guarantee rankings?"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:548
+#: admin/partials/vonseowp-admin-display.php:556
 msgid "No. The score summarizes local editorial checks. Use it to review useful titles, descriptions, structure and links, not as a ranking prediction or a reason to repeat keywords unnaturally."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:551
+#: admin/partials/vonseowp-admin-display.php:559
 msgid "Will this slow down my site?"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:552
+#: admin/partials/vonseowp-admin-display.php:560
 msgid "VonSEO uses native WordPress storage and bounded audit/sitemap batches. Actual performance depends on your hosting, content, theme and other plugins."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:559
+#: admin/partials/vonseowp-admin-display.php:567
 msgid "SEO & Indexing Disclaimer"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:562
+#: admin/partials/vonseowp-admin-display.php:570
 msgid "VonSEO provides technical and editorial SEO tools. Installing or using this plugin does not guarantee that your website or any page will be crawled, indexed, ranked or displayed by Google or any other search engine. No indexing deadline, ranking position, traffic increase or rich result is promised."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:563
+#: admin/partials/vonseowp-admin-display.php:571
 msgid "Sitemaps, metadata, structured data, canonical hints and optional IndexNow notifications support SEO workflows; they do not force search engines to accept or index a URL. Search engines independently decide what to crawl, index and show. VonSEO scores are internal editorial checks, not Google scores or proof of indexing."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:564
+#: admin/partials/vonseowp-admin-display.php:572
 msgid "Google Search Essentials"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:570
+#: admin/partials/vonseowp-admin-display.php:578
 msgid "Privacy & Data Policy"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:573
+#: admin/partials/vonseowp-admin-display.php:581
 msgid "Local data and public output"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:574
+#: admin/partials/vonseowp-admin-display.php:582
 msgid "VonSEO has no built-in telemetry or analytics tracking. It stores settings in WordPress options and SEO fields in post/term metadata, without custom database tables. Content analysis runs in your browser and Site Audit runs on your WordPress server. Public metadata, schema and business details are readable by visitors and crawlers; publish only information intended for the public."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:575
+#: admin/partials/vonseowp-admin-display.php:583
 msgid "Optional local diagnostics and browser preferences"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:576
+#: admin/partials/vonseowp-admin-display.php:584
 msgid "If you enable 404 logging, VonSEO stores up to 50 requested URLs locally, with a hit count and last-hit time. URLs can include query strings and personal information; avoid sensitive URL parameters. This log does not store visitor IP addresses or user-agent strings. Turning logging off stops new entries but does not erase existing ones; deleting the plugin removes the local 404 log. The settings screen uses browser sessionStorage only to remember the active settings tab, not to identify visitors or send tracking data."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:577
+#: admin/partials/vonseowp-admin-display.php:585
 msgid "Optional IndexNow requests"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:578
+#: admin/partials/vonseowp-admin-display.php:586
 msgid "IndexNow defaults to off unless you previously enabled it. When enabled, your server sends eligible canonical content URLs, site hostname, verification key and key-file location to Bing and Yandex. Those services also receive ordinary HTTP request information such as the server IP address. Draft text, post bodies and SEO descriptions are not sent. Turn IndexNow off in Advanced to stop future notifications; deactivation also clears queued events. A delivered request cannot be recalled."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:579
+#: admin/partials/vonseowp-admin-display.php:587
 msgid "IndexNow documentation"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:579
+#: admin/partials/vonseowp-admin-display.php:587
 msgid "Microsoft privacy"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:579
+#: admin/partials/vonseowp-admin-display.php:587
 msgid "Yandex privacy"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:580
+#: admin/partials/vonseowp-admin-display.php:588
 msgid "Manual Competitor scans"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:581
+#: admin/partials/vonseowp-admin-display.php:589
 msgid "Only an authorized editor can request a Competitor scan for enabled content. Your server fetches the URL that editor enters; the destination can see the requested URL, server IP address and normal request headers. Editor drafts are not uploaded to that destination or an AI service. Results use a WordPress transient with a 12-hour expiry. The destination website has its own privacy policy."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:582
+#: admin/partials/vonseowp-admin-display.php:590
 msgid "Manual validation and external links"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:583
-msgid "Schema testing buttons open Google or Schema.org and pass a page URL, falling back to the current editor URL if a permalink is unavailable. The external service receives normal browser request information; inspect the URL before submitting confidential addresses. Documentation and donation links also lead to third-party sites with their own privacy policies. These are user-initiated links, not background telemetry."
+#: admin/partials/vonseowp-admin-display.php:591
+msgid "Schema testing buttons open Google or Schema.org and pass a page URL, falling back to the current editor URL if a permalink is unavailable. The URL Inspector's Open in Search Console button opens Google Search Console with the site address and the inspected URL. The external service receives normal browser request information; inspect the URL before submitting confidential addresses. Documentation and donation links also lead to third-party sites with their own privacy policies. These are user-initiated links, not background telemetry."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:584
+#: admin/partials/vonseowp-admin-display.php:592
 msgid "Public llms.txt"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:585
+#: admin/partials/vonseowp-admin-display.php:593
 msgid "When enabled on a public site, llms.txt is a public text endpoint, not a private document or an access-control mechanism. Manually curated text and links are not checked individually for password/noindex eligibility. Do not put secrets or private links there. Disabling the endpoint or making the site non-public returns a 404, but cannot erase copies already fetched by third parties."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:586
+#: admin/partials/vonseowp-admin-display.php:594
 msgid "Retention and removal"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:587
+#: admin/partials/vonseowp-admin-display.php:595
 msgid "Deactivation retains saved settings and SEO fields. Deleting VonSEO runs its settings and metadata cleanup, including taxonomy SEO fields and Competitor scan caches stored in the database; with a persistent object cache, cached scans instead expire within 12 hours. Site backups, hosting/server logs and data already received by external services are outside this cleanup. Adapt your public site privacy notice to the services and hosting you actually use; this plugin notice does not replace it."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:594
+#: admin/partials/vonseowp-admin-display.php:602
 msgid "Support independent development"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:595
+#: admin/partials/vonseowp-admin-display.php:603
 msgid "Support VonSEO development"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:596
+#: admin/partials/vonseowp-admin-display.php:604
 msgid "Your support helps fund maintenance, compatibility testing, and future updates."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:610
+#: admin/partials/vonseowp-admin-display.php:618
 msgid "Breadcrumbs Generator"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:611
+#: admin/partials/vonseowp-admin-display.php:619
 msgid "Display clean breadcrumbs in posts, pages, or theme templates using the new built-in generator."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:615
+#: admin/partials/vonseowp-admin-display.php:623
 msgid "Breadcrumb Separator"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:617
+#: admin/partials/vonseowp-admin-display.php:625
 msgid "Short values like \"/\", \">\", or \"|\" work best."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:626
+#: admin/partials/vonseowp-admin-display.php:634
 msgid "Theme Function"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:635
+#: admin/partials/vonseowp-admin-display.php:643
 msgid "URL Structure & Permalinks"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:636
+#: admin/partials/vonseowp-admin-display.php:644
 msgid "Advanced URL manipulation tools. Use with caution."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:644
+#: admin/partials/vonseowp-admin-display.php:652
 msgid "Redirect Attachment URLs"
 msgstr ""
 
 #. translators: %s: Example attachment URL
-#: admin/partials/vonseowp-admin-display.php:647
+#: admin/partials/vonseowp-admin-display.php:655
 #, php-format
 msgid "Redirects image attachment pages (e.g. %s) to the parent post. Highly recommended for SEO."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:656
+#: admin/partials/vonseowp-admin-display.php:664
 msgid "Enable RSS Footer Protection"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:657
+#: admin/partials/vonseowp-admin-display.php:665
 msgid "Auto-append a backlink to the original post in your RSS feed to prevent content theft."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:665
+#: admin/partials/vonseowp-admin-display.php:673
 msgid "IndexNow"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:666
+#: admin/partials/vonseowp-admin-display.php:674
 msgid "Deferred notifications require a working WordPress cron runner."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:674
+#: admin/partials/vonseowp-admin-display.php:682
 msgid "Enable IndexNow (Bing & Yandex)"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:676
+#: admin/partials/vonseowp-admin-display.php:684
 msgid "Automatically notifies search engines about new content."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:676
+#: admin/partials/vonseowp-admin-display.php:684
 msgid "Learn more"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:678
+#: admin/partials/vonseowp-admin-display.php:686
 msgid "IndexNow Status:"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:678
+#: admin/partials/vonseowp-admin-display.php:686
 msgid "Enabled"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:678
+#: admin/partials/vonseowp-admin-display.php:686
 msgid "Disabled"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:679
+#: admin/partials/vonseowp-admin-display.php:687
 msgid "Key:"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:679
+#: admin/partials/vonseowp-admin-display.php:687
 msgid "Auto-Generated on save"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:689
+#: admin/partials/vonseowp-admin-display.php:697
 msgid "System Health & Compatibility"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:690
+#: admin/partials/vonseowp-admin-display.php:698
 msgid "Technical status of your SEO environment."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:697
+#: admin/partials/vonseowp-admin-display.php:705
 msgid "PHP Version"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:700
+#: admin/partials/vonseowp-admin-display.php:708
 msgid "Required: 7.4+"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:703
+#: admin/partials/vonseowp-admin-display.php:711
 msgid "Permalinks"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:705
+#: admin/partials/vonseowp-admin-display.php:713
 msgid "Plain"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:706
+#: admin/partials/vonseowp-admin-display.php:714
 msgid "Required for Sitemap & LLM"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:709
+#: admin/partials/vonseowp-admin-display.php:717
 msgid "DOM & XPath"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:711
+#: admin/partials/vonseowp-admin-display.php:719
 msgid "Available"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:711
+#: admin/partials/vonseowp-admin-display.php:719
 msgid "Missing"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:712
+#: admin/partials/vonseowp-admin-display.php:720
 msgid "Required for Competitor Analysis"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:715
+#: admin/partials/vonseowp-admin-display.php:723
 msgid "Remote Requests"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:717
+#: admin/partials/vonseowp-admin-display.php:725
 msgid "cURL Ready"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:717
+#: admin/partials/vonseowp-admin-display.php:725
 msgid "Fopen Ready"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:718
+#: admin/partials/vonseowp-admin-display.php:726
 msgid "Required for IndexNow"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:744
+#: admin/partials/vonseowp-admin-display.php:752
 msgid "Advanced Robots.txt Editor"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:745
+#: admin/partials/vonseowp-admin-display.php:753
 msgid "Control how search engine crawlers access your site."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:749
+#: admin/partials/vonseowp-admin-display.php:757
 msgid "Robots.txt Content"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:753
+#: admin/partials/vonseowp-admin-display.php:761
 msgid "This content will override the default WordPress robots.txt output."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:758
+#: admin/partials/vonseowp-admin-display.php:766
 msgid "Reset to Recommended (Pro Rules)"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:766
+#: admin/partials/vonseowp-admin-display.php:774
 msgid "Robots.txt Guide"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:770
+#: admin/partials/vonseowp-admin-display.php:778
 msgid "User-agent: *"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:770
+#: admin/partials/vonseowp-admin-display.php:778
 msgid "means the rule applies to all crawlers."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:773
+#: admin/partials/vonseowp-admin-display.php:781
 msgid "Disallow: /path/"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:773
+#: admin/partials/vonseowp-admin-display.php:781
 msgid "blocks crawlers from visiting that specific folder."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:776
+#: admin/partials/vonseowp-admin-display.php:784
 msgid "Sitemap:"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:776
+#: admin/partials/vonseowp-admin-display.php:784
 msgid "helping Google find your sitemap quickly is an SEO best practice."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:786
+#: admin/partials/vonseowp-admin-display.php:794
 msgid "AI & LLM Optimization (llms.txt)"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:787
+#: admin/partials/vonseowp-admin-display.php:795
 msgid "Help AI models like OpenAI, Claude, and Perplexity understand your site better."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:795
+#: admin/partials/vonseowp-admin-display.php:803
 msgid "Enable llms.txt"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:796
+#: admin/partials/vonseowp-admin-display.php:804
 msgid "Expose a curated Markdown file at /llms.txt for AI crawlers."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:802
+#: admin/partials/vonseowp-admin-display.php:810
 msgid "Live View"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:808
+#: admin/partials/vonseowp-admin-display.php:816
 msgid "AEO Enabled"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:808
+#: admin/partials/vonseowp-admin-display.php:816
 msgid "AEO Disabled"
 msgstr ""
 
 #. translators: %s: Settings page link
-#: admin/partials/vonseowp-admin-display.php:815
+#: admin/partials/vonseowp-admin-display.php:823
 #, php-format
 msgid "If the page above results in a 404, please go to %s and click \"Save Changes\" to activate the new URL."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:815
+#: admin/partials/vonseowp-admin-display.php:823
 msgid "Settings > Permalinks"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:821
+#: admin/partials/vonseowp-admin-display.php:829
 msgid "llms.txt Content (Markdown)"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:822
+#: admin/partials/vonseowp-admin-display.php:830
 msgid "# My Site Name..."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:825
+#: admin/partials/vonseowp-admin-display.php:833
 msgid "Use Markdown format. This helps LLMs digest your site structure efficiently."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:832
+#: admin/partials/vonseowp-admin-display.php:840
 msgid "What is llms.txt?"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:836
+#: admin/partials/vonseowp-admin-display.php:844
 msgid "AI Engine Optimization (AEO):"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:836
+#: admin/partials/vonseowp-admin-display.php:844
 msgid "Similar to SEO, but for AI search engines."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:839
+#: admin/partials/vonseowp-admin-display.php:847
 msgid "Clean Context:"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:839
+#: admin/partials/vonseowp-admin-display.php:847
 msgid "Providing Markdown instead of raw HTML saves AI \"tokens\" and prevents hallucinations."
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:845
+#: admin/partials/vonseowp-admin-display.php:853
 msgid "Reset to Recommended (AEO Template)"
 msgstr ""
 
-#: admin/partials/vonseowp-admin-display.php:851
+#: admin/partials/vonseowp-admin-display.php:859
 msgid "Save Changes"
 msgstr ""
 
@@ -1336,7 +1352,7 @@ msgstr ""
 msgid "Configuration checks performed without external requests."
 msgstr ""
 
-#: admin/partials/vonseowp-site-audit-display.php:121
+#: admin/partials/vonseowp-site-audit-display.php:121 admin/partials/vonseowp-url-inspector-display.php:92
 msgid "Status"
 msgstr ""
 
@@ -1370,11 +1386,11 @@ msgstr ""
 msgid "No content findings in the scanned sample."
 msgstr ""
 
-#: admin/partials/vonseowp-site-audit-display.php:170
+#: admin/partials/vonseowp-site-audit-display.php:170 admin/partials/vonseowp-url-inspector-display.php:19
 msgid "Content"
 msgstr ""
 
-#: admin/partials/vonseowp-site-audit-display.php:171
+#: admin/partials/vonseowp-site-audit-display.php:171 admin/partials/vonseowp-url-inspector-display.php:92
 msgid "Type"
 msgstr ""
 
@@ -1382,11 +1398,11 @@ msgstr ""
 msgid "Findings"
 msgstr ""
 
-#: admin/partials/vonseowp-site-audit-display.php:173
+#: admin/partials/vonseowp-site-audit-display.php:173 admin/partials/vonseowp-url-inspector-display.php:92
 msgid "Action"
 msgstr ""
 
-#: admin/partials/vonseowp-site-audit-display.php:179
+#: admin/partials/vonseowp-site-audit-display.php:179 admin/partials/vonseowp-site-audit-display.php:199
 msgid "(no title)"
 msgstr ""
 
@@ -1394,22 +1410,197 @@ msgstr ""
 msgid "Edit"
 msgstr ""
 
-#: admin/partials/vonseowp-site-audit-display.php:206
+#: admin/partials/vonseowp-site-audit-display.php:199 admin/partials/vonseowp-url-inspector-display.php:97
+msgid "Inspect"
+msgstr ""
+
+#: admin/partials/vonseowp-site-audit-display.php:211
 msgid "Audit batches"
 msgstr ""
 
-#: admin/partials/vonseowp-site-audit-display.php:215
+#: admin/partials/vonseowp-site-audit-display.php:220
 msgid "Previous 25"
 msgstr ""
 
 #. translators: 1: current batch number, 2: total number of batches
-#: admin/partials/vonseowp-site-audit-display.php:223
+#: admin/partials/vonseowp-site-audit-display.php:228
 #, php-format
 msgid "Batch %1$d of %2$d"
 msgstr ""
 
-#: admin/partials/vonseowp-site-audit-display.php:238
+#: admin/partials/vonseowp-site-audit-display.php:243
 msgid "Next 25"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:14 includes/class-vonseowp-url-inspector.php:24
+msgid "SEO URL Inspector"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:15
+msgid "Local VonSEO metadata and sitemap eligibility. This is not a Google index status check or a live crawl; themes and other plugins can change the final page output."
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:21
+msgid "Posts and pages"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:22
+msgid "Taxonomy terms"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:23
+msgid "Homepage"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:27
+msgid "Title, name or ID"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:30
+msgid "Find"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:37
+msgid "Inspection"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:39
+msgid "Edit content"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:40
+msgid "Open in Search Console"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:40
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:41
+msgid "Settings"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:45
+msgid "Open in Search Console shows Google's own index status for this URL in a new tab. VonSEO does not contact Google; you need access to the site's Search Console property."
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:46
+msgid "VonSEO sitemap"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:48
+msgid "Eligible for inclusion"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:48
+msgid "Excluded"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:50
+msgid "Listed once as the homepage URL."
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:57
+msgid "Public metadata preview is withheld for unpublished or password-protected content. Saved SEO fields remain available in the authorized editor."
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:68
+msgid "Document title"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:69
+msgid "Meta description"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:70 includes/class-vonseowp-taxonomies.php:84
+msgid "Canonical URL"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:71
+msgid "VonSEO robots"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:71
+msgid "Site visibility and enabled content noindex settings; other robots filters are not evaluated."
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:72
+msgid "Social title"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:72 admin/partials/vonseowp-url-inspector-display.php:73 admin/partials/vonseowp-url-inspector-display.php:74
+msgid "Social metadata disabled"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:73
+msgid "Social description"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:74
+msgid "Social image"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:75
+msgid "X (Twitter) card"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:75
+msgid "VonSEO social metadata settings"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:79
+msgid "Field"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:79
+msgid "Value"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:79
+msgid "Source"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:82
+msgid "Not output"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:90
+msgid "Content results"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:92
+msgid "Title / name"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:92
+msgid "Count"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:93
+msgid "No matching content."
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:95
+msgid "(No title)"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:101
+msgid "Content results pagination"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:102
+msgid "Previous"
+msgstr ""
+
+#. translators: %d: current results page.
+#. translators: %d: archive page number.
+#: admin/partials/vonseowp-url-inspector-display.php:103 includes/class-vonseowp-frontend.php:127 includes/class-vonseowp-frontend.php:136
+#, php-format
+msgid "Page %d"
+msgstr ""
+
+#: admin/partials/vonseowp-url-inspector-display.php:104
+msgid "Next"
 msgstr ""
 
 #: includes/class-vonseowp-admin.php:95 includes/class-vonseowp-admin.php:96
@@ -1452,27 +1643,27 @@ msgstr ""
 msgid "Breadcrumbs"
 msgstr ""
 
-#: includes/class-vonseowp-breadcrumbs.php:99
+#: includes/class-vonseowp-breadcrumbs.php:102
 msgid "Home"
 msgstr ""
 
 #. translators: %s: search query
-#: includes/class-vonseowp-breadcrumbs.php:141
+#: includes/class-vonseowp-breadcrumbs.php:144
 #, php-format
 msgid "Search results for \"%s\""
 msgstr ""
 
 #. translators: %s: author name
-#: includes/class-vonseowp-breadcrumbs.php:153
+#: includes/class-vonseowp-breadcrumbs.php:156
 #, php-format
 msgid "Articles by %s"
 msgstr ""
 
-#: includes/class-vonseowp-breadcrumbs.php:163
+#: includes/class-vonseowp-breadcrumbs.php:166
 msgid "Archives"
 msgstr ""
 
-#: includes/class-vonseowp-breadcrumbs.php:172
+#: includes/class-vonseowp-breadcrumbs.php:175
 msgid "404 Not Found"
 msgstr ""
 
@@ -1528,12 +1719,6 @@ msgstr ""
 
 #: includes/class-vonseowp-competitors.php:201
 msgid "Competitor scans need the PHP DOM extension (DOMDocument)."
-msgstr ""
-
-#. translators: %d: archive page number.
-#: includes/class-vonseowp-frontend.php:117 includes/class-vonseowp-frontend.php:126
-#, php-format
-msgid "Page %d"
 msgstr ""
 
 #: includes/class-vonseowp-llm.php:92
@@ -1748,7 +1933,7 @@ msgstr ""
 msgid "The post <a href=\"%1$s\">%1$s</a> appeared first on <a href=\"%2$s\">%3$s</a>."
 msgstr ""
 
-#: includes/class-vonseowp-settings-transfer.php:52 includes/class-vonseowp-settings-transfer.php:123
+#: includes/class-vonseowp-settings-transfer.php:52 includes/class-vonseowp-settings-transfer.php:126 includes/class-vonseowp-url-inspector.php:52 includes/class-vonseowp-url-inspector.php:158
 msgid "Administrator access is required."
 msgstr ""
 
@@ -1756,71 +1941,71 @@ msgstr ""
 msgid "The settings could not be encoded."
 msgstr ""
 
-#: includes/class-vonseowp-settings-transfer.php:78
+#: includes/class-vonseowp-settings-transfer.php:80
 msgid "The JSON file exceeds 128 KB."
 msgstr ""
 
-#: includes/class-vonseowp-settings-transfer.php:83
+#: includes/class-vonseowp-settings-transfer.php:85
 msgid "Use a valid VonSEO settings JSON file with format version 1."
 msgstr ""
 
-#: includes/class-vonseowp-settings-transfer.php:86
+#: includes/class-vonseowp-settings-transfer.php:88
 msgid "The file contains no settings."
 msgstr ""
 
-#: includes/class-vonseowp-settings-transfer.php:90
+#: includes/class-vonseowp-settings-transfer.php:92
 msgid "The file contains an unsupported or excluded setting."
 msgstr ""
 
-#: includes/class-vonseowp-settings-transfer.php:103
+#: includes/class-vonseowp-settings-transfer.php:105
 msgid "Enable the required public content types or taxonomies on this site before importing their selection."
 msgstr ""
 
-#: includes/class-vonseowp-settings-transfer.php:116
+#: includes/class-vonseowp-settings-transfer.php:119
 msgid "A setting has an invalid type or value. No settings were changed."
 msgstr ""
 
-#: includes/class-vonseowp-settings-transfer.php:131
+#: includes/class-vonseowp-settings-transfer.php:134
 msgid "The import preview could not be saved. Try again."
 msgstr ""
 
-#: includes/class-vonseowp-settings-transfer.php:155
+#: includes/class-vonseowp-settings-transfer.php:158
 msgid "The preview expired or belongs to another user. Upload the file again."
 msgstr ""
 
-#: includes/class-vonseowp-settings-transfer.php:157
+#: includes/class-vonseowp-settings-transfer.php:160
 msgid "Settings changed after this preview. Upload the file again to review the latest values."
 msgstr ""
 
-#: includes/class-vonseowp-settings-transfer.php:184
+#: includes/class-vonseowp-settings-transfer.php:187
 msgid "The import failed and restoration could not be verified. Check your database and restore your saved export."
 msgstr ""
 
-#: includes/class-vonseowp-settings-transfer.php:186
+#: includes/class-vonseowp-settings-transfer.php:189
 msgid "The import could not be saved. Previous settings were restored."
 msgstr ""
 
-#: includes/class-vonseowp-settings-transfer.php:191
+#: includes/class-vonseowp-settings-transfer.php:194
 msgid "Administrator POST access is required."
 msgstr ""
 
-#: includes/class-vonseowp-settings-transfer.php:200
+#: includes/class-vonseowp-settings-transfer.php:203
 msgid "Settings transfer"
 msgstr ""
 
-#: includes/class-vonseowp-settings-transfer.php:220
+#: includes/class-vonseowp-settings-transfer.php:223
 msgid "Choose a JSON file."
 msgstr ""
 
-#: includes/class-vonseowp-settings-transfer.php:226
+#: includes/class-vonseowp-settings-transfer.php:229
 msgid "Choose an uploaded .json file no larger than 128 KB."
 msgstr ""
 
-#: includes/class-vonseowp-settings-transfer.php:229
+#: includes/class-vonseowp-settings-transfer.php:232
 msgid "The uploaded file could not be read."
 msgstr ""
 
-#: includes/class-vonseowp-settings-transfer.php:247
+#: includes/class-vonseowp-settings-transfer.php:250
 msgid "Confirm the reviewed changes before importing."
 msgstr ""
 
@@ -1937,10 +2122,6 @@ msgid "No exact Disallow: / directive was found for wildcard crawlers."
 msgstr ""
 
 #: includes/class-vonseowp-taxonomies.php:84
-msgid "Canonical URL"
-msgstr ""
-
-#: includes/class-vonseowp-taxonomies.php:84
 msgid "Social Description"
 msgstr ""
 
@@ -1954,14 +2135,6 @@ msgstr ""
 
 #: includes/class-vonseowp-toc.php:312
 msgid "hide"
-msgstr ""
-
-#: vonseo.php:34
-msgid "VonSEO requires PHP 7.4 or higher to function properly. Please upgrade your PHP version."
-msgstr ""
-
-#: includes/class-vonseowp-url-inspector.php:24
-msgid "SEO URL Inspector"
 msgstr ""
 
 #: includes/class-vonseowp-url-inspector.php:25
@@ -1980,290 +2153,146 @@ msgstr ""
 msgid "This item has no public URL."
 msgstr ""
 
-#: includes/class-vonseowp-url-inspector.php:90
+#: includes/class-vonseowp-url-inspector.php:94
 msgid "WordPress did not resolve the selected content."
 msgstr ""
 
-#: includes/class-vonseowp-url-inspector.php:164
+#: includes/class-vonseowp-url-inspector.php:191
 msgid "Saved SEO description"
 msgstr ""
 
-#: includes/class-vonseowp-url-inspector.php:164
+#: includes/class-vonseowp-url-inspector.php:191
 msgid "Post excerpt"
 msgstr ""
 
-#: includes/class-vonseowp-url-inspector.php:165
+#: includes/class-vonseowp-url-inspector.php:192
 msgid "WordPress AI description"
 msgstr ""
 
-#: includes/class-vonseowp-url-inspector.php:165
+#: includes/class-vonseowp-url-inspector.php:192
 msgid "Content summary"
 msgstr ""
 
-#: includes/class-vonseowp-url-inspector.php:166
+#: includes/class-vonseowp-url-inspector.php:193
 msgid "Homepage description setting"
 msgstr ""
 
-#: includes/class-vonseowp-url-inspector.php:166
+#: includes/class-vonseowp-url-inspector.php:193
 msgid "WordPress tagline"
 msgstr ""
 
-#: includes/class-vonseowp-url-inspector.php:167
+#: includes/class-vonseowp-url-inspector.php:194
 msgid "Saved social image"
 msgstr ""
 
-#: includes/class-vonseowp-url-inspector.php:167
+#: includes/class-vonseowp-url-inspector.php:194
 msgid "Featured image"
 msgstr ""
 
-#: includes/class-vonseowp-url-inspector.php:168
+#: includes/class-vonseowp-url-inspector.php:195
 msgid "Default social image setting"
 msgstr ""
 
-#: includes/class-vonseowp-url-inspector.php:168
+#: includes/class-vonseowp-url-inspector.php:195
 msgid "WordPress site icon"
 msgstr ""
 
-#: includes/class-vonseowp-url-inspector.php:169
+#: includes/class-vonseowp-url-inspector.php:196
 msgid "Not set"
 msgstr ""
 
-#: includes/class-vonseowp-url-inspector.php:169
+#: includes/class-vonseowp-url-inspector.php:196
 msgid "WordPress URL"
 msgstr ""
 
-#: includes/class-vonseowp-url-inspector.php:170
+#: includes/class-vonseowp-url-inspector.php:197
 msgid "Canonical host setting"
 msgstr ""
 
-#: includes/class-vonseowp-url-inspector.php:170
+#: includes/class-vonseowp-url-inspector.php:197
 msgid "Saved taxonomy canonical"
 msgstr ""
 
-#: includes/class-vonseowp-url-inspector.php:171
+#: includes/class-vonseowp-url-inspector.php:198
 msgid "WordPress document title and filters"
 msgstr ""
 
-#: includes/class-vonseowp-url-inspector.php:171
+#: includes/class-vonseowp-url-inspector.php:198
 msgid "Saved taxonomy SEO title"
 msgstr ""
 
-#: includes/class-vonseowp-url-inspector.php:172
+#: includes/class-vonseowp-url-inspector.php:199
 msgid "Saved SEO title"
 msgstr ""
 
-#: includes/class-vonseowp-url-inspector.php:172
+#: includes/class-vonseowp-url-inspector.php:199
 msgid "Post title"
 msgstr ""
 
-#: includes/class-vonseowp-url-inspector.php:173
+#: includes/class-vonseowp-url-inspector.php:200
 msgid "Homepage title setting"
 msgstr ""
 
-#: includes/class-vonseowp-url-inspector.php:173
+#: includes/class-vonseowp-url-inspector.php:200
 msgid "Saved taxonomy SEO description"
 msgstr ""
 
-#: includes/class-vonseowp-url-inspector.php:174
+#: includes/class-vonseowp-url-inspector.php:201
 msgid "Taxonomy description summary"
 msgstr ""
 
-#: includes/class-vonseowp-url-inspector.php:174
+#: includes/class-vonseowp-url-inspector.php:201
 msgid "Saved social title"
 msgstr ""
 
-#: includes/class-vonseowp-url-inspector.php:175
+#: includes/class-vonseowp-url-inspector.php:202
 msgid "Saved social description"
 msgstr ""
 
-#: includes/class-vonseowp-url-inspector.php:179
+#: includes/class-vonseowp-url-inspector.php:206
 msgid "VonSEO sitemap is disabled; WordPress or another plugin may provide one."
 msgstr ""
 
-#: includes/class-vonseowp-url-inspector.php:180
+#: includes/class-vonseowp-url-inspector.php:207
 msgid "Search engine visibility is discouraged in WordPress Reading settings."
 msgstr ""
 
-#: includes/class-vonseowp-url-inspector.php:181
+#: includes/class-vonseowp-url-inspector.php:208
 msgid "The post is not published."
 msgstr ""
 
-#: includes/class-vonseowp-url-inspector.php:181
+#: includes/class-vonseowp-url-inspector.php:208
 msgid "The post is password-protected."
 msgstr ""
 
-#: includes/class-vonseowp-url-inspector.php:182
+#: includes/class-vonseowp-url-inspector.php:209
 msgid "The saved VonSEO noindex flag excludes this item."
 msgstr ""
 
-#: includes/class-vonseowp-url-inspector.php:183
+#: includes/class-vonseowp-url-inspector.php:210
 msgid "This content type is not selected for the VonSEO sitemap."
 msgstr ""
 
-#: includes/class-vonseowp-url-inspector.php:184
+#: includes/class-vonseowp-url-inspector.php:211
 msgid "This taxonomy is not enabled in VonSEO."
 msgstr ""
 
-#: includes/class-vonseowp-url-inspector.php:185
+#: includes/class-vonseowp-url-inspector.php:212
 msgid "The taxonomy term has no counted published content."
 msgstr ""
 
-#: includes/class-vonseowp-url-inspector.php:186
+#: includes/class-vonseowp-url-inspector.php:213
 msgid "A saved taxonomy canonical override excludes the native term URL."
 msgstr ""
 
-#: includes/class-vonseowp-url-inspector.php:187
+#: includes/class-vonseowp-url-inspector.php:214
 msgid "No valid static homepage is configured."
 msgstr ""
 
-#: includes/class-vonseowp-url-inspector.php:188
+#: includes/class-vonseowp-url-inspector.php:215
 msgid "The sitemap query excluded this item, possibly through a WordPress filter."
 msgstr ""
 
-#: admin/partials/vonseowp-url-inspector-display.php:9
-msgid "Local VonSEO metadata and sitemap eligibility. This is not a Google index status check or a live crawl; themes and other plugins can change the final page output."
-msgstr ""
-
-#: admin/partials/vonseowp-url-inspector-display.php:15
-msgid "Posts and pages"
-msgstr ""
-
-#: admin/partials/vonseowp-url-inspector-display.php:16
-msgid "Taxonomy terms"
-msgstr ""
-
-#: admin/partials/vonseowp-url-inspector-display.php:17
-msgid "Homepage"
-msgstr ""
-
-#: admin/partials/vonseowp-url-inspector-display.php:21
-msgid "Title, name or ID"
-msgstr ""
-
-#: admin/partials/vonseowp-url-inspector-display.php:24
-msgid "Find"
-msgstr ""
-
-#: admin/partials/vonseowp-url-inspector-display.php:31
-msgid "Inspection"
-msgstr ""
-
-#: admin/partials/vonseowp-url-inspector-display.php:33
-msgid "Edit content"
-msgstr ""
-
-#: admin/partials/vonseowp-url-inspector-display.php:34
-msgid "Settings"
-msgstr ""
-
-#: admin/partials/vonseowp-url-inspector-display.php:38
-msgid "VonSEO sitemap"
-msgstr ""
-
-#: admin/partials/vonseowp-url-inspector-display.php:40
-msgid "Eligible for inclusion"
-msgstr ""
-
-#: admin/partials/vonseowp-url-inspector-display.php:40
-msgid "Excluded"
-msgstr ""
-
-#: admin/partials/vonseowp-url-inspector-display.php:42
-msgid "Listed once as the homepage URL."
-msgstr ""
-
-#: admin/partials/vonseowp-url-inspector-display.php:49
-msgid "Public metadata preview is withheld for unpublished or password-protected content. Saved SEO fields remain available in the authorized editor."
-msgstr ""
-
-#: admin/partials/vonseowp-url-inspector-display.php:60
-msgid "Document title"
-msgstr ""
-
-#: admin/partials/vonseowp-url-inspector-display.php:61
-msgid "Meta description"
-msgstr ""
-
-#: admin/partials/vonseowp-url-inspector-display.php:63
-msgid "VonSEO robots"
-msgstr ""
-
-#: admin/partials/vonseowp-url-inspector-display.php:63
-msgid "Site visibility and enabled content noindex settings; other robots filters are not evaluated."
-msgstr ""
-
-#: admin/partials/vonseowp-url-inspector-display.php:64
-msgid "Social title"
-msgstr ""
-
-#: admin/partials/vonseowp-url-inspector-display.php:64
-msgid "Social metadata disabled"
-msgstr ""
-
-#: admin/partials/vonseowp-url-inspector-display.php:65
-msgid "Social description"
-msgstr ""
-
-#: admin/partials/vonseowp-url-inspector-display.php:66
-msgid "Social image"
-msgstr ""
-
-#: admin/partials/vonseowp-url-inspector-display.php:67
-msgid "X (Twitter) card"
-msgstr ""
-
-#: admin/partials/vonseowp-url-inspector-display.php:67
-msgid "VonSEO social metadata settings"
-msgstr ""
-
-#: admin/partials/vonseowp-url-inspector-display.php:71
-msgid "Field"
-msgstr ""
-
-#: admin/partials/vonseowp-url-inspector-display.php:71
-msgid "Value"
-msgstr ""
-
-#: admin/partials/vonseowp-url-inspector-display.php:71
-msgid "Source"
-msgstr ""
-
-#: admin/partials/vonseowp-url-inspector-display.php:74
-msgid "Not output"
-msgstr ""
-
-#: admin/partials/vonseowp-url-inspector-display.php:82
-msgid "Content results"
-msgstr ""
-
-#: admin/partials/vonseowp-url-inspector-display.php:84
-msgid "Title / name"
-msgstr ""
-
-#: admin/partials/vonseowp-url-inspector-display.php:84
-msgid "Count"
-msgstr ""
-
-#: admin/partials/vonseowp-url-inspector-display.php:85
-msgid "No matching content."
-msgstr ""
-
-#: admin/partials/vonseowp-url-inspector-display.php:87
-msgid "(No title)"
-msgstr ""
-
-#: admin/partials/vonseowp-url-inspector-display.php:89
-msgid "Inspect"
-msgstr ""
-
-#: admin/partials/vonseowp-url-inspector-display.php:93
-msgid "Content results pagination"
-msgstr ""
-
-#: admin/partials/vonseowp-url-inspector-display.php:94
-msgid "Previous"
-msgstr ""
-
-#: admin/partials/vonseowp-url-inspector-display.php:96
-msgid "Next"
+#: vonseo.php:33
+msgid "VonSEO requires PHP 7.4 or higher to function properly. Please upgrade your PHP version."
 msgstr ""

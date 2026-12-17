@@ -112,4 +112,9 @@ foreach (array('How to Use VonSEO', 'Category and Tag SEO', 'SEO & Indexing Disc
 }
 vonseowp_settings_check(strpos($help, 'Getting Started with VonSEOWP v2.0') === false
     && strpos($help, 'zero database bloat') === false, 'Stale tutorial version or absolute performance claim remains.');
+foreach (array('Organization' => 'Organization', 'Person' => 'Person', 'person' => 'Organization', 'Thing' => 'Organization', '' => 'Organization') as $input => $expected) {
+    vonseowp_settings_check($admin->sanitize_settings(array('schema_org_type' => (string) $input))['schema_org_type'] === $expected,
+        'Site entity type must be Organization or Person: ' . $input);
+}
+vonseowp_settings_check(strpos($help, 'name="vonseowp_settings[schema_org_type]"') !== false, 'The Organization/Person choice must render.');
 echo 'Settings tests passed (' . $assertions . ' assertions; modeled options lifecycle and help contracts)' . PHP_EOL;

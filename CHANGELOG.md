@@ -2,6 +2,17 @@
 
 All notable changes to the VonSEOWP plugin will be documented in this file.
 
+## [2.5.5] - 2026-12-17
+
+### Added
+- **Search Console Link**: Open Google Search Console URL Inspection for an inspected URL from the URL Inspector. The property defaults to the site URL and can be set with the `vonseowp_search_console_property` filter; VonSEO makes no request to Google.
+- **Site Audit Inspection**: Open the URL Inspector from each Site Audit result.
+- **Site Entity Type**: Choose whether the site's structured data represents an organization or a person.
+
+### Changed
+- **Meta Keywords**: Stop publishing focus keywords in a `<meta name="keywords">` tag. Focus keywords remain available to the editor analysis.
+- **Competitor User Agent**: Identify Competitor scans as `VonSEOWP-Bot/1.0`.
+
 ## [2.5.4] - 2026-12-12
 
 ### Added

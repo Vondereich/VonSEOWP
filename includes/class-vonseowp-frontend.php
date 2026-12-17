@@ -277,7 +277,6 @@ class VonSEOWP_Frontend {
         // Title handled by filter_document_title
         $home_desc = isset($options['home_desc']) ? trim((string) $options['home_desc']) : '';
         $desc = $home_desc !== '' ? $home_desc : get_bloginfo('description');
-        $keywords = $options['keywords'] ?? '';
         $image = $options['default_image'] ?? '';
         $image_is_site_icon = false;
         $url = $this->get_canonical_url();
@@ -293,10 +292,8 @@ class VonSEOWP_Frontend {
             $description = self::resolve_description_details($post);
             $desc = $description['value'];
             $sources['description'] = $description['source'];
-            $custom_keywords = get_post_meta($post->ID, '_vonseowp_keywords', true);
             $custom_image = self::http_url(get_post_meta($post->ID, '_vonseowp_image', true));
 
-            if ($custom_keywords) $keywords = $custom_keywords;
             if ($custom_image) {
                 $image = $custom_image;
                 $sources['image'] = 'post_image';
@@ -344,7 +341,6 @@ class VonSEOWP_Frontend {
             $desc = $taxonomy['description'];
             $term_meta = VonSEOWP_Taxonomies::get_metadata(VonSEOWP_Taxonomies::get_current());
             $sources['description'] = $term_meta['description'] !== '' ? 'term_description' : 'term_content';
-            $keywords = '';
             $social_desc = $taxonomy['social_desc'];
             if ((int) get_query_var('paged') < 2 && $taxonomy['url'] !== '') $url = $taxonomy['url'];
         }
@@ -393,7 +389,7 @@ class VonSEOWP_Frontend {
 
         $sources['social_title'] = $social_title ? 'social_title' : $sources['title'];
         $sources['social_description'] = $social_desc ? 'social_description' : $sources['description'];
-        return compact('title', 'desc', 'keywords', 'image', 'image_is_site_icon', 'canonical', 'type',
+        return compact('title', 'desc', 'image', 'image_is_site_icon', 'canonical', 'type',
             'social_title', 'social_desc', 'social_enabled', 'sources');
     }
 
@@ -405,7 +401,6 @@ class VonSEOWP_Frontend {
         $meta = $this->resolve_meta_tags();
         $title = $meta['title'];
         $desc = $meta['desc'];
-        $keywords = $meta['keywords'];
         $image = $meta['image'];
         $image_is_site_icon = $meta['image_is_site_icon'];
         $canonical = $meta['canonical'];
@@ -418,7 +413,6 @@ class VonSEOWP_Frontend {
 
         // Basic Meta
         if ($desc !== '') echo '<meta name="description" content="' . esc_attr($desc) . '" />' . "\n";
-        if ($keywords) echo '<meta name="keywords" content="' . esc_attr($keywords) . '" />' . "\n";
         echo '<link rel="canonical" href="' . esc_url($canonical) . '" />' . "\n";
         
         if (!empty($options['google_verify'])) echo '<meta name="google-site-verification" content="' . esc_attr($options['google_verify']) . '" />' . "\n";
@@ -465,7 +459,8 @@ class VonSEOWP_Frontend {
 
         global $post;
         $options = get_option('vonseowp_settings', array());
-        $schema_type = $options['schema_org_type'] ?? 'Organization';
+        $schema_type = isset($options['schema_org_type']) && in_array($options['schema_org_type'], array('Organization', 'Person'), true)
+            ? $options['schema_org_type'] : 'Organization';
         
         $schema = array(
             '@context' => 'https://schema.org',
@@ -514,6 +509,8 @@ class VonSEOWP_Frontend {
 
         if (!empty($options['phone'])) {
             $entity['telephone'] = $options['phone'];
+        }
+        if (!empty($options['phone']) && $schema_type === 'Organization') {
             $entity['contactPoint'] = array(
                 '@type' => 'ContactPoint',
                 'telephone' => $options['phone'],
@@ -522,7 +519,8 @@ class VonSEOWP_Frontend {
         }
 
         if (has_site_icon()) {
-            $entity['logo'] = array(
+            // Organizations have a logo; a Person is represented by an image.
+            $entity[$schema_type === 'Person' ? 'image' : 'logo'] = array(
                 '@type' => 'ImageObject',
                 'url' => get_site_icon_url(512)
             );

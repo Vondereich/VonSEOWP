@@ -324,12 +324,20 @@ if (false) {
                 <div id="tab-local" class="von-tab-content" style="display: none;">
                     <div class="von-card">
                         <div class="von-card-header">
-                            <h3><?php esc_html_e('Local Business Info', 'vonseo'); ?></h3>
-                            <p class="von-card-desc"><?php esc_html_e('Populate your Organization Schema with location data.', 'vonseo'); ?></p>
+                            <h3><?php esc_html_e('Organization or Person', 'vonseo'); ?></h3>
+                            <p class="von-card-desc"><?php esc_html_e('Details used in the site\'s Organization or Person structured data.', 'vonseo'); ?></p>
                         </div>
                         <div class="von-card-body">
                             <div class="von-form-group">
-                                <label><?php esc_html_e('Business Name', 'vonseo'); ?></label>
+                                <label for="vonseowp-schema-org-type"><?php esc_html_e('This site represents', 'vonseo'); ?></label>
+                                <select id="vonseowp-schema-org-type" name="vonseowp_settings[schema_org_type]" class="von-input von-select">
+                                    <option value="Organization" <?php selected($vonseowp_options['schema_org_type'] ?? 'Organization', 'Organization'); ?>><?php esc_html_e('An organization or business', 'vonseo'); ?></option>
+                                    <option value="Person" <?php selected($vonseowp_options['schema_org_type'] ?? 'Organization', 'Person'); ?>><?php esc_html_e('A person', 'vonseo'); ?></option>
+                                </select>
+                                <div class="von-form-desc"><?php esc_html_e('Choose Person for a personal site. Enter the business or person name below; if it is empty, the Site Title is used.', 'vonseo'); ?></div>
+                            </div>
+                            <div class="von-form-group">
+                                <label><?php esc_html_e('Name', 'vonseo'); ?></label>
                                 <input type="text" name="vonseowp_settings[business_name]" value="<?php echo esc_attr($vonseowp_options['business_name'] ?? get_bloginfo('name')); ?>" class="von-input">
                             </div>
                             <div class="von-form-group">
@@ -580,7 +588,7 @@ if (false) {
                             <h4><?php esc_html_e('Manual Competitor scans', 'vonseo'); ?></h4>
                             <p><?php esc_html_e('Only an authorized editor can request a Competitor scan for enabled content. Your server fetches the URL that editor enters; the destination can see the requested URL, server IP address and normal request headers. Editor drafts are not uploaded to that destination or an AI service. Results use a WordPress transient with a 12-hour expiry. The destination website has its own privacy policy.', 'vonseo'); ?></p>
                             <h4><?php esc_html_e('Manual validation and external links', 'vonseo'); ?></h4>
-                            <p><?php esc_html_e('Schema testing buttons open Google or Schema.org and pass a page URL, falling back to the current editor URL if a permalink is unavailable. The external service receives normal browser request information; inspect the URL before submitting confidential addresses. Documentation and donation links also lead to third-party sites with their own privacy policies. These are user-initiated links, not background telemetry.', 'vonseo'); ?></p>
+                            <p><?php esc_html_e('Schema testing buttons open Google or Schema.org and pass a page URL, falling back to the current editor URL if a permalink is unavailable. The URL Inspector\'s Open in Search Console button opens Google Search Console with the site address and the inspected URL. The external service receives normal browser request information; inspect the URL before submitting confidential addresses. Documentation and donation links also lead to third-party sites with their own privacy policies. These are user-initiated links, not background telemetry.', 'vonseo'); ?></p>
                             <h4><?php esc_html_e('Public llms.txt', 'vonseo'); ?></h4>
                             <p><?php esc_html_e('When enabled on a public site, llms.txt is a public text endpoint, not a private document or an access-control mechanism. Manually curated text and links are not checked individually for password/noindex eligibility. Do not put secrets or private links there. Disabling the endpoint or making the site non-public returns a 404, but cannot erase copies already fetched by third parties.', 'vonseo'); ?></p>
                             <h4><?php esc_html_e('Retention and removal', 'vonseo'); ?></h4>

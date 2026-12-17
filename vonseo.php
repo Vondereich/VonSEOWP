@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       VonSEO
  * Description:       Lightweight SEO toolkit: metadata, schema, XML sitemaps, breadcrumbs, table of contents and local content analysis.
- * Version:           2.5.4
+ * Version:           2.5.5
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Vondereich
@@ -35,7 +35,7 @@ if (version_compare(PHP_VERSION, '7.4', '<')) {
     return;
 }
 
-define('VONSEOWP_VERSION', '2.5.4');
+define('VONSEOWP_VERSION', '2.5.5');
 define('VONSEOWP_PATH', plugin_dir_path(__FILE__));
 define('VONSEOWP_URL', plugin_dir_url(__FILE__));
 

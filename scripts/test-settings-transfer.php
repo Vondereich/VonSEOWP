@@ -105,6 +105,7 @@ try {
     $exported = (array) $export['settings'];
     foreach (array('google_verify', 'bing_verify', 'enable_indexnow', 'vonseowp_indexnow_key', 'future_field', 'canonical_host') as $key) vonseowp_transfer_check(!array_key_exists($key, $exported), 'Excluded setting was exported: ' . $key);
     vonseowp_transfer_check($exported['enable_og'] === 0 && $exported['enable_sitemap'] === 1, 'Effective ON/OFF defaults changed.');
+    vonseowp_transfer_check(!array_key_exists('schema_org_type', $exported), 'The default Organization type must not be exported, so files stay importable by 2.5.4.');
     $large = $exported;
     $large['robots_txt'] = str_repeat('r', 65536);
     $large['llms_txt_content'] = '';
@@ -135,11 +136,23 @@ try {
         vonseowp_transfer_json(array('default_image' => 'javascript:alert(1)')), vonseowp_transfer_json(array('default_image' => 'https://user:pass@example.invalid/')),
         vonseowp_transfer_json(array('seo_post_types' => array('not_available'))), vonseowp_transfer_json(array('seo_taxonomies' => array(array('bad')))),
         vonseowp_transfer_json(array('toc_min_headings' => 11)), vonseowp_transfer_json(array('toc_position' => 'bottom')),
-        vonseowp_transfer_json(array('home_title' => "null\0byte")), vonseowp_transfer_json(array('separator' => 'invalid')));
+        vonseowp_transfer_json(array('home_title' => "null\0byte")), vonseowp_transfer_json(array('separator' => 'invalid')),
+        vonseowp_transfer_json(array('schema_org_type' => 'Robot')));
     foreach ($bad as $index => $json) {
         vonseowp_transfer_check(is_wp_error($transfer->stage($json)), 'Invalid payload accepted: ' . $index);
         vonseowp_transfer_check(get_option('vonseowp_settings') === $before, 'Rejected payload changed settings: ' . $index);
     }
+    $entity = $transfer->stage(vonseowp_transfer_json(array('schema_org_type' => 'Person')));
+    vonseowp_transfer_check(!is_wp_error($entity) && ($entity['settings']['schema_org_type'] ?? '') === 'Person',
+        'The Organization/Person choice must be portable.');
+    $saved_settings = get_option('vonseowp_settings');
+    remove_filter('sanitize_option_vonseowp_settings', $callback);
+    update_option('vonseowp_settings', array_merge($saved_settings, array('schema_org_type' => 'Person')));
+    $person_export = $transfer->export_document();
+    vonseowp_transfer_check(!is_wp_error($person_export) && ((array) $person_export['settings'])['schema_org_type'] === 'Person',
+        'A saved Person type must be exported.');
+    update_option('vonseowp_settings', $saved_settings);
+    add_filter('sanitize_option_vonseowp_settings', $callback);
     $pending = $transfer->stage($valid);
     if (!$native) wp_set_current_user(2); else { $other = username_exists('vonseo_transfer_other') ?: wp_create_user('vonseo_transfer_other', wp_generate_password(24)); wp_set_current_user($other); }
     vonseowp_transfer_check($transfer->pending($pending['token']) === array(), 'Another user accessed preview.');

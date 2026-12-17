@@ -168,6 +168,21 @@ class VonSEOWP_URL_Inspector {
         require VONSEOWP_PATH . 'admin/partials/vonseowp-url-inspector-display.php';
     }
 
+    /**
+     * Google Search Console URL Inspection link for a public URL. This is a user-initiated link: VonSEO makes
+     * no request to Google. The property defaults to the site's URL-prefix property; sites verified as a
+     * domain property can return "sc-domain:example.com" from the vonseowp_search_console_property filter.
+     */
+    public static function search_console_url(string $url): string {
+        $default = home_url('/');
+        $property = apply_filters('vonseowp_search_console_property', $default);
+        if (!is_string($property) || !preg_match('#^(https?://\S+/|sc-domain:[a-z0-9.-]+)$#iD', $property)) {
+            $property = $default;
+        }
+        return 'https://search.google.com/search-console/inspect?resource_id=' . rawurlencode($property)
+            . '&id=' . rawurlencode($url);
+    }
+
     public static function page_url(array $args = array()): string {
         return add_query_arg(array_merge(array('page' => 'vonseo-inspector'), $args), admin_url('admin.php'));
     }

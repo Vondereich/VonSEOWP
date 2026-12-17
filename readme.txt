@@ -4,7 +4,7 @@ Tags: seo, toc, schema, sitemap, indexnow
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.5.4
+Stable tag: 2.5.5
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -24,7 +24,7 @@ VonSEO is a lightweight SEO plugin for WordPress. It stores its data in native W
 
 = Structured data =
 
-*   Organization or local business details and WebSite markup.
+*   Organization or Person details, local business information and WebSite markup.
 *   Article, NewsArticle, BlogPosting, WebPage, Product, Product Review and Service per post.
 *   FAQ and Video markup from editor fields, and BreadcrumbList from the breadcrumb trail.
 
@@ -44,7 +44,7 @@ VonSEO is a lightweight SEO plugin for WordPress. It stores its data in native W
 *   Manual Competitor comparison of word count, headings, images and reading ease.
 *   Automatic image ALT and title attributes from attachment titles, and an optional RSS footer link.
 *   Settings export and import with a preview before changes are saved.
-*   Local URL Inspector with metadata sources and VonSEO sitemap eligibility.
+*   Local URL Inspector with metadata sources and VonSEO sitemap eligibility, with a link to Search Console URL Inspection.
 
 == Installation ==
 
@@ -56,6 +56,8 @@ VonSEO is a lightweight SEO plugin for WordPress. It stores its data in native W
 
 = Does URL Inspector check whether Google indexed my URL? =
 No. Open VonSEO > URL Inspector, select the homepage or find a post, page or taxonomy term by title/name or numeric ID, then select Inspect. It resolves local VonSEO metadata and explains sitemap eligibility without fetching a URL, changing content or contacting Google. Unpublished and password-protected post previews are withheld. Themes, redirects and other plugins can change the final public response; robots shown here are VonSEO's own directives, not the combined result of every robots filter.
+
+For Google's own index status, select Open in Search Console. It opens Search Console URL Inspection for the site's URL-prefix property. If the site is verified as a Domain property, a developer can return "sc-domain:example.com" from the vonseowp_search_console_property filter.
 
 = Can I export or import site settings? =
 Use VonSEO > Import / Export to download supported site settings as versioned JSON. Upload a compatible JSON file, review the preview and confirm before saving. The preview is administrator-bound and expires after 10 minutes; confirmation or cancellation removes it.
@@ -116,7 +118,7 @@ WordPress 6.0 or later and PHP 7.4 or later. The current regression checks cover
 VonSEO has no built-in telemetry or analytics tracking. Optional 404 logging stores up to 50 requested URLs locally, with hit counts and last-hit times, not visitor IP addresses or user-agent strings. URLs may contain sensitive query parameters. Disabling logging stops new entries but retains saved logs; deleting the plugin removes its local log. The admin settings screen uses sessionStorage only to remember the active settings tab.
 
 = Manual validation links =
-Schema testing buttons open Google or Schema.org with a page URL, falling back to the current editor URL if a permalink is unavailable. These services receive normal browser request information. Inspect the URL before submitting confidential addresses; these are user-initiated links, not background telemetry. Documentation and donation links also open third-party sites with their own privacy policies.
+Schema testing buttons open Google or Schema.org with a page URL, falling back to the current editor URL if a permalink is unavailable. The URL Inspector's Open in Search Console button opens Google Search Console with the site address and the inspected URL; Google shows results only to users with access to that Search Console property. These services receive normal browser request information. Inspect the URL before submitting confidential addresses; these are user-initiated links, not background telemetry. Documentation and donation links also open third-party sites with their own privacy policies.
 
 = IndexNow (Bing and Yandex) =
 IndexNow is optional and defaults to off when no enablement has been saved. When enabled, eligible published posts/pages and selected public custom post types are queued for notification after 60 seconds using native WordPress cron; delivery can occur later depending on site traffic or cron configuration. Saved site visibility, password, noindex and content-type eligibility are checked again immediately before notification. Repeated pending updates to the same post share one event. Deactivation and uninstall remove queued events.
@@ -134,7 +136,19 @@ When an authorized editor requests a Competitor scan, the WordPress server fetch
 = llms.txt =
 This is a public, curated text endpoint, not an access-control feature or automatic protected-post export. Publish only material intended for public reading. When search-engine visibility is off, or the feature is disabled, both the rewritten endpoint and its query alias return an uncached 404 with noindex/nofollow instead of curated/default text.
 
+== Screenshots ==
+
+1. General settings: site identity, title separator and search engine verification.
+2. Advanced settings: URL options and optional IndexNow notifications.
+3. VonSEO panel in the block editor: SEO title, meta description, focus keywords and social image.
+
 == Changelog ==
+
+= 2.5.5 =
+* Added an Open in Search Console link to the URL Inspector and an Inspect link to Site Audit results.
+* Added a choice between Organization and Person structured data for the site.
+* Stopped publishing focus keywords in a meta keywords tag; they remain available to the editor analysis.
+* Changed the Competitor scan user agent to VonSEOWP-Bot/1.0.
 
 = 2.5.4 =
 * Added local SEO URL Inspector with bounded search, metadata sources and VonSEO sitemap eligibility explanations.
@@ -261,6 +275,9 @@ This is a public, curated text endpoint, not an access-control feature or automa
 *   NEW: Full Professional Suite release with Sitemaps and Redirection.
 
 == Upgrade Notice ==
+
+= 2.5.5 =
+Adds a Search Console link to the URL Inspector and an Organization or Person choice, and stops publishing focus keywords in a meta keywords tag.
 
 = 2.5.4 =
 Adds local SEO URL Inspector for metadata sources and sitemap eligibility. No Google indexing guarantee; existing settings and SEO metadata are preserved.

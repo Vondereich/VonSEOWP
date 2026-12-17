@@ -194,6 +194,11 @@ if ($vonseowp_has_results && isset($vonseowp_audit_results['issue_counts']) && i
                                         <a class="button button-small" href="<?php echo esc_url(get_edit_post_link((int) $vonseowp_item['id'], '')); ?>">
                                             <?php esc_html_e('Edit', 'vonseo'); ?>
                                         </a>
+                                        <?php if (class_exists('VonSEOWP_URL_Inspector')) : ?>
+                                            <a class="button button-small" href="<?php echo esc_url(VonSEOWP_URL_Inspector::page_url(array('vonseowp_kind' => 'post', 'vonseowp_id' => (int) $vonseowp_item['id']))); ?>">
+                                                <?php esc_html_e('Inspect', 'vonseo'); ?><span class="screen-reader-text"> <?php echo esc_html($vonseowp_item['title'] !== '' ? $vonseowp_item['title'] : __('(no title)', 'vonseo')); ?></span>
+                                            </a>
+                                        <?php endif; ?>
                                     </td>
                                 </tr>
                             <?php endforeach; ?>

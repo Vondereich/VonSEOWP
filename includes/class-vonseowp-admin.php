@@ -210,6 +210,11 @@ class VonSEOWP_Admin {
         }
 
         // --- Local SEO ---
+        if (isset($input['schema_org_type'])) {
+            $sanitized['schema_org_type'] = in_array($input['schema_org_type'], array('Organization', 'Person'), true)
+                ? $input['schema_org_type'] : 'Organization';
+        }
+
         $local_fields = array('business_name', 'address', 'city', 'state', 'zip', 'country', 'phone');
         foreach ($local_fields as $field) {
             if (isset($input[$field])) {

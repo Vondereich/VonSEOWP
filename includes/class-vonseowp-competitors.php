@@ -80,7 +80,7 @@ class VonSEOWP_Competitors {
                 'timeout' => min(15, $remaining),
                 'redirection' => 0,
                 'limit_response_size' => 1024 * 1024,
-                'user-agent' => 'VonSEOWP-Bot/1.0 (Premium SEO Toolkit)'
+                'user-agent' => 'VonSEOWP-Bot/1.0'
             ));
             if (is_wp_error($response)) return $response;
             $status = (int) wp_remote_retrieve_response_code($response);

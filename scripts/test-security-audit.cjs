@@ -142,6 +142,11 @@ assert(
   "The social image must be stored with esc_url_raw() restricted to http/https.",
 );
 
+assert(
+  !/meta name=\\?"keywords\\?"/.test(read("includes/class-vonseowp-frontend.php")),
+  "Focus keywords must not be published in a meta keywords tag.",
+);
+
 const llm = read("includes/class-vonseowp-llm.php");
 assert(
   !/wp_kses_post\s*\(/.test(llm) && /text\/plain/.test(llm) && /nosniff/.test(llm),

@@ -37,10 +37,12 @@ $vonseowp_reasons = VonSEOWP_URL_Inspector::reason_labels();
                 <h2 id="vonseowp-result-title"><?php esc_html_e('Inspection', 'vonseo'); ?></h2>
                 <div class="von-inspector-actions">
                     <?php if (!empty($result['edit_url'])) : ?><a class="button" href="<?php echo esc_url($result['edit_url']); ?>"><span class="dashicons dashicons-edit" aria-hidden="true"></span><?php esc_html_e('Edit content', 'vonseo'); ?></a><?php endif; ?>
+                    <?php if (!$result['withheld']) : ?><a class="button" href="<?php echo esc_url(VonSEOWP_URL_Inspector::search_console_url($result['url'])); ?>" target="_blank" rel="noopener noreferrer"><span class="dashicons dashicons-external" aria-hidden="true"></span><?php esc_html_e('Open in Search Console', 'vonseo'); ?><span class="screen-reader-text"> <?php esc_html_e('(opens in a new tab)', 'vonseo'); ?></span></a><?php endif; ?>
                     <a class="button" href="<?php echo esc_url(admin_url('admin.php?page=vonseo')); ?>"><span class="dashicons dashicons-admin-settings" aria-hidden="true"></span><?php esc_html_e('Settings', 'vonseo'); ?></a>
                 </div>
             </div>
             <p class="von-inspector-url"><a href="<?php echo esc_url($result['url']); ?>"><?php echo esc_html($result['url']); ?></a></p>
+            <?php if (!$result['withheld']) : ?><p class="description"><?php esc_html_e('Open in Search Console shows Google\'s own index status for this URL in a new tab. VonSEO does not contact Google; you need access to the site\'s Search Console property.', 'vonseo'); ?></p><?php endif; ?>
             <h3><?php esc_html_e('VonSEO sitemap', 'vonseo'); ?></h3>
             <p class="von-inspector-status <?php echo $result['sitemap']['eligible'] ? 'is-eligible' : 'is-excluded'; ?>">
                 <?php echo $result['sitemap']['eligible'] ? esc_html__('Eligible for inclusion', 'vonseo') : esc_html__('Excluded', 'vonseo'); ?>

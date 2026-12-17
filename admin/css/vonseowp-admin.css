@@ -1188,6 +1188,10 @@ input:checked + .von-slider:before {
   white-space: nowrap;
 }
 
+.von-audit-actions .button + .button {
+  margin-inline-start: 2px;
+}
+
 .von-audit-pagination {
   align-items: center;
   border-top: 1px solid var(--von-border);
