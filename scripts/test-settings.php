@@ -52,6 +52,7 @@ function vonseowp_settings_check(bool $condition, string $message): void {
 require dirname(__DIR__) . '/includes/class-vonseowp-content-types.php';
 require dirname(__DIR__) . '/includes/class-vonseowp-taxonomies.php';
 require dirname(__DIR__) . '/includes/class-vonseowp-admin.php';
+require dirname(__DIR__) . '/includes/class-vonseowp-frontend.php';
 $admin = new VonSEOWP_Admin();
 do_action('admin_init');
 $flags = array('enable_og', 'enable_sitemap', 'sitemap_posts', 'sitemap_pages', 'enable_404_log',
@@ -112,9 +113,18 @@ foreach (array('How to Use VonSEO', 'Category and Tag SEO', 'SEO & Indexing Disc
 }
 vonseowp_settings_check(strpos($help, 'Getting Started with VonSEOWP v2.0') === false
     && strpos($help, 'zero database bloat') === false, 'Stale tutorial version or absolute performance claim remains.');
+foreach (array('' => '', '0' => '0', '160' => '160', '-1' => '', '9000' => '', 'abc' => '') as $input => $expected) {
+    vonseowp_settings_check($admin->sanitize_settings(array('max_snippet' => (string) $input))['max_snippet'] === $expected,
+        'Site snippet limit must be empty or 0-5000: ' . $input);
+}
+vonseowp_settings_check($admin->sanitize_settings(array())['block_google_extended'] === 0
+    && $admin->sanitize_settings(array('block_google_extended' => '1'))['block_google_extended'] === 1, 'Google-Extended must be an off-by-default flag.');
 foreach (array('Organization' => 'Organization', 'Person' => 'Person', 'person' => 'Organization', 'Thing' => 'Organization', '' => 'Organization') as $input => $expected) {
     vonseowp_settings_check($admin->sanitize_settings(array('schema_org_type' => (string) $input))['schema_org_type'] === $expected,
         'Site entity type must be Organization or Person: ' . $input);
 }
 vonseowp_settings_check(strpos($help, 'name="vonseowp_settings[schema_org_type]"') !== false, 'The Organization/Person choice must render.');
+vonseowp_settings_check(strpos($help, 'name="vonseowp_settings[max_snippet]"') !== false
+    && strpos($help, 'name="vonseowp_settings[block_google_extended]"') !== false, 'The snippet and Google-Extended settings must render.');
+vonseowp_settings_check(strpos($help, 'AEO') === false && strpos($help, 'Pro Rules') === false, 'Settings must not use promotional AEO or Pro wording.');
 echo 'Settings tests passed (' . $assertions . ' assertions; modeled options lifecycle and help contracts)' . PHP_EOL;

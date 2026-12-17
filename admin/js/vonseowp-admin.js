@@ -8,6 +8,34 @@ jQuery(document).ready(function ($) {
       : "tab-general";
   };
 
+  // Small screens show the tab list as a menu behind one button.
+  const $sidebar = $(".von-sidebar");
+  const $tabsToggle = $(".von-tabs-toggle");
+  const setTabMenu = function (open) {
+    $sidebar.toggleClass("von-tabs-open", open);
+    $tabsToggle.attr("aria-expanded", open ? "true" : "false");
+  };
+  if ($tabsToggle.length) {
+    $sidebar.addClass("von-tabs-collapsible");
+    $tabsToggle.on("click", function () {
+      setTabMenu(!$sidebar.hasClass("von-tabs-open"));
+    });
+    $(document).on("keydown", function (event) {
+      if (event.key === "Escape" && $sidebar.hasClass("von-tabs-open")) {
+        setTabMenu(false);
+        $tabsToggle.trigger("focus");
+      }
+    });
+    $(document).on("click", function (event) {
+      if (
+        $sidebar.hasClass("von-tabs-open") &&
+        !$(event.target).closest(".von-tabs-toggle, .von-tabs-nav").length
+      ) {
+        setTabMenu(false);
+      }
+    });
+  }
+
   const activateAdminTab = function (tabName, opts) {
     const options = opts || {};
     const activeTab = getValidTab(tabName);
@@ -16,7 +44,17 @@ jQuery(document).ready(function ($) {
     $(".von-tab-link").removeClass("active");
     $("#" + activeTab).show();
     $(".von-form-actions").toggle(activeTab !== "tab-transfer");
-    $('.von-tab-link[href="#' + activeTab + '"]').addClass("active");
+    const $activeLink = $('.von-tab-link[href="#' + activeTab + '"]');
+    $activeLink.addClass("active");
+    $(".von-tabs-toggle-current")
+      .empty()
+      .append($activeLink.find("svg").first().clone())
+      .append($("<span>").text($.trim($activeLink.text())));
+    if ($sidebar.hasClass("von-tabs-open")) {
+      setTabMenu(false);
+      // The picked link is now hidden; keep keyboard focus on the menu button.
+      $tabsToggle.trigger("focus");
+    }
 
     try {
       window.sessionStorage.setItem(tabStorageKey, activeTab);

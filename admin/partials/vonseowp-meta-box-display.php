@@ -20,6 +20,7 @@ $vonseowp_seo_keywords = get_post_meta($post->ID, '_vonseowp_keywords', true);
 $vonseowp_seo_image = get_post_meta($post->ID, '_vonseowp_image', true);
 $vonseowp_seo_noindex = get_post_meta($post->ID, '_vonseowp_noindex', true);
 $vonseowp_seo_disable_toc = get_post_meta($post->ID, '_vonseowp_disable_toc', true);
+$vonseowp_seo_max_snippet = get_post_meta($post->ID, '_vonseowp_max_snippet', true);
 $vonseowp_seo_schema_type = get_post_meta($post->ID, '_vonseowp_schema_type', true);
 $vonseowp_seo_rating = get_post_meta($post->ID, '_vonseowp_rating', true);
 $vonseowp_seo_rating_count = get_post_meta($post->ID, '_vonseowp_rating_count', true);
@@ -96,6 +97,12 @@ $vonseowp_permalink = get_permalink($post->ID);
                 <input type="checkbox" name="vonseowp_disable_toc" id="vonseowp_disable_toc" value="1" <?php checked($vonseowp_seo_disable_toc, '1'); ?>>
                 <?php esc_html_e('Disable Table of Contents', 'vonseo'); ?>
             </label>
+        </div>
+
+        <div class="von-sidebar-section">
+            <label for="vonseowp_max_snippet"><?php esc_html_e('Maximum snippet length', 'vonseo'); ?></label>
+            <input type="number" name="vonseowp_max_snippet" id="vonseowp_max_snippet" min="-1" max="5000" step="1" value="<?php echo esc_attr($vonseowp_seo_max_snippet); ?>" placeholder="<?php esc_attr_e('Site default', 'vonseo'); ?>" class="von-input-sm">
+            <div class="von-field-hint"><?php esc_html_e('Characters of text Google may show. Leave empty for the site setting, -1 for no limit, or 0 to hide the text snippet; Google then does not use the text as direct input for AI Overviews or AI Mode.', 'vonseo'); ?></div>
         </div>
     </div>
 
@@ -239,7 +246,7 @@ $vonseowp_permalink = get_permalink($post->ID);
                 <?php endforeach; ?>
             </div>
             <button type="button" class="von-btn-secondary" id="von-add-faq">+ <?php esc_html_e('Add FAQ', 'vonseo'); ?></button>
-            <div class="von-field-hint"><?php esc_html_e('Add Q&A for Google Search snippets.', 'vonseo'); ?></div>
+            <div class="von-field-hint"><?php esc_html_e('Adds FAQPage structured data. Google no longer shows FAQ rich results; other services may still read it.', 'vonseo'); ?></div>
         </div>
 
         <hr>

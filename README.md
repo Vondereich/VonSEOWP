@@ -16,12 +16,13 @@ VonSEO is a lightweight SEO plugin for WordPress. It stores its data in native W
 ### Structured data
 - Organization or Person details, local business information and WebSite markup.
 - Article, NewsArticle, BlogPosting, WebPage, Product, Product Review and Service per post.
-- FAQ and Video markup from editor fields, and BreadcrumbList from the breadcrumb trail.
+- FAQ and Video markup from editor fields, and BreadcrumbList from the breadcrumb trail. Google no longer shows FAQ rich results.
 
 ### Technical SEO
 - XML sitemap with a sitemap index and batches of up to 1,000 URLs.
 - Canonical URLs, robots directives through the WordPress robots API, and Google and Bing verification tags.
-- Editable robots.txt and a curated llms.txt file.
+- Site-wide and per-post snippet length limits, and an optional Google-Extended rule for Gemini.
+- Editable robots.txt and an optional llms.txt file.
 - Redirect rules, attachment page redirects and an optional 404 log.
 - Optional IndexNow notifications for Bing and Yandex.
 

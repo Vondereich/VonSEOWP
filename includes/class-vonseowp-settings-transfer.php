@@ -28,7 +28,8 @@ class VonSEOWP_Settings_Transfer {
             'zip' => 'text', 'country' => 'text', 'phone' => 'text',
             'auto_image_alt' => 'flag', 'auto_image_title' => 'flag',
             'redirect_attachments' => 'flag', 'enable_rss_footer' => 'flag',
-            'robots_txt' => 'textarea', 'enable_toc' => 'flag', 'toc_title' => 'text',
+            'robots_txt' => 'textarea', 'max_snippet' => 'snippet', 'block_google_extended' => 'flag',
+            'enable_toc' => 'flag', 'toc_title' => 'text',
             'toc_position' => 'position', 'toc_min_headings' => 'headings',
             'enable_llms_txt' => 'flag', 'llms_txt_content' => 'textarea',
         );
@@ -68,6 +69,9 @@ class VonSEOWP_Settings_Transfer {
         foreach (self::fields() as $key => $type) {
             // Organization is the default; leaving it out keeps exports importable by 2.5.4 and earlier.
             if ($key === 'schema_org_type' && ($settings[$key] ?? '') !== 'Person') continue;
+            // Added in 2.5.6; left out at their defaults for the same reason.
+            if ($key === 'max_snippet' && (string) ($settings[$key] ?? '') === '') continue;
+            if ($key === 'block_google_extended' && empty($settings[$key])) continue;
             $export[$key] = $settings[$key] ?? ($defaults[$key] ?? ($type === 'flag' ? 0 : ''));
             if ($type === 'flag') $export[$key] = in_array($export[$key], array(1, '1', true), true) ? 1 : 0;
             if ($type === 'headings') $export[$key] = (int) $export[$key];
@@ -115,6 +119,8 @@ class VonSEOWP_Settings_Transfer {
                 if ($type === 'short_text') $valid = $valid && strlen($value) >= 1 && strlen($value) <= 5;
                 if ($type === 'position') $valid = $valid && in_array($value, array('before_first_heading', 'top'), true);
                 if ($type === 'entity_type') $valid = $valid && in_array($value, array('Organization', 'Person'), true);
+                if ($type === 'snippet') $valid = $valid && ($value === ''
+                    || (preg_match('/^(0|[1-9]\d{0,3})$/D', $value) === 1 && (int) $value <= 5000));
             }
             if (!$valid) return new WP_Error('value', __('A setting has an invalid type or value. No settings were changed.', 'vonseo'));
         }

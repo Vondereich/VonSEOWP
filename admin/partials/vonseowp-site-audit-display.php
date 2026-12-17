@@ -38,7 +38,7 @@ if ($vonseowp_has_results && isset($vonseowp_audit_results['issue_counts']) && i
         <div class="von-header">
             <div class="von-header-left">
                 <div class="von-brand-mark" aria-hidden="true">
-                    <span class="dashicons dashicons-search"></span>
+                    <?php VonSEOWP_Admin::render_icon('brand'); ?>
                 </div>
                 <div class="von-brand-copy">
                     <span class="von-logo"><?php esc_html_e('Site SEO Audit', 'vonseo'); ?></span>

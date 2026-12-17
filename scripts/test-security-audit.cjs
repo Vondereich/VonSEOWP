@@ -153,6 +153,16 @@ assert(
   "The llms.txt Reset button must use the server-side default template.",
 );
 
+const sitemapSource = read("includes/class-vonseowp-sitemap.php");
+assert(
+  !/<priority>|<changefreq>/.test(sitemapSource) && /get_homepage_lastmod/.test(sitemapSource),
+  "The sitemap must omit priority and changefreq, which Google ignores, and give the homepage a lastmod.",
+);
+assert(
+  /'_vonseowp_max_snippet'/.test(read("uninstall.php")),
+  "Uninstall must remove the per-post snippet limit.",
+);
+
 const settingsPartial = read("admin/partials/vonseowp-admin-display.php");
 assert(
   /public static function get_default_template\(\)/.test(read("includes/class-vonseowp-llm.php")) &&
@@ -165,6 +175,23 @@ const llm = read("includes/class-vonseowp-llm.php");
 assert(
   !/wp_kses_post\s*\(/.test(llm) && /text\/plain/.test(llm) && /nosniff/.test(llm),
   "llms.txt must stay text/plain with nosniff and must not HTML-encode Markdown via wp_kses_post().",
+);
+
+const settingsDisplay = read("admin/partials/vonseowp-admin-display.php");
+const adminJsTabs = read("admin/js/vonseowp-admin.js");
+const adminCss = read("admin/css/vonseowp-admin.css");
+assert(
+  /class="von-tabs-toggle" aria-expanded="false" aria-controls="von-tabs-nav"/.test(settingsDisplay) &&
+    /<nav class="von-tabs-nav" id="von-tabs-nav"/.test(settingsDisplay) &&
+    /addClass\("von-tabs-collapsible"\)/.test(adminJsTabs) &&
+    /attr\("aria-expanded"/.test(adminJsTabs) &&
+    /event\.key === "Escape"/.test(adminJsTabs),
+  "Small screens must reach every settings tab through a labelled menu button that JavaScript enables.",
+);
+assert(
+  !/\.von-tabs-nav\s*\{[^}]*overflow-x:\s*auto/.test(adminCss) &&
+    /\.von-tabs-collapsible \.von-tabs-nav\s*\{[^}]*display:\s*none/.test(adminCss),
+  "Settings tabs must not fall back to a sideways scrolling row, and the menu may hide them only after JavaScript runs.",
 );
 
 console.log("Security audit regression tests passed");

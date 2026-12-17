@@ -45,6 +45,7 @@ class VonSEOWP_Frontend {
             if (!isset($robots['max-image-preview']) && empty($robots['noimageindex'])) {
                 $robots['max-image-preview'] = 'large';
             }
+            $this->apply_snippet_limit($robots, $post);
         }
         if (!empty($robots['nofollow'])) {
             unset($robots['follow']);
@@ -52,6 +53,40 @@ class VonSEOWP_Frontend {
             $robots['follow'] = true;
         }
         return $robots;
+    }
+
+    /** Text snippet limit for Google Search; 0 also keeps the page text out of AI Overviews and AI Mode input. */
+    private function apply_snippet_limit(array &$robots, $post): void {
+        // Another plugin's or core's snippet restriction is never weakened.
+        if (isset($robots['nosnippet']) || isset($robots['max-snippet'])) return;
+        $limit = '';
+        if (is_singular() && $post && VonSEOWP_Content_Types::is_enabled((string) $post->post_type)) {
+            $limit = self::sanitize_snippet_limit(get_post_meta($post->ID, '_vonseowp_max_snippet', true), true);
+        }
+        if ($limit === '') {
+            $options = get_option('vonseowp_settings', array());
+            $limit = is_array($options) ? self::sanitize_snippet_limit($options['max_snippet'] ?? '', false) : '';
+        }
+        if ($limit === '' || $limit === '-1') return;
+        if ($limit === '0') {
+            $robots['nosnippet'] = true;
+        } else {
+            // wp_robots() prints a value only for strings; an integer would print a bare "max-snippet".
+            $robots['max-snippet'] = $limit;
+        }
+    }
+
+    /**
+     * Snippet limit in characters: '' means not set, '0' means no snippet. '-1' (no limit) is accepted only
+     * where it overrides a site-wide value, such as a single post.
+     */
+    public static function sanitize_snippet_limit($value, bool $allow_unlimited): string {
+        if (!is_scalar($value)) return '';
+        $value = trim((string) $value);
+        if (!preg_match('/^-?\d{1,5}$/D', $value)) return '';
+        $number = (int) $value;
+        if ($number === -1) return $allow_unlimited ? '-1' : '';
+        return $number >= 0 && $number <= 5000 ? (string) $number : '';
     }
 
     public function add_robots_rewrite_rule(): void {
@@ -783,16 +818,29 @@ class VonSEOWP_Frontend {
         }
 
         $options = get_option('vonseowp_settings', array());
+        $options = is_array($options) ? $options : array();
         if (!empty($options['robots_txt'])) {
-            return $options['robots_txt'];
+            return self::add_google_extended_rule((string) $options['robots_txt'], $options);
         }
 
         $sitemap_enabled = !isset($options['enable_sitemap']) || (int) $options['enable_sitemap'] === 1;
         if ($sitemap_enabled) {
-            return self::get_default_robots_txt();
+            return self::add_google_extended_rule(self::get_default_robots_txt(), $options);
         }
 
-        return $output;
+        return self::add_google_extended_rule($output, $options);
+    }
+
+    /**
+     * The group goes first: it has its own rule, so the next User-agent line always starts a new group.
+     * Appended after a trailing "User-agent: *" line it would merge with that group and block every crawler.
+     */
+    public static function add_google_extended_rule(string $robots, array $options): string {
+        if (empty($options['block_google_extended'])) return $robots;
+        $robots = (string) preg_replace('/^\xEF\xBB\xBF/', '', $robots);
+        // An existing Google-Extended group written by the site owner wins.
+        if (preg_match('/^[ \t]*user-agent[ \t]*:[ \t]*google-extended[ \t\r]*(#.*)?$/im', $robots)) return $robots;
+        return "User-agent: Google-Extended\nDisallow: /\n\n" . ltrim($robots);
     }
 
     public static function get_default_robots_txt(): string {

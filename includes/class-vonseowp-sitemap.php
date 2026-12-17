@@ -133,6 +133,17 @@ class VonSEOWP_Sitemap {
         return is_wp_error($count) ? 0 : (int) $count;
     }
 
+    /** A static front page changes when it is edited; a posts homepage changes with its latest post. */
+    private function get_homepage_lastmod(): string {
+        if (get_option('show_on_front') === 'page') {
+            $front = get_post((int) get_option('page_on_front'));
+            return $front ? (string) get_the_modified_date('c', $front) : '';
+        }
+        $modified = get_lastpostmodified('gmt', 'post');
+        $time = $modified ? strtotime($modified . ' UTC') : false;
+        return $time ? gmdate('c', $time) : '';
+    }
+
     private function include_homepage(): bool {
         if (!get_option('blog_public')) return false;
         if (get_option('show_on_front') !== 'page') return true;
@@ -246,8 +257,8 @@ class VonSEOWP_Sitemap {
         if ($home && $paged === 1) {
             echo '<url>';
             echo '<loc>' . esc_url(home_url('/')) . '</loc>';
-            echo '<priority>1.0</priority>';
-            echo '<changefreq>daily</changefreq>';
+            $home_modified = $this->get_homepage_lastmod();
+            if ($home_modified !== '') echo '<lastmod>' . esc_html($home_modified) . '</lastmod>';
             echo '</url>';
         }
 
@@ -269,7 +280,6 @@ class VonSEOWP_Sitemap {
                 echo '<url>';
                 echo '<loc>' . esc_url(get_permalink()) . '</loc>';
                 echo '<lastmod>' . esc_html(get_the_modified_date('c')) . '</lastmod>';
-                echo '<priority>0.8</priority>';
                 echo '</url>';
             }
             wp_reset_postdata();
@@ -284,7 +294,7 @@ class VonSEOWP_Sitemap {
                 foreach ($results as $term) {
                     $url = get_term_link($term);
                     if (is_wp_error($url)) continue;
-                    echo '<url><loc>' . esc_url($url) . '</loc><priority>0.6</priority></url>';
+                    echo '<url><loc>' . esc_url($url) . '</loc></url>';
                 }
             }
         }

@@ -85,10 +85,10 @@ fs.mkdirSync(outputDir, { recursive: true });
         assert.equal(await button.getAttribute('href'), 'https://paypal.me/kurama87');
         assert.equal(await button.getAttribute('target'), '_blank');
         assert.match(await button.getAttribute('rel'), /noopener noreferrer/);
-        assert.equal(await button.locator('.dashicons').getAttribute('aria-hidden'), 'true');
+        assert.equal(await button.locator('svg.von-icon').getAttribute('aria-hidden'), 'true');
         const checkLayout = () => button.evaluate(element => {
           const box = element.getBoundingClientRect();
-          const icon = element.querySelector('.dashicons').getBoundingClientRect();
+          const icon = element.querySelector('svg.von-icon').getBoundingClientRect();
           const label = element.querySelector('.von-donate-label').getBoundingClientRect();
           return {
             inside: box.left >= 0 && box.right <= innerWidth && element.scrollWidth <= element.clientWidth + 1,

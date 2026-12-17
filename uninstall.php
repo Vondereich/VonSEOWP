@@ -44,6 +44,7 @@ $vonseowp_meta_keys = array(
     '_vonseowp_keywords',
     '_vonseowp_image',
     '_vonseowp_noindex',
+    '_vonseowp_max_snippet',
     '_vonseowp_schema_type',
     '_vonseowp_rating',
     '_vonseowp_rating_count',

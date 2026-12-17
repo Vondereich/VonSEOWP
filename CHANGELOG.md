@@ -2,6 +2,20 @@
 
 All notable changes to the VonSEOWP plugin will be documented in this file.
 
+## [2.5.6] - 2026-12-17
+
+### Added
+- **Snippet Length**: Set a site-wide maximum snippet length on the Robots.txt tab and override it per post. A value of 0 outputs `nosnippet`, which Google also applies to AI Overviews and AI Mode input. Existing snippet directives from other plugins are left unchanged.
+- **Google-Extended**: Optionally add a `Google-Extended` disallow rule to robots.txt to limit training and grounding in Gemini and other Google AI products. It does not affect Google Search. A Google-Extended group already written in robots.txt takes precedence.
+- **Preview Image Check**: Flag posts in Site Audit that have no social image, featured image or site default image.
+
+### Changed
+- **XML Sitemap**: Remove `priority` and `changefreq`, which Google ignores, and give the homepage a `lastmod` from its static page or latest post.
+- **llms.txt Wording**: Describe llms.txt as an optional file for AI tools that read it, note that Google Search does not use it, and remove the AEO labels.
+- **FAQ Markup**: Note in the editor that Google no longer shows FAQ rich results.
+- **Settings Design**: Use line icons drawn for VonSEO in the settings tabs, the settings and Site Audit headers, and the System Health card, add a visible keyboard focus outline to the tabs, and restyle the support card.
+- **Settings Navigation on Small Screens**: Show the settings tabs in a menu on phones and tablets, instead of a sideways scrolling row.
+
 ## [2.5.5] - 2026-12-17
 
 ### Added

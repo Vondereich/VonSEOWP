@@ -10,9 +10,7 @@ if (false) {
     <div class="von-header">
         <div class="von-header-left">
             <div class="von-brand-mark" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                </svg>
+                <?php VonSEOWP_Admin::render_icon('brand'); ?>
             </div>
             <div class="von-brand-copy">
                 <span class="von-logo">VonSEO</span>
@@ -26,42 +24,47 @@ if (false) {
 
     <div class="von-admin-layout">
         <aside class="von-sidebar">
-            <nav class="von-tabs-nav">
+            <button type="button" class="von-tabs-toggle" aria-expanded="false" aria-controls="von-tabs-nav">
+                <span class="screen-reader-text"><?php esc_html_e('Settings section:', 'vonseo'); ?></span>
+                <span class="von-tabs-toggle-current"><?php VonSEOWP_Admin::render_icon('general'); ?><span><?php esc_html_e('General', 'vonseo'); ?></span></span>
+                <?php VonSEOWP_Admin::render_icon('chevron'); ?>
+            </button>
+            <nav class="von-tabs-nav" id="von-tabs-nav" aria-label="<?php esc_attr_e('VonSEO settings', 'vonseo'); ?>">
                 <a href="#tab-general" class="von-tab-link active" onclick="openTab(event, 'tab-general')">
-                    <span class="dashicons dashicons-admin-settings"></span> <?php esc_html_e('General', 'vonseo'); ?>
+                    <?php VonSEOWP_Admin::render_icon('general'); ?> <?php esc_html_e('General', 'vonseo'); ?>
                 </a>
                 <a href="#tab-social" class="von-tab-link" onclick="openTab(event, 'tab-social')">
-                    <span class="dashicons dashicons-share"></span> <?php esc_html_e('Social Media', 'vonseo'); ?>
+                    <?php VonSEOWP_Admin::render_icon('social'); ?> <?php esc_html_e('Social Media', 'vonseo'); ?>
                 </a>
                 <a href="#tab-sitemap" class="von-tab-link" onclick="openTab(event, 'tab-sitemap')">
-                    <span class="dashicons dashicons-networking"></span> <?php esc_html_e('XML Sitemap', 'vonseo'); ?>
+                    <?php VonSEOWP_Admin::render_icon('sitemap'); ?> <?php esc_html_e('XML Sitemap', 'vonseo'); ?>
                 </a>
                 <a href="#tab-redirects" class="von-tab-link" onclick="openTab(event, 'tab-redirects')">
-                    <span class="dashicons dashicons-randomize"></span> <?php esc_html_e('Redirects', 'vonseo'); ?>
+                    <?php VonSEOWP_Admin::render_icon('redirects'); ?> <?php esc_html_e('Redirects', 'vonseo'); ?>
                 </a>
                 <a href="#tab-local" class="von-tab-link" onclick="openTab(event, 'tab-local')">
-                    <span class="dashicons dashicons-location"></span> <?php esc_html_e('Local SEO', 'vonseo'); ?>
+                    <?php VonSEOWP_Admin::render_icon('local'); ?> <?php esc_html_e('Local SEO', 'vonseo'); ?>
                 </a>
                 <a href="#tab-image" class="von-tab-link" onclick="openTab(event, 'tab-image')">
-                    <span class="dashicons dashicons-format-image"></span> <?php esc_html_e('Image SEO', 'vonseo'); ?>
+                    <?php VonSEOWP_Admin::render_icon('image'); ?> <?php esc_html_e('Image SEO', 'vonseo'); ?>
                 </a>
                 <a href="#tab-toc" class="von-tab-link" onclick="openTab(event, 'tab-toc')">
-                    <span class="dashicons dashicons-editor-ul"></span> <?php esc_html_e('Table of Contents', 'vonseo'); ?>
+                    <?php VonSEOWP_Admin::render_icon('toc'); ?> <?php esc_html_e('Table of Contents', 'vonseo'); ?>
                 </a>
                 <a href="#tab-tutorial" class="von-tab-link" onclick="openTab(event, 'tab-tutorial')">
-                    <span class="dashicons dashicons-welcome-learn-more"></span> <?php esc_html_e('Tutorial', 'vonseo'); ?>
+                    <?php VonSEOWP_Admin::render_icon('tutorial'); ?> <?php esc_html_e('Tutorial', 'vonseo'); ?>
                 </a>
                 <a href="#tab-advanced" class="von-tab-link" onclick="openTab(event, 'tab-advanced')">
-                    <span class="dashicons dashicons-admin-tools"></span> <?php esc_html_e('Advanced', 'vonseo'); ?>
+                    <?php VonSEOWP_Admin::render_icon('advanced'); ?> <?php esc_html_e('Advanced', 'vonseo'); ?>
                 </a>
                 <a href="#tab-transfer" class="von-tab-link" onclick="openTab(event, 'tab-transfer')">
-                    <span class="dashicons dashicons-migrate" aria-hidden="true"></span> <?php esc_html_e('Import / Export', 'vonseo'); ?>
+                    <?php VonSEOWP_Admin::render_icon('transfer'); ?> <?php esc_html_e('Import / Export', 'vonseo'); ?>
                 </a>
                 <a href="#tab-robots" class="von-tab-link" onclick="openTab(event, 'tab-robots')">
-                    <span class="dashicons dashicons-index-card"></span> <?php esc_html_e('Robots.txt', 'vonseo'); ?>
+                    <?php VonSEOWP_Admin::render_icon('robots'); ?> <?php esc_html_e('Robots.txt', 'vonseo'); ?>
                 </a>
                 <a href="#tab-llm" class="von-tab-link" onclick="openTab(event, 'tab-llm')">
-                    <span class="dashicons dashicons-superhero"></span> <?php esc_html_e('Bot Optimization', 'vonseo'); ?>
+                    <?php VonSEOWP_Admin::render_icon('llms'); ?> <?php esc_html_e('llms.txt', 'vonseo'); ?>
                 </a>
             </nav>
 
@@ -71,10 +74,14 @@ if (false) {
                     <span class="von-support-kicker"><?php esc_html_e('Independent SEO tool', 'vonseo'); ?></span>
                     <h4><?php esc_html_e('Keep VonSEO Free', 'vonseo'); ?></h4>
                     <p><?php esc_html_e('Support ongoing maintenance and free updates for VonSEO.', 'vonseo'); ?></p>
+                    <ul class="von-support-points">
+                        <li><?php esc_html_e('No upsells', 'vonseo'); ?></li>
+                        <li><?php esc_html_e('No telemetry', 'vonseo'); ?></li>
+                    </ul>
                 </div>
                 <div class="von-center-row">
                     <a href="https://paypal.me/kurama87" target="_blank" rel="noopener noreferrer" class="von-btn-donate">
-                        <span class="dashicons dashicons-coffee" aria-hidden="true"></span>
+                        <?php VonSEOWP_Admin::render_icon('coffee'); ?>
                         <span class="von-donate-label"><?php esc_html_e('Buy me a coffee', 'vonseo'); ?></span>
                     </a>
                 </div>
@@ -603,7 +610,7 @@ if (false) {
                             <h2><?php esc_html_e('Support VonSEO development', 'vonseo'); ?></h2>
                             <p><?php esc_html_e('Your support helps fund maintenance, compatibility testing, and future updates.', 'vonseo'); ?></p>
                             <a href="https://paypal.me/kurama87" target="_blank" rel="noopener noreferrer" class="von-btn-donate von-btn-donate-large">
-                                <span class="dashicons dashicons-coffee" aria-hidden="true"></span>
+                                <?php VonSEOWP_Admin::render_icon('coffee'); ?>
                                 <span class="von-donate-label"><?php esc_html_e('Buy me a coffee', 'vonseo'); ?></span>
                             </a>
                         </div>
@@ -694,7 +701,7 @@ if (false) {
                     <!-- Section: System Health -->
                     <div class="von-card" style="border-left: 4px solid #3b82f6;">
                         <div class="von-card-header">
-                            <h3><span class="dashicons dashicons-heart" style="color: #ef4444;"></span> <?php esc_html_e('System Health & Compatibility', 'vonseo'); ?></h3>
+                            <h3><?php VonSEOWP_Admin::render_icon('health'); ?> <?php esc_html_e('System Health & Compatibility', 'vonseo'); ?></h3>
                             <p class="von-card-desc"><?php esc_html_e('Technical status of your SEO environment.', 'vonseo'); ?></p>
                         </div>
                         <div class="von-card-body">
@@ -763,8 +770,30 @@ if (false) {
 
                             <div class="von-center-row">
                                 <button type="button" class="von-btn-secondary" id="von-reset-robots">
-                                    <span class="dashicons dashicons-undo"></span> <?php esc_html_e('Reset to Recommended (Pro Rules)', 'vonseo'); ?>
+                                    <span class="dashicons dashicons-undo"></span> <?php esc_html_e('Reset to Default Rules', 'vonseo'); ?>
                                 </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="von-card">
+                        <div class="von-card-header">
+                            <h3><?php esc_html_e('Search Snippets and AI', 'vonseo'); ?></h3>
+                            <p class="von-card-desc"><?php esc_html_e('Google controls for text snippets, AI Overviews, AI Mode and Gemini.', 'vonseo'); ?></p>
+                        </div>
+                        <div class="von-card-body">
+                            <div class="von-form-group">
+                                <label for="vonseowp-max-snippet"><?php esc_html_e('Maximum snippet length', 'vonseo'); ?></label>
+                                <input type="number" id="vonseowp-max-snippet" name="vonseowp_settings[max_snippet]" class="von-input" min="0" max="5000" step="1" value="<?php echo esc_attr((string) ($vonseowp_options['max_snippet'] ?? '')); ?>" placeholder="<?php esc_attr_e('No limit', 'vonseo'); ?>">
+                                <div class="von-form-desc"><?php esc_html_e('Characters of page text Google may show in results. Leave empty for no limit. 0 hides the text snippet, and Google then does not use the text as direct input for AI Overviews or AI Mode. Posts can override this in the VonSEO box.', 'vonseo'); ?></div>
+                            </div>
+                            <div class="von-form-group">
+                                <label class="von-switch">
+                                    <input type="checkbox" name="vonseowp_settings[block_google_extended]" value="1" aria-labelledby="vonseowp-google-extended-label" <?php checked(1, (int) ($vonseowp_options['block_google_extended'] ?? 0)); ?>>
+                                    <span class="von-slider"></span>
+                                </label>
+                                <span class="von-switch-label" id="vonseowp-google-extended-label"><?php esc_html_e('Limit Gemini use (Google-Extended)', 'vonseo'); ?></span>
+                                <div class="von-form-desc"><?php esc_html_e('Adds a Google-Extended rule to robots.txt that limits training and grounding in Gemini and other Google AI products. It does not affect Google Search, AI Overviews, AI Mode or rankings.', 'vonseo'); ?></div>
                             </div>
                         </div>
                     </div>
@@ -791,8 +820,8 @@ if (false) {
                 <div id="tab-llm" class="von-tab-content" style="display: none;">
                     <div class="von-card">
                         <div class="von-card-header">
-                            <h3><?php esc_html_e('AI & LLM Optimization (llms.txt)', 'vonseo'); ?></h3>
-                            <p class="von-card-desc"><?php esc_html_e('Help AI models like OpenAI, Claude, and Perplexity understand your site better.', 'vonseo'); ?></p>
+                            <h3><?php esc_html_e('llms.txt', 'vonseo'); ?></h3>
+                            <p class="von-card-desc"><?php esc_html_e('An optional Markdown summary of your site for AI tools that read llms.txt.', 'vonseo'); ?></p>
                         </div>
                         <div class="von-card-body">
                             <div class="von-form-group">
@@ -801,7 +830,7 @@ if (false) {
                                     <span class="von-slider"></span>
                                 </label>
                                 <span class="von-switch-label"><?php esc_html_e('Enable llms.txt', 'vonseo'); ?></span>
-                                <div class="von-form-desc"><?php esc_html_e('Expose a curated Markdown file at /llms.txt for AI crawlers.', 'vonseo'); ?></div>
+                                <div class="von-form-desc"><?php esc_html_e('Serve a Markdown file at /llms.txt.', 'vonseo'); ?></div>
                             </div>
 
                             <div class="von-llm-info-box" style="background: #f0f9ff; border: 1px solid #bae6fd; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
@@ -813,7 +842,7 @@ if (false) {
                                         </a>
                                     </div>
                                     <div style="flex-shrink: 0;">
-                                        <span class="von-badge-premium" style="background: <?php echo esc_attr($vonseowp_llms_enabled ? '#0ea5e9' : '#94a3b8'); ?>;"><?php echo esc_html($vonseowp_llms_enabled ? __('AEO Enabled', 'vonseo') : __('AEO Disabled', 'vonseo')); ?></span>
+                                        <span class="von-badge-premium" style="background: <?php echo esc_attr($vonseowp_llms_enabled ? '#0ea5e9' : '#94a3b8'); ?>;"><?php echo esc_html($vonseowp_llms_enabled ? __('Enabled', 'vonseo') : __('Disabled', 'vonseo')); ?></span>
                                     </div>
                                 </div>
                                 <p style="margin: 10px 0 0; font-size: 13px; color: #0c4a6e;">
@@ -830,7 +859,7 @@ if (false) {
                                 <textarea name="vonseowp_settings[llms_txt_content]" id="vonseowp_llms_txt" class="von-input von-code-area" rows="15" placeholder="<?php esc_attr_e('# My Site Name...', 'vonseo'); ?>"><?php
                                                                                                                                                                                                                         echo esc_textarea(!empty($vonseowp_options['llms_txt_content']) ? (string) $vonseowp_options['llms_txt_content'] : VonSEOWP_LLM::get_default_template());
                                                                                                                                                                                                                         ?></textarea>
-                                <div class="von-form-desc"><?php esc_html_e('Use Markdown format. This helps LLMs digest your site structure efficiently.', 'vonseo'); ?></div>
+                                <div class="von-form-desc"><?php esc_html_e('Use Markdown format. Link only pages meant for public reading.', 'vonseo'); ?></div>
                             </div>
                         </div>
                     </div>
@@ -841,16 +870,16 @@ if (false) {
                         </div>
                         <div class="von-card-body">
                             <div class="von-pro-tip">
-                                <strong><?php esc_html_e('AI Engine Optimization (AEO):', 'vonseo'); ?></strong> <?php esc_html_e('Similar to SEO, but for AI search engines.', 'vonseo'); ?>
+                                <strong><?php esc_html_e('What it is:', 'vonseo'); ?></strong> <?php esc_html_e('A proposed convention: a plain Markdown file that points AI tools to the most useful pages of a site.', 'vonseo'); ?>
                             </div>
                             <div class="von-pro-tip">
-                                <strong><?php esc_html_e('Clean Context:', 'vonseo'); ?></strong> <?php esc_html_e('Providing Markdown instead of raw HTML saves AI "tokens" and prevents hallucinations.', 'vonseo'); ?>
+                                <strong><?php esc_html_e('Google Search:', 'vonseo'); ?></strong> <?php esc_html_e('Google Search does not use llms.txt, so it neither helps nor harms rankings. To control Google\'s AI features, use Search Snippets and AI on the Robots.txt tab.', 'vonseo'); ?>
                             </div>
                         </div>
                     </div>
                     <div class="von-center-row" style="margin-top: 20px;">
                         <button type="button" class="von-btn-secondary" id="von-reset-llm">
-                            <span class="dashicons dashicons-undo"></span> <?php esc_html_e('Reset to Recommended (AEO Template)', 'vonseo'); ?>
+                            <span class="dashicons dashicons-undo"></span> <?php esc_html_e('Reset to Default Template', 'vonseo'); ?>
                         </button>
                     </div>
                 </div>

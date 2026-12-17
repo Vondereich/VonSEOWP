@@ -84,6 +84,7 @@ if ($native) {
 require_once dirname(__DIR__) . '/includes/class-vonseowp-content-types.php';
 require_once dirname(__DIR__) . '/includes/class-vonseowp-taxonomies.php';
 require_once dirname(__DIR__) . '/includes/class-vonseowp-admin.php';
+require_once dirname(__DIR__) . '/includes/class-vonseowp-frontend.php';
 require_once dirname(__DIR__) . '/includes/class-vonseowp-settings-transfer.php';
 $admin = new VonSEOWP_Admin();
 $admin->register_settings();
@@ -106,6 +107,8 @@ try {
     foreach (array('google_verify', 'bing_verify', 'enable_indexnow', 'vonseowp_indexnow_key', 'future_field', 'canonical_host') as $key) vonseowp_transfer_check(!array_key_exists($key, $exported), 'Excluded setting was exported: ' . $key);
     vonseowp_transfer_check($exported['enable_og'] === 0 && $exported['enable_sitemap'] === 1, 'Effective ON/OFF defaults changed.');
     vonseowp_transfer_check(!array_key_exists('schema_org_type', $exported), 'The default Organization type must not be exported, so files stay importable by 2.5.4.');
+    vonseowp_transfer_check(!array_key_exists('max_snippet', $exported) && !array_key_exists('block_google_extended', $exported),
+        'Default snippet and Google-Extended values must not be exported, so files stay importable by 2.5.5.');
     $large = $exported;
     $large['robots_txt'] = str_repeat('r', 65536);
     $large['llms_txt_content'] = '';
@@ -137,7 +140,10 @@ try {
         vonseowp_transfer_json(array('seo_post_types' => array('not_available'))), vonseowp_transfer_json(array('seo_taxonomies' => array(array('bad')))),
         vonseowp_transfer_json(array('toc_min_headings' => 11)), vonseowp_transfer_json(array('toc_position' => 'bottom')),
         vonseowp_transfer_json(array('home_title' => "null\0byte")), vonseowp_transfer_json(array('separator' => 'invalid')),
-        vonseowp_transfer_json(array('schema_org_type' => 'Robot')));
+        vonseowp_transfer_json(array('schema_org_type' => 'Robot')),
+        vonseowp_transfer_json(array('max_snippet' => '-1')), vonseowp_transfer_json(array('max_snippet' => '5001')),
+        vonseowp_transfer_json(array('max_snippet' => '012')), vonseowp_transfer_json(array('max_snippet' => 160)),
+        vonseowp_transfer_json(array('block_google_extended' => '1')));
     foreach ($bad as $index => $json) {
         vonseowp_transfer_check(is_wp_error($transfer->stage($json)), 'Invalid payload accepted: ' . $index);
         vonseowp_transfer_check(get_option('vonseowp_settings') === $before, 'Rejected payload changed settings: ' . $index);
@@ -147,10 +153,14 @@ try {
         'The Organization/Person choice must be portable.');
     $saved_settings = get_option('vonseowp_settings');
     remove_filter('sanitize_option_vonseowp_settings', $callback);
-    update_option('vonseowp_settings', array_merge($saved_settings, array('schema_org_type' => 'Person')));
+    update_option('vonseowp_settings', array_merge($saved_settings, array('schema_org_type' => 'Person', 'max_snippet' => '0', 'block_google_extended' => 1)));
     $person_export = $transfer->export_document();
     vonseowp_transfer_check(!is_wp_error($person_export) && ((array) $person_export['settings'])['schema_org_type'] === 'Person',
         'A saved Person type must be exported.');
+    vonseowp_transfer_check(((array) $person_export['settings'])['max_snippet'] === '0' && ((array) $person_export['settings'])['block_google_extended'] === 1,
+        'Non-default snippet and Google-Extended values must be exported.');
+    vonseowp_transfer_check(!is_wp_error($transfer->stage(vonseowp_transfer_json(array('max_snippet' => '5000', 'block_google_extended' => 1)))),
+        'Snippet and Google-Extended values must be importable.');
     update_option('vonseowp_settings', $saved_settings);
     add_filter('sanitize_option_vonseowp_settings', $callback);
     $pending = $transfer->stage($valid);

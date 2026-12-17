@@ -142,11 +142,15 @@
   border: 1px solid transparent;
 }
 
-.von-tab-link .dashicons {
-  font-size: 20px;
+.von-icon {
   width: 20px;
   height: 20px;
-  line-height: 20px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .von-tab-link:hover {
@@ -165,6 +169,17 @@
 .von-tab-link:focus {
   box-shadow: none;
   outline: none;
+}
+
+.von-card-header h3 > .von-icon {
+  color: var(--von-primary);
+  margin-inline-end: 4px;
+  vertical-align: -4px;
+}
+
+.von-tab-link:focus-visible {
+  outline: 2px solid var(--von-primary);
+  outline-offset: 2px;
 }
 
 /* Cards */
@@ -621,14 +636,84 @@ input:checked + .von-slider:before {
     width: 100%;
   }
 
-  .von-tabs-nav {
-    flex-direction: row;
-    overflow-x: auto;
-    padding-bottom: 10px;
+}
+
+.von-tabs-toggle {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .von-tabs-collapsible .von-tabs-toggle {
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid var(--von-border);
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    color: var(--von-primary);
+    cursor: pointer;
+    display: flex;
+    font-size: 15px;
+    font-weight: 600;
+    gap: 12px;
+    min-height: 48px;
+    padding: 10px 16px;
+    text-align: start;
+    width: 100%;
   }
 
-  .von-tab-link {
-    white-space: nowrap;
+  .von-tabs-toggle-current {
+    align-items: center;
+    display: flex;
+    flex: 1;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .von-tabs-toggle > .von-icon {
+    color: var(--von-text-muted);
+    transition: transform 0.15s ease;
+  }
+
+  .von-tabs-open .von-tabs-toggle > .von-icon {
+    transform: rotate(180deg);
+  }
+
+  .von-tabs-toggle:focus-visible {
+    outline: 2px solid var(--von-primary);
+    outline-offset: 2px;
+  }
+
+  .von-tabs-collapsible .von-tabs-nav {
+    background: #ffffff;
+    border: 1px solid var(--von-border);
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    display: none;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: 8px;
+    padding: 6px;
+  }
+
+  .von-tabs-open .von-tabs-nav {
+    display: flex;
+  }
+
+  .von-tabs-collapsible .von-tab-link {
+    min-height: 44px;
+    padding: 10px 12px;
+  }
+
+  .von-tabs-collapsible .von-tab-link.active {
+    background: #eef2ff;
+    border-color: transparent;
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 1024px) and (prefers-reduced-motion: reduce) {
+  .von-tabs-toggle > .von-icon {
+    transition: none;
   }
 }
 
@@ -719,13 +804,13 @@ input:checked + .von-slider:before {
 
 /* Support & Donation Styling */
 .von-support-card {
-  background: #ffffff;
-  color: #1d2327;
+  background: #23272e;
+  color: #f3f4f6;
   padding: 20px;
-  border-radius: 6px;
+  border-radius: 12px;
   margin-top: 24px;
   text-align: start;
-  border: 1px solid #dcdcde;
+  border: 1px solid #23272e;
 }
 
 .von-support-copy {
@@ -733,7 +818,7 @@ input:checked + .von-slider:before {
 }
 
 .von-support-kicker {
-  color: #646970;
+  color: #a3e635;
   display: block;
   font-size: 11px;
   font-weight: 500;
@@ -742,7 +827,7 @@ input:checked + .von-slider:before {
 }
 
 .von-support-card h4 {
-  color: #1d2327;
+  color: #ffffff;
   margin: 0 0 8px;
   font-size: 16px;
   line-height: 1.4;
@@ -752,9 +837,54 @@ input:checked + .von-slider:before {
 
 .von-support-card p {
   font-size: 13px;
-  color: #50575e;
+  color: #c5cad3;
   margin: 0;
   line-height: 1.5;
+}
+
+.von-support-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+
+.von-support-points li {
+  margin: 0;
+  padding: 2px 10px;
+  border: 1px solid #3d434d;
+  border-radius: 999px;
+  color: #d1d5db;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.von-support-card .von-btn-donate {
+  background: #a3e635;
+  border-color: #a3e635;
+  color: #1a2e05;
+}
+
+.von-support-card .von-btn-donate:visited,
+.von-support-card .von-btn-donate:focus {
+  color: #1a2e05;
+}
+
+.von-support-card .von-btn-donate:hover {
+  background: #bef264;
+  border-color: #bef264;
+  color: #1a2e05;
+}
+
+.von-support-card .von-btn-donate:active {
+  background: #84cc16;
+  border-color: #84cc16;
+}
+
+.von-support-card .von-btn-donate:focus {
+  outline-color: #a3e635;
 }
 
 .von-support-card .von-center-row {
@@ -788,12 +918,7 @@ input:checked + .von-slider:before {
     border-color 0.15s ease;
 }
 
-.von-btn-donate .dashicons {
-  flex: 0 0 20px;
-  font-size: 20px;
-  width: 20px;
-  height: 20px;
-  line-height: 20px;
+.von-btn-donate .von-icon {
   display: block;
   margin: 0;
 }
@@ -1019,12 +1144,6 @@ input:checked + .von-slider:before {
 
 .von-audit-form {
   margin: 0;
-}
-
-.von-audit-page .von-brand-mark .dashicons {
-  font-size: 22px;
-  height: 22px;
-  width: 22px;
 }
 
 .von-audit-run {

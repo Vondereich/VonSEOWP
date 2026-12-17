@@ -4,7 +4,7 @@ Tags: seo, toc, schema, sitemap, indexnow
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.5.5
+Stable tag: 2.5.6
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -26,13 +26,14 @@ VonSEO is a lightweight SEO plugin for WordPress. It stores its data in native W
 
 *   Organization or Person details, local business information and WebSite markup.
 *   Article, NewsArticle, BlogPosting, WebPage, Product, Product Review and Service per post.
-*   FAQ and Video markup from editor fields, and BreadcrumbList from the breadcrumb trail.
+*   FAQ and Video markup from editor fields, and BreadcrumbList from the breadcrumb trail. Google no longer shows FAQ rich results.
 
 = Technical SEO =
 
 *   XML sitemap with a sitemap index and batches of up to 1,000 URLs.
 *   Canonical URLs, robots directives through the WordPress robots API, and Google and Bing verification tags.
-*   Editable robots.txt and a curated llms.txt file.
+*   Site-wide and per-post snippet length limits, and an optional Google-Extended rule for Gemini.
+*   Editable robots.txt and an optional llms.txt file.
 *   Redirect rules, attachment page redirects and an optional 404 log.
 *   Optional IndexNow notifications for Bing and Yandex.
 
@@ -78,6 +79,12 @@ Yes. Enable eligible public custom post types in SEO Content Types. Selected typ
 
 = Can I control category and tag SEO? =
 Yes. Categories and tags are enabled by default in SEO Taxonomies; eligible public custom taxonomies can be selected too. Add or edit a term in its native WordPress screen to set its SEO title, description, canonical URL, social description and noindex. Empty fields preserve native title/description fallbacks. Canonical overrides apply on page one only; later archive pages keep their own URLs. Empty, noindex and explicit-canonical terms are excluded from the sitemap.
+
+= How do I control Google's AI features? =
+Open VonSEO > Robots.txt > Search Snippets and AI. A maximum snippet length of 0 outputs nosnippet, which also keeps the page text out of AI Overviews and AI Mode input; posts can set their own value. Limit Gemini use adds a Google-Extended rule to robots.txt; it does not affect Google Search or rankings. To leave AI Overviews and AI Mode entirely, use the Search generative AI setting in Google Search Console.
+
+= Does llms.txt help Google rankings? =
+No. Google Search does not use llms.txt. VonSEO serves it for other AI tools that read the file, and it can be turned off.
 
 = Does using VonSEO guarantee Google indexing or rankings? =
 No. Metadata, sitemaps, schema, canonical hints and optional IndexNow notifications do not guarantee crawling, indexing, rankings, traffic or rich results. Search engines decide what to accept and display. VonSEO scores are local editorial checks, not Google scores or proof of indexing. The in-plugin Tutorial includes the usage guide, indexing disclaimer and Privacy & Data Policy.
@@ -143,6 +150,15 @@ This is a public, curated text endpoint, not an access-control feature or automa
 3. VonSEO panel in the block editor: SEO title, meta description, focus keywords and social image.
 
 == Changelog ==
+
+= 2.5.6 =
+* Added a site-wide and per-post maximum snippet length; 0 outputs nosnippet.
+* Added an optional Google-Extended rule in robots.txt to limit Gemini use.
+* Added a Site Audit finding for posts without a social, featured or default image.
+* Removed priority and changefreq from the XML sitemap and added a homepage lastmod.
+* Reworded the llms.txt screen and default file without promotional AEO claims, and noted that Google no longer shows FAQ rich results.
+* Refreshed the settings tab icons, header mark, System Health icon and support card, and added a keyboard focus outline to the tabs.
+* Changed the settings tabs to a menu on phones and tablets.
 
 = 2.5.5 =
 * Added an Open in Search Console link to the URL Inspector and an Inspect link to Site Audit results.
@@ -277,6 +293,9 @@ This is a public, curated text endpoint, not an access-control feature or automa
 *   NEW: Full Professional Suite release with Sitemaps and Redirection.
 
 == Upgrade Notice ==
+
+= 2.5.6 =
+Adds snippet length and Google-Extended controls for Google's AI features, a missing preview image check, and a simpler XML sitemap.
 
 = 2.5.5 =
 Adds a Search Console link to the URL Inspector and an Organization or Person choice, and stops publishing focus keywords in a meta keywords tag.

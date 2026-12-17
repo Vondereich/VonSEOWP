@@ -184,6 +184,10 @@ class VonSEOWP_Site_Audit {
             $issues[] = 'missing_image_alt';
         }
 
+        if (!$this->has_preview_image($post_id)) {
+            $issues[] = 'missing_preview_image';
+        }
+
         $links = $this->get_link_state($content);
         if (!$links['internal']) {
             $issues[] = 'missing_internal_link';
@@ -206,6 +210,7 @@ class VonSEOWP_Site_Audit {
             'missing_focus_keyword'         => __('Focus keyword not set', 'vonseo'),
             'noindex'                       => __('Marked noindex', 'vonseo'),
             'missing_image_alt'             => __('Image ALT text missing', 'vonseo'),
+            'missing_preview_image'         => __('No preview image (social, featured or default)', 'vonseo'),
             'missing_internal_link'         => __('No internal link found', 'vonseo'),
             'missing_external_link'         => __('No external link found', 'vonseo'),
         );
@@ -397,6 +402,14 @@ class VonSEOWP_Site_Audit {
         }
 
         return false;
+    }
+
+    /** Mirrors the og:image sources before the site icon: social image, featured image, default image. */
+    private function has_preview_image(int $post_id): bool {
+        if (trim((string) get_post_meta($post_id, '_vonseowp_image', true)) !== '') return true;
+        if (has_post_thumbnail($post_id)) return true;
+        $options = get_option('vonseowp_settings', array());
+        return is_array($options) && trim((string) ($options['default_image'] ?? '')) !== '';
     }
 
     private function has_image_without_alt(string $content): bool {

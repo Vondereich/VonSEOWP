@@ -25,6 +25,10 @@ function get_post_meta(int $post_id, string $key = '', bool $single = false) {
     return $vonseowp_test_meta[$post_id][$key] ?? '';
 }
 
+function has_post_thumbnail(int $post_id): bool {
+    global $vonseowp_test_meta;
+    return !empty($vonseowp_test_meta[$post_id]['_thumbnail_id']);
+}
 function get_option(string $key, $default = false) {
     global $vonseowp_test_options;
     return array_key_exists($key, $vonseowp_test_options) ? $vonseowp_test_options[$key] : $default;
@@ -114,10 +118,21 @@ $healthy_issues = vonseowp_audit_post(
         '_vonseowp_description' => $healthy_description,
         '_vonseowp_keywords'    => 'lightweight seo',
         '_vonseowp_noindex'     => '0',
+        '_vonseowp_image'       => 'https://example.com/share.jpg',
     )
 );
-
 vonseowp_audit_assert($healthy_issues === array(), 'Expected a healthy post to have no audit findings.');
+$preview_meta = array('_vonseowp_title' => 'Lightweight SEO checklist for WordPress publishers', '_vonseowp_description' => $healthy_description,
+    '_vonseowp_keywords' => 'lightweight seo', '_vonseowp_noindex' => '0');
+$preview_content = '<p>Text with <a href="/guides/">an internal guide</a> and <a href="https://wordpress.org/">a source</a>.</p>';
+vonseowp_audit_assert(vonseowp_audit_post(2101, $preview_content, $preview_meta) === array('missing_preview_image'),
+    'A post with no social, featured or default image must be flagged.');
+vonseowp_audit_assert(vonseowp_audit_post(2102, $preview_content, $preview_meta + array('_thumbnail_id' => 55)) === array(),
+    'A featured image must count as a preview image.');
+$vonseowp_test_options['vonseowp_settings'] = array('default_image' => 'https://example.com/default.jpg');
+vonseowp_audit_assert(vonseowp_audit_post(2103, $preview_content, $preview_meta) === array(),
+    'The site default image must count as a preview image.');
+unset($vonseowp_test_options['vonseowp_settings']);
 
 $fallback_content = '<p>This published article has enough useful text to provide a real frontend description fallback for visitors and search previews, but it still has no useful links.</p><img src="photo.jpg" alt="">';
 $fallback_issues = vonseowp_audit_post(

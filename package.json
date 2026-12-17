@@ -1,6 +1,6 @@
 {
   "name": "vonseo",
-  "version": "2.5.5",
+  "version": "2.5.6",
   "description": "Lightweight SEO toolkit for WordPress",
   "main": "vonseo.php",
   "scripts": {

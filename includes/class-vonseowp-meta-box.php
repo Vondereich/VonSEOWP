@@ -140,6 +140,17 @@ class VonSEOWP_Meta_Box {
         $noindex = isset($_POST['vonseowp_noindex']) ? '1' : '0';
         update_post_meta($post_id, '_vonseowp_noindex', $noindex);
 
+        if (isset($_POST['vonseowp_max_snippet']) && is_string($_POST['vonseowp_max_snippet'])) {
+            $max_snippet_raw = trim(sanitize_text_field(wp_unslash($_POST['vonseowp_max_snippet'])));
+            $max_snippet = VonSEOWP_Frontend::sanitize_snippet_limit($max_snippet_raw, true);
+            if ($max_snippet_raw === '') {
+                delete_post_meta($post_id, '_vonseowp_max_snippet');
+            } elseif ($max_snippet !== '') {
+                update_post_meta($post_id, '_vonseowp_max_snippet', $max_snippet);
+            }
+            // An out-of-range value keeps the saved one; the block editor skips the field's own validation.
+        }
+
         $disable_toc = isset($_POST['vonseowp_disable_toc']) ? '1' : '0';
         update_post_meta($post_id, '_vonseowp_disable_toc', $disable_toc);
 
