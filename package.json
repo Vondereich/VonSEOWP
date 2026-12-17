@@ -1,6 +1,6 @@
 {
   "name": "vonseo",
-  "version": "2.5.6",
+  "version": "2.5.8",
   "description": "Lightweight SEO toolkit for WordPress",
   "main": "vonseo.php",
   "scripts": {
@@ -19,6 +19,7 @@
     "test:redirects-core": "php scripts/test-redirects-core.php",
     "test:indexing": "php scripts/test-indexing.php",
     "test:settings": "php scripts/test-settings.php",
+    "test:settings-render": "php scripts/test-wordpress-settings-render.php",
     "test:settings-transfer": "php scripts/test-settings-transfer.php",
     "test:schema": "php scripts/test-schema.php",
     "test:titles": "php scripts/test-titles.php",

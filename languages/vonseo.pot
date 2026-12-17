@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: VonSEO 2.5.6\n"
+"Project-Id-Version: VonSEO 2.5.8\n"
 "Report-Msgid-Bugs-To: https://github.com/Vondereich/VonSEOWP/issues\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"

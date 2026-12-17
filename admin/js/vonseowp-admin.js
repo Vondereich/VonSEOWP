@@ -1,9 +1,37 @@
+// Run in the document head so the saved panel is visible from its first paint.
+(function () {
+  const validTab =
+    /^tab-(general|social|sitemap|redirects|local|image|toc|tutorial|advanced|transfer|robots|llm)$/;
+  const hashTab = window.location.hash.slice(1);
+  let storedTab = "";
+  try {
+    storedTab =
+      window.sessionStorage.getItem("vonseowp_active_settings_tab") || "";
+  } catch (error) {
+    // Tab links remain usable when browser storage is unavailable.
+  }
+  const requestedTab = hashTab || storedTab || "tab-general";
+  const initialTab = validTab.test(requestedTab) ? requestedTab : "tab-general";
+  const style = document.createElement("style");
+  style.id = "vonseowp-initial-tab";
+  style.textContent =
+    ".von-dashboard-wrapper .von-tab-content{display:none!important}" +
+    ".von-dashboard-wrapper #" +
+    initialTab +
+    "{display:block!important}" +
+    (initialTab === "tab-transfer"
+      ? ".von-dashboard-wrapper .von-form-actions{display:none!important}"
+      : "");
+  document.head.appendChild(style);
+})();
+
 jQuery(document).ready(function ($) {
   // AI Logic removed per user request (Simplified UI)
 
   const tabStorageKey = "vonseowp_active_settings_tab";
   const getValidTab = function (tabName) {
-    return tabName && $("#" + tabName + ".von-tab-content").length
+    const panel = tabName ? document.getElementById(tabName) : null;
+    return panel && panel.classList.contains("von-tab-content")
       ? tabName
       : "tab-general";
   };
@@ -108,6 +136,8 @@ jQuery(document).ready(function ($) {
     scroll: false,
     updateHash: !!hashTab,
   });
+  const initialStyle = document.getElementById("vonseowp-initial-tab");
+  if (initialStyle) initialStyle.remove();
 
   // --- ROBOTS.TXT RESET ---
   $("#von-reset-robots").on("click", function () {
@@ -131,7 +161,15 @@ jQuery(document).ready(function ($) {
   // --- LLM RESET ---
   // The default comes from the server, so the Reset button and the live endpoint always match.
   $("#von-reset-llm").on("click", function () {
-    if (!confirm(vonseowp_admin_data.confirm_reset_llm || "Reset llms.txt to the default template?")) return;
-    $("#vonseowp_llms_txt").val(String(vonseowp_admin_data.default_llms_txt || ""));
+    if (
+      !confirm(
+        vonseowp_admin_data.confirm_reset_llm ||
+          "Reset llms.txt to the default template?",
+      )
+    )
+      return;
+    $("#vonseowp_llms_txt").val(
+      String(vonseowp_admin_data.default_llms_txt || ""),
+    );
   });
 });

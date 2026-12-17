@@ -426,9 +426,9 @@ input:checked + .von-slider:before {
     0 6px 16px rgba(79, 70, 229, 0.4);
 }
 
-/* AI Magic Button Style - Compact Version */
+/* Local suggestion buttons */
 .von-btn-ai {
-  background: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+  background: #2271b1;
   color: white;
   border: none;
   padding: 4px 10px;
@@ -440,18 +440,27 @@ input:checked + .von-slider:before {
   align-items: center;
   gap: 4px;
   transition: var(--von-transition);
-  box-shadow: 0 2px 8px rgba(168, 85, 247, 0.2);
+  box-shadow: none;
   margin: 0;
   width: auto;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  letter-spacing: 0;
+  border: 1px solid #2271b1;
 }
 
 .von-btn-ai:hover {
-  transform: translateY(-1px) scale(1.05);
-  box-shadow: 0 4px 12px rgba(168, 85, 247, 0.4);
-  filter: brightness(1.1);
+  background: #135e96;
+  border-color: #135e96;
+}
+
+.von-btn-ai:focus-visible {
+  outline: 2px solid #2271b1;
+  outline-offset: 2px;
+}
+
+.von-btn-ai:active {
+  background: #0a4b78;
+  border-color: #0a4b78;
 }
 
 .von-btn-ai.compact {
@@ -635,7 +644,6 @@ input:checked + .von-slider:before {
   .von-main-content {
     width: 100%;
   }
-
 }
 
 .von-tabs-toggle {
@@ -861,29 +869,35 @@ input:checked + .von-slider:before {
   line-height: 1.6;
 }
 
-.von-support-card .von-btn-donate {
+.von-support-card .von-btn-donate,
+.von-donate-section .von-btn-donate {
   background: #a3e635;
   border-color: #a3e635;
   color: #1a2e05;
 }
 
 .von-support-card .von-btn-donate:visited,
-.von-support-card .von-btn-donate:focus {
+.von-support-card .von-btn-donate:focus,
+.von-donate-section .von-btn-donate:visited,
+.von-donate-section .von-btn-donate:focus {
   color: #1a2e05;
 }
 
-.von-support-card .von-btn-donate:hover {
+.von-support-card .von-btn-donate:hover,
+.von-donate-section .von-btn-donate:hover {
   background: #bef264;
   border-color: #bef264;
   color: #1a2e05;
 }
 
-.von-support-card .von-btn-donate:active {
+.von-support-card .von-btn-donate:active,
+.von-donate-section .von-btn-donate:active {
   background: #84cc16;
   border-color: #84cc16;
 }
 
-.von-support-card .von-btn-donate:focus {
+.von-support-card .von-btn-donate:focus,
+.von-donate-section .von-btn-donate:focus {
   outline-color: #a3e635;
 }
 

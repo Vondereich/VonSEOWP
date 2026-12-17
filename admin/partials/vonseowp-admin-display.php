@@ -92,7 +92,8 @@ if (false) {
             <form method="post" action="options.php" class="von-settings-form">
                 <?php settings_fields('vonseowp_options_group'); ?>
                 <?php
-                $vonseowp_options = get_option('vonseowp_settings');
+                $vonseowp_options = get_option('vonseowp_settings', array());
+                $vonseowp_options = is_array($vonseowp_options) ? $vonseowp_options : array();
                 $vonseowp_indexnow_enabled = isset($vonseowp_options['enable_indexnow']) && in_array($vonseowp_options['enable_indexnow'], array(1, '1', true), true);
                 $vonseowp_llms_enabled = !isset($vonseowp_options['enable_llms_txt']) || (int) $vonseowp_options['enable_llms_txt'] === 1;
                 ?>

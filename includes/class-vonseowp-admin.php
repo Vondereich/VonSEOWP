@@ -105,7 +105,7 @@ class VonSEOWP_Admin {
     public function enqueue_assets(string $hook): void {
         if ('toplevel_page_vonseo' !== $hook) return;
         wp_enqueue_style('vonseo-admin-css', VONSEOWP_URL . 'admin/css/vonseowp-admin.css', array(), VONSEOWP_VERSION);
-        wp_enqueue_script('vonseo-admin-js', VONSEOWP_URL . 'admin/js/vonseowp-admin.js', array('jquery'), VONSEOWP_VERSION, true);
+        wp_enqueue_script('vonseo-admin-js', VONSEOWP_URL . 'admin/js/vonseowp-admin.js', array('jquery'), VONSEOWP_VERSION, false);
 
         wp_localize_script('vonseo-admin-js', 'vonseowp_admin_data', array(
             'default_robots_txt' => VonSEOWP_Frontend::get_default_robots_txt(),

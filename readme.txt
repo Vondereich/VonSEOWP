@@ -4,7 +4,7 @@ Tags: seo, toc, schema, sitemap, indexnow
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.5.6
+Stable tag: 2.5.8
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -150,6 +150,15 @@ This is a public, curated text endpoint, not an access-control feature or automa
 3. URL Inspector showing resolved metadata, value sources and sitemap eligibility.
 
 == Changelog ==
+
+= 2.5.8 =
+* Centered the URL Inspector content area with balanced side spacing on smaller screens.
+* Matched the Tutorial donation button to the sidebar's lime-green button.
+* Replaced the editor suggestion buttons' multicolor gradient with solid blue.
+* Prevented the General panel from flashing when reloading a different settings tab.
+
+= 2.5.7 =
+* Fixed settings tabs not working on a fresh installation or after uninstalling and reinstalling, before settings have been saved.
 
 = 2.5.6 =
 * Added a site-wide and per-post maximum snippet length; 0 outputs nosnippet.
@@ -303,6 +312,12 @@ This is a public, curated text endpoint, not an access-control feature or automa
 *   NEW: Full Professional Suite release with Sitemaps and Redirection.
 
 == Upgrade Notice ==
+
+= 2.5.8 =
+Centers the URL Inspector layout. SEO behavior and saved settings are unchanged.
+
+= 2.5.7 =
+Fixes a settings-page fatal error and unresponsive tabs on fresh installations and reinstalls.
 
 = 2.5.6 =
 Adds snippet length and Google-Extended controls for Google's AI features and a missing preview image check, simplifies the XML sitemap, stops publishing meta keywords, and refreshes the settings screen.

@@ -1,5 +1,7 @@
-.von-inspector {
+.wrap.von-inspector {
+  width: calc(100% - 40px);
   max-width: 1180px;
+  margin-inline: auto;
 }
 .von-inspector .button {
   display: inline-flex;
