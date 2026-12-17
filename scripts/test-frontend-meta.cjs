@@ -33,6 +33,12 @@ assert.ok(
 );
 
 assert.ok(
+  sitemapSource.includes("add_filter('redirect_canonical', array($this, 'keep_sitemap_url'))") &&
+    sitemapSource.includes("return get_query_var('vonseowp_sitemap') ? false : $redirect_url;"),
+  'the sitemap should be served at /sitemap.xml without a trailing-slash canonical redirect',
+);
+
+assert.ok(
   source.includes("remove_action('wp_head', 'rel_canonical')"),
   'frontend meta output should replace the WordPress core singular canonical instead of duplicating it',
 );

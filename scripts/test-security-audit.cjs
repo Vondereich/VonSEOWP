@@ -166,7 +166,7 @@ assert(
 const settingsPartial = read("admin/partials/vonseowp-admin-display.php");
 assert(
   /public static function get_default_template\(\)/.test(read("includes/class-vonseowp-llm.php")) &&
-    /VonSEOWP_LLM::get_default_template\(\)/.test(settingsPartial) &&
+    /VonSEOWP_LLM::resolve_content\(\$vonseowp_options\)/.test(settingsPartial) &&
     !/Created for AI Engine Optimization/.test(settingsPartial),
   "An unsaved llms.txt field must show the same default template as the public file.",
 );

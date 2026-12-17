@@ -245,7 +245,9 @@ class VonSEOWP_Admin {
         // --- AI & LLM ---
         $sanitized['enable_llms_txt'] = $this->sanitize_checkbox($input, 'enable_llms_txt');
         if (isset($input['llms_txt_content'])) {
-            $sanitized['llms_txt_content'] = sanitize_textarea_field($input['llms_txt_content']);
+            $llms_txt = sanitize_textarea_field($input['llms_txt_content']);
+            // Saving the default unchanged keeps it automatic, so it follows later Site Title and template changes.
+            $sanitized['llms_txt_content'] = class_exists('VonSEOWP_LLM') && VonSEOWP_LLM::is_default_content($llms_txt) ? '' : $llms_txt;
         }
 
         return $sanitized;

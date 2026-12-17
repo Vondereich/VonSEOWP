@@ -24,7 +24,9 @@
     "test:titles": "php scripts/test-titles.php",
     "test:taxonomies": "php scripts/test-taxonomies.php",
     "test:social-meta": "php scripts/test-social-meta.php",
-    "test:url-inspector": "php scripts/test-url-inspector.php"
+    "test:url-inspector": "php scripts/test-url-inspector.php",
+    "test:sitemap": "php scripts/test-sitemap.php",
+    "test:llms": "php scripts/test-llms.php"
   },
   "keywords": [
     "seo",

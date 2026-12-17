@@ -132,6 +132,10 @@ class VonSEOWP_Settings_Transfer {
         if (!current_user_can('manage_options')) return new WP_Error('permission', __('Administrator access is required.', 'vonseo'));
         $incoming = $this->decode($json);
         if (is_wp_error($incoming)) return $incoming;
+        // Exports leave these out at their defaults so 2.5.4 can still import them. A complete file without them
+        // therefore means the defaults; a hand-made partial file only changes the settings it lists.
+        $omitted_defaults = array('schema_org_type' => 'Organization', 'max_snippet' => '', 'block_google_extended' => 0);
+        if (!array_diff_key(array_diff_key(self::fields(), $omitted_defaults), $incoming)) $incoming += $omitted_defaults;
         // The form sanitizer receives unslashed values, exactly as wp-admin/options.php passes them. Only imported keys may change.
         $clean = $this->admin->sanitize_settings(array_replace($this->settings(), $incoming));
         $incoming = array_intersect_key($clean, $incoming);

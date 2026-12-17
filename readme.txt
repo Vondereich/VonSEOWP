@@ -143,12 +143,6 @@ When an authorized editor requests a Competitor scan, the WordPress server fetch
 = llms.txt =
 This is a public, curated text endpoint, not an access-control feature or automatic protected-post export. Publish only material intended for public reading. When search-engine visibility is off, or the feature is disabled, both the rewritten endpoint and its query alias return an uncached 404 with noindex/nofollow instead of curated/default text.
 
-== Screenshots ==
-
-1. General settings: site identity, title separator and search engine verification.
-2. Advanced settings: URL options and optional IndexNow notifications.
-3. VonSEO panel in the block editor: SEO title, meta description, focus keywords and social image.
-
 == Changelog ==
 
 = 2.5.6 =
@@ -164,8 +158,11 @@ This is a public, curated text endpoint, not an access-control feature or automa
 * Used the theme's custom logo, when at least 112 pixels on each side, as the Organization logo if there is no site icon.
 * Removed the WebSite SearchAction, which Google no longer uses.
 * Limited the author meta tag to posts and pages.
+* Made settings import reset the entity type, snippet length and Google-Extended settings when a complete file leaves them out.
+* Made a saved llms.txt that matches an earlier VonSEO default follow the current default template.
 * Fixed the post title column being squeezed in the Posts list; the SEO Title and SEO Desc columns now show only on wider screens.
 * Fixed the Schema Type field and schema test buttons overflowing the VonSEO editor panel.
+* Fixed /sitemap.xml redirecting to /sitemap.xml/ on sites whose permalinks end in a slash.
 
 = 2.5.5 =
 * Added an Open in Search Console link to the URL Inspector and an Inspect link to Site Audit results.
@@ -302,7 +299,7 @@ This is a public, curated text endpoint, not an access-control feature or automa
 == Upgrade Notice ==
 
 = 2.5.6 =
-Adds snippet length and Google-Extended controls for Google's AI features and a missing preview image check, simplifies the XML sitemap, and refreshes the settings screen.
+Adds snippet length and Google-Extended controls for Google's AI features and a missing preview image check, simplifies the XML sitemap, stops publishing meta keywords, and refreshes the settings screen.
 
 = 2.5.5 =
 Adds a Search Console link to the URL Inspector and an Organization or Person choice, and stops publishing focus keywords in a meta keywords tag.

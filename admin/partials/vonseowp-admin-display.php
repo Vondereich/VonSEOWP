@@ -857,7 +857,7 @@ if (false) {
                             <div class="von-form-group">
                                 <label><?php esc_html_e('llms.txt Content (Markdown)', 'vonseo'); ?></label>
                                 <textarea name="vonseowp_settings[llms_txt_content]" id="vonseowp_llms_txt" class="von-input von-code-area" rows="15" placeholder="<?php esc_attr_e('# My Site Name...', 'vonseo'); ?>"><?php
-                                                                                                                                                                                                                        echo esc_textarea(!empty($vonseowp_options['llms_txt_content']) ? (string) $vonseowp_options['llms_txt_content'] : VonSEOWP_LLM::get_default_template());
+                                                                                                                                                                                                                        echo esc_textarea(VonSEOWP_LLM::resolve_content($vonseowp_options));
                                                                                                                                                                                                                         ?></textarea>
                                 <div class="von-form-desc"><?php esc_html_e('Use Markdown format. Link only pages meant for public reading.', 'vonseo'); ?></div>
                             </div>

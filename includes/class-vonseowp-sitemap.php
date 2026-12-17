@@ -11,7 +11,19 @@ class VonSEOWP_Sitemap {
         add_filter('query_vars', array($this, 'add_query_vars'));
         add_filter('wp_sitemaps_enabled', array($this, 'filter_core_sitemaps'));
         add_action('template_redirect', array($this, 'render_sitemap'));
+        add_filter('redirect_canonical', array($this, 'keep_sitemap_url'));
         add_action('vonseowp_flush_sitemap', 'flush_rewrite_rules');
+    }
+
+    /**
+     * Serve /sitemap.xml at its own address. Without this, permalink structures that end
+     * in a slash send it to /sitemap.xml/ with a 301 before the sitemap is rendered.
+     *
+     * @param string|false $redirect_url
+     * @return string|false
+     */
+    public function keep_sitemap_url($redirect_url) {
+        return get_query_var('vonseowp_sitemap') ? false : $redirect_url;
     }
 
     public function add_rewrite_rules(): void {

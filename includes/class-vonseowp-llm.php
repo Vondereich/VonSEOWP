@@ -64,7 +64,61 @@ class VonSEOWP_LLM {
      * Get default llms.txt template
      */
     public function get_content(array $options): string {
-        return !empty($options['llms_txt_content']) ? (string) $options['llms_txt_content'] : self::get_default_template();
+        return self::resolve_content($options);
+    }
+
+    /** Saved text, or the current default when nothing custom is saved. */
+    public static function resolve_content(array $options): string {
+        $saved = (string) ($options['llms_txt_content'] ?? '');
+        return self::is_default_content($saved) ? self::get_default_template() : $saved;
+    }
+
+    /**
+     * True when saved text is empty or one of VonSEO's own defaults for this site, current or from an earlier
+     * version. Earlier versions saved their default into the setting, which froze it; such copies follow the current default.
+     */
+    public static function is_default_content(string $content): bool {
+        $content = self::normalize_lines($content);
+        if ($content === '') return true;
+        foreach (self::known_defaults() as $template) {
+            if (self::normalize_lines($template) === $content) return true;
+        }
+        return false;
+    }
+
+    private static function normalize_lines(string $text): string {
+        return trim(str_replace(array("\r\n", "\r"), "\n", $text));
+    }
+
+    /** @return string[] The current default and the defaults earlier versions pre-filled into the settings field. */
+    private static function known_defaults(): array {
+        $templates = array(self::get_default_template());
+        $home_url = home_url('/');
+        $sitemap = home_url('/sitemap.xml');
+        $raw_name = (string) get_bloginfo('name');
+        $raw_desc = (string) get_bloginfo('description');
+        $names = array_unique(array($raw_name, self::decode_site_text($raw_name)));
+        $descs = array_unique(array($raw_desc, self::decode_site_text($raw_desc)));
+        $abouts = array(
+            'This file provides a curated summary of site content for search crawlers and specialized data agents.',
+            'This file provides a curated summary of site content for Large Language Models (LLMs) and AI crawlers.',
+        );
+        foreach ($names as $name) {
+            foreach ($descs as $desc) {
+                // Settings field default and Reset button template in 2.5.4 and earlier (Reset left out an empty tagline).
+                $aeo = "## Key Resources\n\n- [Home Page]({$home_url}): Main entry point.\n"
+                    . "- [XML Sitemap]({$sitemap}): Full index of pages.\n\n## About\nCreated for AI Engine Optimization (AEO).";
+                $templates[] = "# {$name}\n\n> {$desc}\n\n" . $aeo;
+                $templates[] = "# {$name}\n\n" . $aeo;
+                $resources = "## Key Resources\n\n- [Home Page]({$home_url}): Main entry point for the website.\n"
+                    . "- [XML Sitemap]({$sitemap}): Detailed index of all public pages for crawling.\n\n## About\n\n";
+                foreach ($abouts as $about) {
+                    $templates[] = "# {$name}\n\n> {$desc}\n\n" . $resources . $about;
+                    $templates[] = "# {$name}\n\n" . $resources . $about;
+                }
+            }
+        }
+        return array_unique($templates);
     }
 
     /**

@@ -129,6 +129,10 @@ vonseowp_audit_assert(vonseowp_audit_post(2101, $preview_content, $preview_meta)
     'A post with no social, featured or default image must be flagged.');
 vonseowp_audit_assert(vonseowp_audit_post(2102, $preview_content, $preview_meta + array('_thumbnail_id' => 55)) === array(),
     'A featured image must count as a preview image.');
+vonseowp_audit_assert(vonseowp_audit_post(2104, $preview_content, $preview_meta + array('_vonseowp_image' => 'javascript:alert(1)')) === array('missing_preview_image'),
+    'A social image the page would not output must not count as a preview image.');
+vonseowp_audit_assert(vonseowp_audit_post(2105, $preview_content, $preview_meta + array('_vonseowp_image' => '/wp-content/uploads/share.jpg')) === array(),
+    'A root-relative social image must count as a preview image.');
 $vonseowp_test_options['vonseowp_settings'] = array('default_image' => 'https://example.com/default.jpg');
 vonseowp_audit_assert(vonseowp_audit_post(2103, $preview_content, $preview_meta) === array(),
     'The site default image must count as a preview image.');

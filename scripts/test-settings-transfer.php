@@ -161,6 +161,23 @@ try {
         'Non-default snippet and Google-Extended values must be exported.');
     vonseowp_transfer_check(!is_wp_error($transfer->stage(vonseowp_transfer_json(array('max_snippet' => '5000', 'block_google_extended' => 1)))),
         'Snippet and Google-Extended values must be importable.');
+    // A partial file changes only what it lists; a complete export made at the defaults resets the three omitted settings.
+    $partial = $transfer->stage(vonseowp_transfer_json(array('separator' => '|')));
+    vonseowp_transfer_check(!is_wp_error($partial) && array_keys($partial['settings']) === array('separator'),
+        'A partial settings file must not reset settings it does not contain.');
+    $reset = $transfer->stage((string) wp_json_encode($export));
+    vonseowp_transfer_check(!is_wp_error($reset) && ($reset['settings']['schema_org_type'] ?? null) === 'Organization'
+        && ($reset['settings']['max_snippet'] ?? null) === '' && ($reset['settings']['block_google_extended'] ?? null) === 0,
+        'A complete settings file without the entity, snippet and Google-Extended keys must preview their defaults.');
+    $kept = $transfer->stage((string) wp_json_encode($person_export));
+    vonseowp_transfer_check(!is_wp_error($kept) && $kept['settings']['schema_org_type'] === 'Person' && $kept['settings']['max_snippet'] === '0'
+        && $kept['settings']['block_google_extended'] === 1, 'A complete settings file must keep the entity, snippet and Google-Extended values it contains.');
+    $reset = $transfer->stage((string) wp_json_encode($export));
+    vonseowp_transfer_check($transfer->apply($reset['token']) === true, 'Applying a complete settings file failed.');
+    $applied = get_option('vonseowp_settings');
+    vonseowp_transfer_check($applied['schema_org_type'] === 'Organization' && $applied['max_snippet'] === '' && $applied['block_google_extended'] === 0,
+        'Importing a complete settings file must reset the entity, snippet and Google-Extended settings it leaves out.');
+    remove_filter('sanitize_option_vonseowp_settings', $callback);
     update_option('vonseowp_settings', $saved_settings);
     add_filter('sanitize_option_vonseowp_settings', $callback);
     $pending = $transfer->stage($valid);

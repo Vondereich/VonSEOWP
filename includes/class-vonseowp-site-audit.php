@@ -406,7 +406,8 @@ class VonSEOWP_Site_Audit {
 
     /** Mirrors the og:image sources before the site icon: social image, featured image, default image. */
     private function has_preview_image(int $post_id): bool {
-        if (trim((string) get_post_meta($post_id, '_vonseowp_image', true)) !== '') return true;
+        $image = trim((string) get_post_meta($post_id, '_vonseowp_image', true));
+        if (preg_match('#^(?:(?:https?:)?//[^\s"<>]+|/[^\s"<>]*)$#iD', $image) === 1) return true;
         if (has_post_thumbnail($post_id)) return true;
         $options = get_option('vonseowp_settings', array());
         return is_array($options) && trim((string) ($options['default_image'] ?? '')) !== '';

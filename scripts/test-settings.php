@@ -127,4 +127,16 @@ vonseowp_settings_check(strpos($help, 'name="vonseowp_settings[schema_org_type]"
 vonseowp_settings_check(strpos($help, 'name="vonseowp_settings[max_snippet]"') !== false
     && strpos($help, 'name="vonseowp_settings[block_google_extended]"') !== false, 'The snippet and Google-Extended settings must render.');
 vonseowp_settings_check(strpos($help, 'AEO') === false && strpos($help, 'Pro Rules') === false, 'Settings must not use promotional AEO or Pro wording.');
+// Saving VonSEO's own llms.txt default (as the textarea submits it) keeps llms.txt automatic; edited text is kept.
+function get_bloginfo(string $key): string { return $key === 'name' ? 'Site' : ''; }
+function home_url(string $path = ''): string { return 'https://example.invalid' . $path; }
+/** @param mixed $value @return mixed */
+function apply_filters(string $hook, $value) { return $value; }
+function __(string $text, string $domain = ''): string { return $text; }
+require dirname(__DIR__) . '/includes/class-vonseowp-llm.php';
+$llms_default = str_replace("\n", "\r\n", VonSEOWP_LLM::get_default_template());
+vonseowp_settings_check($admin->sanitize_settings(array('llms_txt_content' => $llms_default))['llms_txt_content'] === '',
+    'Saving the default llms.txt text must store it as automatic.');
+vonseowp_settings_check($admin->sanitize_settings(array('llms_txt_content' => '# Site custom'))['llms_txt_content'] === '# Site custom',
+    'Edited llms.txt text must be stored.');
 echo 'Settings tests passed (' . $assertions . ' assertions; modeled options lifecycle and help contracts)' . PHP_EOL;

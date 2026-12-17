@@ -21,10 +21,13 @@ All notable changes to the VonSEOWP plugin will be documented in this file.
 - **Organization Logo**: Use the theme's custom logo as the Organization logo in structured data when the site has no site icon and the logo is at least 112 pixels on each side.
 - **WebSite Structured Data**: Remove the `SearchAction`, which Google stopped using when it retired the sitelinks search box.
 - **Author Tag**: Output `<meta name="author">` only on posts and pages, not on the blog homepage or archives.
+- **Settings Import**: When a complete settings file leaves out the entity type, snippet length or Google-Extended setting, reset it to its default and list it in the import preview.
+- **llms.txt Default**: Treat a saved llms.txt that matches a VonSEO default template, current or from an earlier version, as the automatic default, so it follows the current template and site title.
 
 ### Fixed
 - **Post List Columns**: Keep the post title readable in the Posts list. The SEO Title and SEO Desc columns no longer use fixed widths; SEO Desc shows on screens wider than 1800px and SEO Title on screens wider than 1400px, while the Score column always shows.
 - **Editor Schema Tab**: Keep the Schema Type field and the schema test buttons inside the VonSEO editor panel.
+- **Sitemap Address**: Serve the sitemap at `/sitemap.xml` directly, instead of redirecting it to `/sitemap.xml/` on sites whose permalinks end in a slash.
 
 ## [2.5.5] - 2026-12-17
 
