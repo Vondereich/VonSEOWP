@@ -27,7 +27,9 @@ class VonSEOWP_URL_Inspector {
 
     public function enqueue_assets(string $hook): void {
         if ($hook !== $this->page_hook) return;
-        wp_enqueue_style('vonseo-inspector', VONSEOWP_URL . 'admin/css/vonseowp-inspector.css', array(), VONSEOWP_VERSION);
+        wp_enqueue_style('vonseo-admin-css', VONSEOWP_URL . 'admin/css/vonseowp-admin.css', array(), VONSEOWP_VERSION);
+        $style_version = VONSEOWP_VERSION . '.' . (string) filemtime(VONSEOWP_PATH . 'admin/css/vonseowp-inspector.css');
+        wp_enqueue_style('vonseo-inspector', VONSEOWP_URL . 'admin/css/vonseowp-inspector.css', array('vonseo-admin-css'), $style_version);
     }
 
     /** @return WP_Post|WP_Term|null */

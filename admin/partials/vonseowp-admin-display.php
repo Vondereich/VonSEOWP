@@ -26,11 +26,11 @@ if (false) {
         <aside class="von-sidebar">
             <button type="button" class="von-tabs-toggle" aria-expanded="false" aria-controls="von-tabs-nav">
                 <span class="screen-reader-text"><?php esc_html_e('Settings section:', 'vonseo'); ?></span>
-                <span class="von-tabs-toggle-current"><?php VonSEOWP_Admin::render_icon('general'); ?><span><?php esc_html_e('General', 'vonseo'); ?></span></span>
+                <span class="von-tabs-toggle-current"><?php VonSEOWP_Admin::render_icon('general'); ?><span><?php esc_html_e('Settings', 'vonseo'); ?></span></span>
                 <?php VonSEOWP_Admin::render_icon('chevron'); ?>
             </button>
             <nav class="von-tabs-nav" id="von-tabs-nav" aria-label="<?php esc_attr_e('VonSEO settings', 'vonseo'); ?>">
-                <a href="#tab-general" class="von-tab-link active" onclick="openTab(event, 'tab-general')">
+                <a href="#tab-general" class="von-tab-link" onclick="openTab(event, 'tab-general')">
                     <?php VonSEOWP_Admin::render_icon('general'); ?> <?php esc_html_e('General', 'vonseo'); ?>
                 </a>
                 <a href="#tab-social" class="von-tab-link" onclick="openTab(event, 'tab-social')">

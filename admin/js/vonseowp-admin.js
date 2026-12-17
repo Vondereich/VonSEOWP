@@ -19,6 +19,9 @@
     ".von-dashboard-wrapper #" +
     initialTab +
     "{display:block!important}" +
+    '.von-dashboard-wrapper .von-tab-link[href="#' +
+    initialTab +
+    '"]{background:white;color:var(--von-primary);box-shadow:0 1px 3px rgba(0,0,0,.05);border-color:var(--von-border);font-weight:600}' +
     (initialTab === "tab-transfer"
       ? ".von-dashboard-wrapper .von-form-actions{display:none!important}"
       : "");

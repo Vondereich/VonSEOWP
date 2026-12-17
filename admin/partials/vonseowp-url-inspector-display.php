@@ -10,9 +10,18 @@ if (!defined('ABSPATH')) exit;
 $vonseowp_sources = VonSEOWP_URL_Inspector::source_labels();
 $vonseowp_reasons = VonSEOWP_URL_Inspector::reason_labels();
 ?>
-<div class="wrap von-inspector">
-    <h1><?php esc_html_e('SEO URL Inspector', 'vonseo'); ?></h1>
-    <p class="description"><?php esc_html_e('Local VonSEO metadata and sitemap eligibility. This is not a Google index status check or a live crawl; themes and other plugins can change the final page output.', 'vonseo'); ?></p>
+<div class="von-dashboard-wrapper von-inspector">
+    <div class="von-header">
+        <div class="von-header-left">
+            <div class="von-brand-mark" aria-hidden="true"><?php VonSEOWP_Admin::render_icon('brand'); ?></div>
+            <div class="von-brand-copy">
+                <h1 class="von-logo"><?php esc_html_e('SEO URL Inspector', 'vonseo'); ?></h1>
+            </div>
+        </div>
+        <a class="button" href="<?php echo esc_url(admin_url('admin.php?page=vonseo')); ?>"><span class="dashicons dashicons-admin-settings" aria-hidden="true"></span><?php esc_html_e('Settings', 'vonseo'); ?></a>
+    </div>
+    <p class="description von-inspector-intro"><?php esc_html_e('Local VonSEO metadata and sitemap eligibility. This is not a Google index status check or a live crawl; themes and other plugins can change the final page output.', 'vonseo'); ?></p>
+    <div class="von-inspector-workspace">
     <form method="get" action="<?php echo esc_url(admin_url('admin.php')); ?>" class="von-inspector-search">
         <input type="hidden" name="page" value="vonseo-inspector" />
         <div>
@@ -87,7 +96,8 @@ $vonseowp_reasons = VonSEOWP_URL_Inspector::reason_labels();
         </section>
     <?php endif; ?>
     <?php if ($kind !== 'home') : ?>
-        <h2><?php esc_html_e('Content results', 'vonseo'); ?></h2>
+        <section class="von-inspector-list" aria-labelledby="vonseowp-content-results-title">
+        <h2 id="vonseowp-content-results-title"><?php esc_html_e('Content results', 'vonseo'); ?></h2>
         <table class="widefat striped von-inspector-items">
             <thead><tr><th scope="col"><?php esc_html_e('Title / name', 'vonseo'); ?></th><th scope="col"><?php esc_html_e('Type', 'vonseo'); ?></th><th scope="col"><?php echo $kind === 'term' ? esc_html__('Count', 'vonseo') : esc_html__('Status', 'vonseo'); ?></th><th scope="col"><?php esc_html_e('Action', 'vonseo'); ?></th></tr></thead>
             <tbody><?php if (!$items) : ?><tr><td colspan="4"><?php esc_html_e('No matching content.', 'vonseo'); ?></td></tr><?php endif; ?>
@@ -103,5 +113,7 @@ $vonseowp_reasons = VonSEOWP_URL_Inspector::reason_labels();
             <span><?php /* translators: %d: current results page. */ echo esc_html(sprintf(__('Page %d', 'vonseo'), $page)); ?></span>
             <?php if ($has_next && $page < 10000) : ?><a class="button" href="<?php echo esc_url(VonSEOWP_URL_Inspector::page_url(array('vonseowp_kind' => $kind, 'vonseowp_search' => $search, 'vonseowp_page' => $page + 1))); ?>"><?php esc_html_e('Next', 'vonseo'); ?><span class="dashicons dashicons-arrow-right-alt2" aria-hidden="true"></span></a><?php endif; ?>
         </nav>
+        </section>
     <?php endif; ?>
+    </div>
 </div>

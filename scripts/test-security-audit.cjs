@@ -233,9 +233,11 @@ assert(
 const settingsDisplay = read("admin/partials/vonseowp-admin-display.php");
 const adminJsTabs = read("admin/js/vonseowp-admin.js");
 const adminCss = read("admin/css/vonseowp-admin.css");
-assert(/\.von-btn-ai\s*\{[^}]*background:\s*#2271b1;/.test(adminCss)
-  && !/\.von-btn-ai[^{}]*\{[^}]*gradient\(/.test(adminCss),
-  "Editor suggestion buttons must use a solid background, not a gradient.");
+assert(
+  /\.von-btn-ai\s*\{[^}]*background:\s*#2271b1;/.test(adminCss) &&
+    !/\.von-btn-ai[^{}]*\{[^}]*gradient\(/.test(adminCss),
+  "Editor suggestion buttons must use a solid background, not a gradient.",
+);
 for (const [hash, stored, blocked, expected] of [
   ["#tab-robots", "tab-social", false, "tab-robots"],
   ["", "tab-tutorial", false, "tab-tutorial"],
@@ -286,7 +288,17 @@ for (const [hash, stored, blocked, expected] of [
     !initialStyle.textContent.includes("tab-bad["),
     "Untrusted tab names must not reach CSS.",
   );
+  assert(
+    initialStyle.textContent.includes(
+      'href="#' + expected + '"]{background:white',
+    ),
+    "The initial navigation highlight must match the selected panel.",
+  );
 }
+assert(
+  !/href="#tab-general" class="von-tab-link active"/.test(settingsDisplay),
+  "Server markup must not briefly select General before restoring another tab.",
+);
 assert(
   /wp_enqueue_script\('vonseo-admin-js'[^;]*false\)/.test(
     read("includes/class-vonseowp-admin.php"),

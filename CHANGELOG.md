@@ -5,12 +5,12 @@ All notable changes to the VonSEOWP plugin will be documented in this file.
 ## [2.5.8] - 2026-12-18
 
 ### Changed
-- **URL Inspector Layout**: Center the content area while retaining its maximum width and balanced side spacing on smaller screens.
+- **URL Inspector Layout**: Align the header, rounded tool surface, form controls, tables and spacing with the rest of VonSEO, with centered content and responsive side spacing.
 - **Tutorial Support Button**: Match the sidebar's lime-green donation button, including hover and keyboard-focus states.
 - **Editor Suggestion Buttons**: Replace the multicolor gradient with solid blue, with matching hover, active and keyboard-focus states.
 
 ### Fixed
-- **Settings Tab Reload**: Apply the remembered settings panel before the page paints, preventing the General panel from flashing before the selected tab appears.
+- **Settings Tab Reload**: Apply the remembered panel and navigation highlight before the page paints, without an initial General selection. Refresh asset versions when their files change so stale scripts do not undo the fix.
 
 ## [2.5.7] - 2026-12-18
 

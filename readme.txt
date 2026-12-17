@@ -152,10 +152,10 @@ This is a public, curated text endpoint, not an access-control feature or automa
 == Changelog ==
 
 = 2.5.8 =
-* Centered the URL Inspector content area with balanced side spacing on smaller screens.
+* Aligned the URL Inspector header, rounded workspace, controls and tables with the rest of VonSEO, including centered responsive spacing.
 * Matched the Tutorial donation button to the sidebar's lime-green button.
 * Replaced the editor suggestion buttons' multicolor gradient with solid blue.
-* Prevented the General panel from flashing when reloading a different settings tab.
+* Prevented the General panel and tab selection from flashing when reloading a different settings tab, and refreshed cached settings assets when their files change.
 
 = 2.5.7 =
 * Fixed settings tabs not working on a fresh installation or after uninstalling and reinstalling, before settings have been saved.
