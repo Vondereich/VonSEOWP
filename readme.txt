@@ -157,7 +157,9 @@ This is a public, curated text endpoint, not an access-control feature or automa
 * Added a Site Audit finding for posts without a social, featured or default image.
 * Removed priority and changefreq from the XML sitemap and added a homepage lastmod.
 * Reworded the llms.txt screen and default file without promotional AEO claims, and noted that Google no longer shows FAQ rich results.
-* Refreshed the settings tab icons, header mark, System Health icon and support card, and added a keyboard focus outline to the tabs.
+* Replaced the Dashicons in the settings tabs, System Health heading and donate buttons with line icons drawn for VonSEO.
+* Replaced the header icons on the settings and Site Audit screens with a brain mark.
+* Restyled the support card and added a keyboard focus outline to the settings tabs.
 * Changed the settings tabs to a menu on phones and tablets.
 * Fixed the post title column being squeezed in the Posts list; the SEO Title and SEO Desc columns now show only on wider screens.
 * Fixed the Schema Type field and schema test buttons overflowing the VonSEO editor panel.
@@ -297,7 +299,7 @@ This is a public, curated text endpoint, not an access-control feature or automa
 == Upgrade Notice ==
 
 = 2.5.6 =
-Adds snippet length and Google-Extended controls for Google's AI features, a missing preview image check, and a simpler XML sitemap.
+Adds snippet length and Google-Extended controls for Google's AI features and a missing preview image check, simplifies the XML sitemap, and refreshes the settings screen.
 
 = 2.5.5 =
 Adds a Search Console link to the URL Inspector and an Organization or Person choice, and stops publishing focus keywords in a meta keywords tag.

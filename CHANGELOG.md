@@ -13,7 +13,10 @@ All notable changes to the VonSEOWP plugin will be documented in this file.
 - **XML Sitemap**: Remove `priority` and `changefreq`, which Google ignores, and give the homepage a `lastmod` from its static page or latest post.
 - **llms.txt Wording**: Describe llms.txt as an optional file for AI tools that read it, note that Google Search does not use it, and remove the AEO labels.
 - **FAQ Markup**: Note in the editor that Google no longer shows FAQ rich results.
-- **Settings Design**: Use line icons drawn for VonSEO in the settings tabs, the settings and Site Audit headers, and the System Health card, add a visible keyboard focus outline to the tabs, and restyle the support card.
+- **Settings Icons**: Replace the Dashicons in the settings tabs, the System Health heading and the donate buttons with one set of line icons drawn for VonSEO. The icons are inline SVG and load no icon font or extra file.
+- **Brand Mark**: Use a line-drawn brain mark in the settings and Site Audit headers, in place of the shield and search icons.
+- **Support Card**: Restyle the sidebar support card with a dark surface and a lime button.
+- **Keyboard Focus**: Show a visible focus outline on the settings tabs.
 - **Settings Navigation on Small Screens**: Show the settings tabs in a menu on phones and tablets, instead of a sideways scrolling row.
 
 ### Fixed
