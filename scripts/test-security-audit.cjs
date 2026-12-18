@@ -295,6 +295,33 @@ for (const [hash, stored, blocked, expected] of [
     "The initial navigation highlight must match the selected panel.",
   );
 }
+{
+  // The first-paint style must be removed even when the rest of the ready handler fails.
+  let readyHandler;
+  let removed = false;
+  vm.runInNewContext(adminJsTabs, {
+    window: { location: { hash: "" }, sessionStorage: { getItem: () => "" } },
+    document: {
+      createElement: () => ({}),
+      head: { appendChild: () => {} },
+      getElementById: (id) =>
+        id === "vonseowp-initial-tab" ? { remove: () => { removed = true; } } : null,
+    },
+    jQuery: () => ({ ready: (handler) => { readyHandler = handler; } }),
+  });
+  let failed = false;
+  try {
+    readyHandler(() => {
+      throw new Error("Simulated script error");
+    });
+  } catch (error) {
+    failed = true;
+  }
+  assert(
+    failed && removed,
+    "A script error after DOM ready must not leave the first-paint style locking the settings panels.",
+  );
+}
 assert(
   !/href="#tab-general" class="von-tab-link active"/.test(settingsDisplay),
   "Server markup must not briefly select General before restoring another tab.",

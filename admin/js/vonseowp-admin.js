@@ -29,6 +29,11 @@
 })();
 
 jQuery(document).ready(function ($) {
+  // Drop the first-paint style before anything else runs. The tab is applied below in this
+  // same task, so nothing flashes, and a later script error can never leave the panels locked.
+  const initialStyle = document.getElementById("vonseowp-initial-tab");
+  if (initialStyle) initialStyle.remove();
+
   // AI Logic removed per user request (Simplified UI)
 
   const tabStorageKey = "vonseowp_active_settings_tab";
@@ -139,9 +144,6 @@ jQuery(document).ready(function ($) {
     scroll: false,
     updateHash: !!hashTab,
   });
-  const initialStyle = document.getElementById("vonseowp-initial-tab");
-  if (initialStyle) initialStyle.remove();
-
   // --- ROBOTS.TXT RESET ---
   $("#von-reset-robots").on("click", function () {
     if (

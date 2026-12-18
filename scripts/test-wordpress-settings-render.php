@@ -1,8 +1,13 @@
 <?php
 /** Render every settings section with native WordPress APIs; no database writes. */
 declare(strict_types=1);
-$root = rtrim($argv[1] ?? '', '/\\');
-if (!is_file($root . '/wp-load.php')) throw new RuntimeException('Pass an installed WordPress root.');
+// WordPress root: first argument, or the VONSEOWP_WP_ROOT environment variable.
+$root = rtrim((string) ($argv[1] ?? getenv('VONSEOWP_WP_ROOT') ?: ''), '/\\');
+if ($root === '') {
+    echo 'Native settings render SKIPPED: pass a WordPress root or set VONSEOWP_WP_ROOT.' . PHP_EOL;
+    exit(0);
+}
+if (!is_file($root . '/wp-load.php')) throw new RuntimeException('No wp-load.php in ' . $root . '.');
 define('DISABLE_WP_CRON', true);
 require_once $root . '/wp-includes/plugin.php';
 add_filter('option_active_plugins', static function (): array { return array(); });
