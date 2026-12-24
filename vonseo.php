@@ -70,6 +70,8 @@ class VonSEOWP {
 
     public function deactivation(): void {
         wp_unschedule_hook('vonseowp_indexnow_submit');
+        // WordPress rebuilds the rules on the next request. flush_rewrite_rules() here would save the VonSEO rules again.
+        delete_option('rewrite_rules');
     }
 
     public function init() {

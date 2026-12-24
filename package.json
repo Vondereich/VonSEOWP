@@ -27,6 +27,7 @@
     "test:social-meta": "php scripts/test-social-meta.php",
     "test:url-inspector": "php scripts/test-url-inspector.php",
     "test:sitemap": "php scripts/test-sitemap.php",
+    "test:deactivation": "php scripts/test-deactivation.php",
     "test:llms": "php scripts/test-llms.php"
   },
   "keywords": [

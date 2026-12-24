@@ -160,6 +160,7 @@ This is a public, curated text endpoint, not an access-control feature or automa
 * Kept the settings save bar within its column, removing a horizontal scrollbar on narrower screens.
 * Stopped the Site Audit completion notice from covering the last scan time.
 * Stopped the Site Audit page from scrolling sideways on phones.
+* Removed the sitemap and llms.txt URL rules on deactivation, so those addresses no longer show the homepage after VonSEO is turned off.
 
 = 2.5.7 =
 * Fixed settings tabs not working on a fresh installation or after uninstalling and reinstalling, before settings have been saved.

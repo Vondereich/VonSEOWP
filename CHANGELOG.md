@@ -15,6 +15,7 @@ All notable changes to the VonSEOWP plugin will be documented in this file.
 - **Settings Save Bar**: Keep the save bar within the settings column, removing a horizontal scrollbar on narrower screens.
 - **Site Audit Notice**: Keep the completion notice from covering the last scan time.
 - **Site Audit on Phones**: Stop the page from scrolling sideways; only the results tables scroll.
+- **Plugin Deactivation**: Remove the sitemap and llms.txt URL rules when VonSEO is deactivated or deleted, so those addresses no longer show the homepage.
 
 ## [2.5.7] - 2026-12-18
 
