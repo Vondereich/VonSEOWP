@@ -2,7 +2,7 @@
 
 All notable changes to the VonSEOWP plugin will be documented in this file.
 
-## [2.5.8] - 2026-12-18
+## [2.5.8] - 2026-12-24
 
 ### Changed
 - **URL Inspector Layout**: Align the header, rounded tool surface, form controls, tables and spacing with the rest of VonSEO, with centered content and responsive side spacing.
