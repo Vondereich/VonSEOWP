@@ -390,14 +390,11 @@ input:checked + .von-slider:before {
 
 /* Buttons */
 .von-form-actions {
-  margin-top: 30px;
   text-align: right;
   padding: 20px 30px;
   background: #f8fafc;
-  border-top: 1px solid var(--von-border);
-  border-radius: 0 0 var(--von-radius) var(--von-radius);
-  margin: 0 -30px -30px -30px;
-  /* Offset card padding */
+  border: 1px solid var(--von-border);
+  border-radius: var(--von-radius);
 }
 
 .von-btn-primary {
@@ -1202,6 +1199,14 @@ input:checked + .von-slider:before {
   margin: -12px 0 16px;
 }
 
+.von-audit-page .notice {
+  margin: 0 0 16px;
+}
+
+.von-audit-page .notice + .von-audit-meta {
+  margin-top: 0;
+}
+
 .von-audit-summary {
   border: 1px solid var(--von-border);
   border-radius: 8px;
@@ -1267,6 +1272,8 @@ input:checked + .von-slider:before {
 
 .von-audit-table-wrap {
   overflow-x: auto;
+  /* Contains the absolutely positioned screen reader text, which otherwise widens the page. */
+  position: relative;
 }
 
 .von-audit-table {

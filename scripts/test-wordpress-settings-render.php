@@ -43,5 +43,18 @@ foreach (array(false, array(), 'invalid', array('llms_txt_content' => '# Custom 
     if (strpos($html, esc_textarea($expected)) === false) throw new RuntimeException('llms.txt text changed or failed to render.');
     $assertions++;
 }
+// Saving must be confirmed once. The partial is already loaded above, so only the notice prints here.
+if (!defined('VONSEOWP_PATH')) define('VONSEOWP_PATH', dirname(__DIR__) . '/');
+$allow = static function (array $caps): array { return array('manage_options' => true) + $caps; };
+add_filter('user_has_cap', $allow);
+add_settings_error('general', 'settings_updated', 'Settings saved.', 'success');
+ob_start();
+(new ReflectionClass('VonSEOWP_Admin'))->newInstanceWithoutConstructor()->render_settings_page();
+$notice = (string) ob_get_clean();
+remove_filter('user_has_cap', $allow);
+if (substr_count($notice, 'Settings saved.') !== 1 || strpos($notice, 'notice-success') === false) {
+    throw new RuntimeException('The settings page must confirm a save with one success notice.');
+}
+$assertions++;
 if (get_option('vonseowp_settings') !== $before) throw new RuntimeException('Rendering changed stored settings.');
 echo 'Native settings render passed (' . $assertions . ' assertions; missing, empty, malformed and saved settings)' . PHP_EOL;

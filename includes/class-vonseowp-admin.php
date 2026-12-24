@@ -301,8 +301,8 @@ class VonSEOWP_Admin {
             return;
         }
 
-        // Add error/update messages
-        // settings_errors('vonseowp_messages');
+        // WordPress prints these itself only on pages under its own Settings menu.
+        settings_errors();
 
         require_once VONSEOWP_PATH . 'admin/partials/vonseowp-admin-display.php';
     }

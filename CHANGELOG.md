@@ -11,6 +11,10 @@ All notable changes to the VonSEOWP plugin will be documented in this file.
 
 ### Fixed
 - **Settings Tab Reload**: Apply the remembered panel and navigation highlight before the page paints, without an initial General selection. Refresh asset versions when their files change so stale scripts do not undo the fix.
+- **Settings Save Notice**: Show the WordPress confirmation after saving settings.
+- **Settings Save Bar**: Keep the save bar within the settings column, removing a horizontal scrollbar on narrower screens.
+- **Site Audit Notice**: Keep the completion notice from covering the last scan time.
+- **Site Audit on Phones**: Stop the page from scrolling sideways; only the results tables scroll.
 
 ## [2.5.7] - 2026-12-18
 

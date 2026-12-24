@@ -156,6 +156,10 @@ This is a public, curated text endpoint, not an access-control feature or automa
 * Matched the Tutorial donation button to the sidebar's lime-green button.
 * Replaced the editor suggestion buttons' multicolor gradient with solid blue.
 * Prevented the General panel and tab selection from flashing when reloading a different settings tab, and refreshed cached settings assets when their files change.
+* Showed the WordPress confirmation message after saving settings.
+* Kept the settings save bar within its column, removing a horizontal scrollbar on narrower screens.
+* Stopped the Site Audit completion notice from covering the last scan time.
+* Stopped the Site Audit page from scrolling sideways on phones.
 
 = 2.5.7 =
 * Fixed settings tabs not working on a fresh installation or after uninstalling and reinstalling, before settings have been saved.
@@ -314,7 +318,7 @@ This is a public, curated text endpoint, not an access-control feature or automa
 == Upgrade Notice ==
 
 = 2.5.8 =
-Centers the URL Inspector layout. SEO behavior and saved settings are unchanged.
+Polishes the URL Inspector and settings screens, keeps the selected tab on reload and confirms saved settings. SEO behavior and saved settings are unchanged.
 
 = 2.5.7 =
 Fixes a settings-page fatal error and unresponsive tabs on fresh installations and reinstalls.

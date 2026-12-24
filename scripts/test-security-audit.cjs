@@ -234,6 +234,20 @@ const settingsDisplay = read("admin/partials/vonseowp-admin-display.php");
 const adminJsTabs = read("admin/js/vonseowp-admin.js");
 const adminCss = read("admin/css/vonseowp-admin.css");
 assert(
+  !/\.von-form-actions\s*\{[^}]*margin:[^;]*-\d/.test(adminCss),
+  "The settings save bar must stay inside its column",
+);
+assert(
+  /\.von-audit-page \.notice \+ \.von-audit-meta\s*\{\s*margin-top:\s*0;/.test(
+    adminCss,
+  ),
+  "The audit notice must not cover the last scan time",
+);
+assert(
+  /\.von-audit-table-wrap\s*\{[^}]*position:\s*relative;/.test(adminCss),
+  "Screen reader text in the audit tables must stay inside the scrolling wrapper",
+);
+assert(
   /\.von-btn-ai\s*\{[^}]*background:\s*#2271b1;/.test(adminCss) &&
     !/\.von-btn-ai[^{}]*\{[^}]*gradient\(/.test(adminCss),
   "Editor suggestion buttons must use a solid background, not a gradient.",
